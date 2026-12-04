@@ -153,7 +153,7 @@
    "pdf.scope.europeo": "Internacional",
    "pdf.scope.nacional": "Nacional",
    "pdf.scope.autonomico": "Autonómico",
-   "pdf.link": "enlace",
+   "pdf.link": "Enlace",
    "pdf.record": "Ficha del proyecto",
    "pdf.note": "Citas e índice h: Web of Science, a fecha de {date}. Publicaciones y cuartiles: repositorio del Grupo de Ingeniería Biomédica, actualizado automáticamente cada semana. Proyectos: Portal de la Ciencia de la UVa y CVN-FECYT.",
    "teach.guia": "Guía docente {curso}",
@@ -225,7 +225,30 @@
    "rec.ip.contracts": "Contratos de transferencia",
    "teach.events": "Jornadas y talleres para estudiantes",
    "teach.online": "en línea",
-   "rec.reviews": "{n} revisiones para {j} revistas internacionales, registradas en ORCID ({a}-{b})"
+   "rec.reviews": "{n} revisiones para {j} revistas internacionales, registradas en ORCID ({a}-{b})",
+   "pid.score": "Valorado con {n} puntos",
+   "pid.coord": "Coordina",
+   "cv.pick.h": "Qué incluir en el currículum",
+   "cv.pick.note": "Marca lo que debe aparecer. Cuantas más secciones, más páginas.",
+   "cv.pick.all": "Todo",
+   "cv.pick.none": "Nada",
+   "cv.pick.cancel": "Cancelar",
+   "cv.pick.go": "Descargar",
+   "cv.pick.metrics": "Cifras de cabecera",
+   "cv.pick.lines": "Líneas de investigación",
+   "cv.pick.pubs": "Publicaciones seleccionadas",
+   "cv.pick.projects": "Proyectos",
+   "cv.pick.stay": "Estancia en el extranjero",
+   "cv.pick.teaching": "Docencia y supervisión",
+   "cv.pick.pid": "Innovación docente",
+   "cv.pick.awards": "Premios",
+   "cv.pick.ip": "Patente y registros de software",
+   "cv.pick.service": "Servicio, comités y revisiones",
+   "cv.pick.outreach": "Divulgación",
+   "out.talk.p": "conferencias invitadas",
+   "out.media.p": "entrevistas",
+   "out.fair.p": "ferias y jornadas",
+   "out.video.p": "vídeos"
   },
   "en": {
    "skip": "Skip to content",
@@ -373,7 +396,7 @@
    "pdf.scope.europeo": "International",
    "pdf.scope.nacional": "National",
    "pdf.scope.autonomico": "Regional",
-   "pdf.link": "link",
+   "pdf.link": "Link",
    "pdf.record": "Project record",
    "pdf.note": "Citations and h-index: Web of Science, as of {date}. Publications and quartiles: Biomedical Engineering Group repository, refreshed automatically every week. Projects: UVa Portal de la Ciencia and CVN-FECYT.",
    "teach.guia": "Course guide {curso}",
@@ -445,7 +468,30 @@
    "rec.ip.contracts": "Knowledge-transfer contracts",
    "teach.events": "Workshops for students",
    "teach.online": "online",
-   "rec.reviews": "{n} reviews for {j} international journals, recorded in ORCID ({a}-{b})"
+   "rec.reviews": "{n} reviews for {j} international journals, recorded in ORCID ({a}-{b})",
+   "pid.score": "Scored {n} points",
+   "pid.coord": "Coordinated by",
+   "cv.pick.h": "What goes in the CV",
+   "cv.pick.note": "Tick what should appear. The more sections, the more pages.",
+   "cv.pick.all": "All",
+   "cv.pick.none": "None",
+   "cv.pick.cancel": "Cancel",
+   "cv.pick.go": "Download",
+   "cv.pick.metrics": "Headline figures",
+   "cv.pick.lines": "Research lines",
+   "cv.pick.pubs": "Selected publications",
+   "cv.pick.projects": "Projects",
+   "cv.pick.stay": "Research stay abroad",
+   "cv.pick.teaching": "Teaching and supervision",
+   "cv.pick.pid": "Teaching innovation",
+   "cv.pick.awards": "Awards",
+   "cv.pick.ip": "Patent and software records",
+   "cv.pick.service": "Service, committees and reviewing",
+   "cv.pick.outreach": "Outreach",
+   "out.talk.p": "invited talks",
+   "out.media.p": "interviews",
+   "out.fair.p": "fairs and open days",
+   "out.video.p": "videos"
   }
  },
  "epigraph": {
@@ -1963,7 +2009,7 @@
   ]
  },
  "teaching_projects": {
-  "_readme": "Proyectos de Innovacion Docente y Mentor-UVa. Los de ATENEA llevan 'ips', los investigadores principales en orden; el rotulo y la conjuncion salen de ui (pid.ips, conj.y). Los anteriores a ATENEA son participacion y llevan 'rating', la valoracion oficial de la UVa (Excelente, Destacado, Apto o No apto) que consta en el certificado del Vicerrectorado: en fuentes/AcreditacionMeritos_JavierGomezPilar.pdf, paginas 194 a 198.",
+  "_readme": "Proyectos de Innovacion Docente y Mentor-UVa. Los de ATENEA llevan 'ips', los investigadores principales en orden; el rotulo y la conjuncion salen de ui (pid.ips, conj.y). Los anteriores a ATENEA son participacion y llevan 'rating', la valoracion oficial de la UVa (Excelente, Destacado, Apto o No apto) que consta en el certificado del Vicerrectorado: en fuentes/AcreditacionMeritos_JavierGomezPilar.pdf, paginas 194 a 198. Los PID llevan \"rating\", la valoracion cualitativa de la UVa (Excelente, Destacado, Apto); los de Mentor-UVa llevan \"score\", la nota numerica de la resolucion definitiva de la convocatoria, que es como los valora ese programa. Los PID de 2025/26 en los que participa sin dirigir salen del tablon de la ETSIT (www.tel.uva.es/investigacion/pid.htm): ahi figuran con su numero de referencia y su coordinadora. El curso es el de la fecha del tablon y conviene confirmarlo cuando se resuelva la convocatoria.",
   "items": [
    {
     "course": "2026/27",
@@ -1988,14 +2034,38 @@
     ]
    },
    {
+    "course": "2025/26",
+    "call": "PID",
+    "rating": "Destacado",
+    "es": "Jugando con el dolor 2.0: validación e implantación definitiva en el aula",
+    "en": "Playing with pain 2.0: validation and full classroom rollout"
+   },
+   {
+    "course": "2025/26",
+    "call": "PID",
+    "ref": "PID 103",
+    "coord": "Esther Gómez Sánchez",
+    "es": "Conociendo la máquina de anestesia",
+    "en": "Getting to know the anaesthesia machine"
+   },
+   {
     "course": "2024/25",
     "call": "Mentor-UVa",
-    "es": "Programa de orientación, mentorización y profesionalización integral en el Grado en Ingeniería Biomédica: consolidación, superación de limitaciones y mejora del grado de satisfacción",
-    "en": "Guidance, mentoring and professional development programme in the Biomedical Engineering degree: consolidation, overcoming limitations and improving satisfaction",
+    "es": "ATENEA: Programa de orientación, mentorización y profesionalización integral en el Grado en Ingeniería Biomédica: consolidación, superación de limitaciones y mejora del grado de satisfacción",
+    "en": "ATENEA: Guidance, mentoring and professional development programme in the Biomedical Engineering degree: consolidation, overcoming limitations and improving satisfaction",
     "ips": [
      "Javier Gómez Pilar",
      "Clara García Vicente"
-    ]
+    ],
+    "score": 90
+   },
+   {
+    "course": "2024/25",
+    "call": "PID",
+    "ref": "PID 217",
+    "coord": "Laura Romero Castillo",
+    "es": "Jugando con el dolor: innovación docente en farmacología anestésica",
+    "en": "Playing with pain: teaching innovation in anaesthetic pharmacology"
    },
    {
     "course": "2023/24",

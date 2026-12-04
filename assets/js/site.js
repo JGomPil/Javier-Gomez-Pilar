@@ -1013,6 +1013,7 @@
           x.call, x.course,
           x.ips ? ips(x) : "",
           x.team ? t("pid.team").replace("{n}", x.team) : "",
+          x.coord ? `${t("pid.coord")}: ${x.coord}` : "",
         ].filter(Boolean).join(" \u00b7 ");
         return `
         <div class="course">
@@ -1020,6 +1021,8 @@
           <span>${esc(pie)}</span>
           ${x.rating ? `<em class="rated">${esc(t("pid.rated"))} `
             + `<b>${esc(x.rating)}</b></em>` : ""}
+          ${x.score ? `<em class="rated"><b>${esc(t("pid.score")
+            .replace("{n}", nf().format(x.score)))}</b></em>` : ""}
         </div>`;
       }).join("");
   }
@@ -1516,7 +1519,7 @@
       boton.setAttribute("aria-expanded", String(si));
     };
 
-    const descarga = (cual) => {
+    const descarga = (cual, seleccion) => {
       if (ocupado) return;
       ocupado = true;
       abre(false);
@@ -1527,7 +1530,7 @@
         content: state.content,
         profile: state.profile,
         lang: state.lang,
-      }, cual).catch((err) => {
+      }, cual, seleccion).catch((err) => {
         console.error("PDF:", err);
         if (etiqueta) etiqueta.textContent = t("pdf.fail");
       }).finally(() => {
@@ -1553,8 +1556,52 @@
       abre(menu.hidden);
     });
     menu.querySelectorAll("[data-pdf]").forEach((b) => {
-      b.addEventListener("click", () => descarga(b.dataset.pdf));
+      b.addEventListener("click", () => {
+        // El dosier lo lleva todo y no hay nada que elegir; el
+        // curriculum se arma a la carta, porque cada convocatoria
+        // pide una cosa distinta.
+        if (b.dataset.pdf === "cv" && pregunta()) return;
+        descarga(b.dataset.pdf);
+      });
     });
+
+    /* El checklist. Devuelve true si se ha hecho cargo de la
+       descarga: entonces el que ha pulsado espera al dialogo. */
+    function pregunta() {
+      const dlg = $("#cv-pick");
+      const lista = $("#cv-pick-list");
+      if (!dlg || !lista || !window.JGPPdf.piezas
+          || typeof dlg.showModal !== "function") return false;
+
+      const marcado = state.cvPick || window.JGPPdf.porDefecto();
+      lista.innerHTML = window.JGPPdf.piezas.map(([clave, etiqueta]) => `
+        <label class="cv-pick-item">
+          <input type="checkbox" value="${esc(clave)}"
+                 ${marcado[clave] ? "checked" : ""}>
+          <span>${esc(t(etiqueta))}</span>
+        </label>`).join("");
+
+      const cajas = () => [...lista.querySelectorAll("input")];
+      $("#cv-pick-all").onclick = () => {
+        cajas().forEach((c) => { c.checked = true; });
+      };
+      $("#cv-pick-none").onclick = () => {
+        cajas().forEach((c) => { c.checked = false; });
+      };
+
+      abre(false);
+      dlg.returnValue = "";
+      dlg.showModal();
+      dlg.addEventListener("close", () => {
+        if (dlg.returnValue !== "go") return;
+        const sel = {};
+        cajas().forEach((c) => { sel[c.value] = c.checked; });
+        // Se recuerda para la proxima vez, mientras dure la visita.
+        state.cvPick = sel;
+        descarga("cv", sel);
+      }, { once: true });
+      return true;
+    }
     document.addEventListener("click", (e) => {
       if (!menu.hidden && !menu.contains(e.target)) abre(false);
     });

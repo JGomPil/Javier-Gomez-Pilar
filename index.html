@@ -231,6 +231,22 @@
             <span data-i18n="pdf.m.dosier.d">Todo el contenido de la web, con sus enlaces</span>
           </button>
         </div>
+        <!-- El currículum se arma a la carta: cada convocatoria pide
+             una cosa, así que antes de generarlo se elige qué entra. -->
+        <dialog class="cv-pick" id="cv-pick" aria-labelledby="cv-pick-h">
+          <form method="dialog">
+            <h2 id="cv-pick-h" data-i18n="cv.pick.h">Qué incluir en el currículum</h2>
+            <p class="cv-pick-note" data-i18n="cv.pick.note">Marca lo que debe aparecer. Cuantas más secciones, más páginas.</p>
+            <div class="cv-pick-list" id="cv-pick-list"></div>
+            <div class="cv-pick-foot">
+              <button type="button" class="link" id="cv-pick-all" data-i18n="cv.pick.all">Todo</button>
+              <button type="button" class="link" id="cv-pick-none" data-i18n="cv.pick.none">Nada</button>
+              <span class="grow"></span>
+              <button type="submit" value="cancel" class="ghost" data-i18n="cv.pick.cancel">Cancelar</button>
+              <button type="submit" value="go" class="go" id="cv-pick-go" data-i18n="cv.pick.go">Descargar</button>
+            </div>
+          </form>
+        </dialog>
       </div>
       <button type="button" class="theme" id="theme-toggle" aria-label="Cambiar tema">
         <svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17">

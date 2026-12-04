@@ -585,6 +585,15 @@
 
   /* ── 03 proyectos ────────────────────────────────────────── */
 
+  /* En una lista de doce nombres el suyo tiene que saltar a la vista;
+     es el mismo criterio que en la lista de autores. */
+  function conYo(nombre, i) {
+    const coma = i ? ", " : "";
+    return YO.test(nombre)
+      ? { text: coma + nombre, bold: true, color: TINTA }
+      : { text: coma + nombre };
+  }
+
   function proyectos() {
     // La misma fusión que en la web: lo de content.json manda y el
     // Portal de la Ciencia solo añade lo que únicamente él sabe.
@@ -656,15 +665,109 @@
           style: "cuerpo", color: SUAVE },
       ];
       if (gente) dentro.push({ text: gente, style: "meta" });
+
       if (pie.length) dentro.push({ text: pie, style: "meta",
                                     margin: [0, 2, 0, 0] });
+
+      // El dosier es el documento largo: aqui va lo que la web guarda
+      // detras de "leer mas" —el resumen del proyecto y lo que hizo en
+      // el— y el equipo entero. Quien pide el dosier lo pide por esto.
+      //
+      // Va debajo de la ficha y no dentro, porque la ficha es una caja
+      // y una caja no se parte: media pagina en blanco cada vez que un
+      // resumen no cabia entero. Asi la ficha queda compacta y el
+      // texto fluye.
+      const largo = [];
+      if (P.summary) {
+        largo.push({ text: P.summary, style: "cuerpo",
+                     margin: [14, 7, 0, 0] });
+      }
+      if (P.mine) {
+        largo.push({ text: t("pr.mine").toUpperCase(), style: "kicker",
+                     color: tinta, margin: [14, 8, 0, 2] });
+        largo.push({ text: P.mine, style: "cuerpo", margin: [14, 0, 0, 0] });
+      }
+      const equipo = [...(p.team || []), ...(p.team_work || [])];
+      if (equipo.length) {
+        largo.push({ text: `${t("pr.team")} (${nf().format(equipo.length)})`,
+                     style: "kicker", color: APAGADO, margin: [14, 8, 0, 2] });
+        largo.push({ text: equipo.map(conYo), style: "meta",
+                     margin: [14, 0, 0, 0] });
+      }
 
       bloques.push(caja(dentro, {
         banda: vivo ? NARANJA_CLARO : AZUL_CLARO,
         fondo: vivo ? NARANJA_BG : GRIS_BG,
+        abajo: largo.length ? 0 : 9,
       }));
+      if (largo.length) {
+        bloques.push(...largo);
+        bloques.push({ text: "", margin: [0, 0, 0, 11] });
+      }
     });
 
+    bloques.push(...estancias());
+    return bloques;
+  }
+
+  /* ── las estancias ───────────────────────────────────────── */
+
+  /* Van con los proyectos, como en la web. Una estancia no se mide en
+     meses: se mide en lo que sigue produciendo, asi que entra entera
+     —el articulo que salio de ella y las publicaciones conjuntas que
+     vinieron despues—. */
+  function estancias() {
+    const cfg = ctx.content.stays;
+    if (!cfg || !(cfg.items || []).length) return [];
+    const bloques = [barra(t("proj.tab.stays"), cfg.items.length,
+                           { color: AZUL, fondo: AZUL_BG })];
+
+    cfg.items.forEach((x) => {
+      const S = x[ctx.lang] || {};
+      const juntas = (ctx.profile.publications || [])
+        .filter((p) => x.coauthor
+          && (p.authors || "").includes(x.coauthor))
+        .map((p) => Number(p.year)).filter(Boolean).sort();
+
+      const dentro = [
+        { text: `${fechaLarga(x.start)} – ${fechaLarga(x.end)}`,
+          style: "cuando" },
+        { text: x.centre, style: "proyH" },
+        { text: [x.unit, `${x.city} (${S.country})`].filter(Boolean)
+            .join("   ·   "), style: "meta" },
+        { text: [S.purpose, S.funder].filter(Boolean).join("   ·   ")
+            .toUpperCase(), style: "papel", color: AZUL },
+      ];
+      if (x.host) {
+        dentro.push({ text: `${t("stay.host")}: ${x.host}`, style: "meta",
+                      margin: [0, 2, 0, 0] });
+      }
+      if (S.what) dentro.push({ text: S.what, style: "cuerpo",
+                                margin: [0, 6, 0, 0] });
+      if (S.legacy) {
+        dentro.push({ text: t("stay.legacy").toUpperCase(), style: "kicker",
+                      color: NARANJA, margin: [0, 7, 0, 2] });
+        dentro.push({ text: S.legacy, style: "cuerpo" });
+      }
+      if (x.paper) {
+        const pap = x.paper[ctx.lang] || x.paper;
+        dentro.push({ text: t("stay.paper").toUpperCase(), style: "kicker",
+                      color: APAGADO, margin: [0, 7, 0, 2] });
+        dentro.push({ text: [
+          { text: pap.title || "" },
+          { text: `. ${pap.journal || ""} (${pap.year || ""}). ` },
+          ...(pap.doi ? [enlace(`doi.org/${pap.doi}`,
+                                `https://doi.org/${pap.doi}`, 8.1)] : []),
+        ], style: "meta" });
+      }
+      if (juntas.length >= 2) {
+        dentro.push({ text: t("stay.joint")
+            .replace("{n}", nf().format(juntas.length))
+            .replace("{span}", `${juntas[0]}–${juntas[juntas.length - 1]}`),
+          style: "meta", color: SUAVE, bold: true, margin: [0, 6, 0, 0] });
+      }
+      bloques.push(caja(dentro, { banda: AZUL_CLARO, fondo: GRIS_BG }));
+    });
     return bloques;
   }
 
@@ -746,8 +849,52 @@
     if (pid && pid.items.length) {
       bloques.push(barra(t("pid.h"), pid.items.length));
       pid.items.forEach((x, i) => {
-        bloques.push(entradaTrabajo(i + 1, x[ctx.lang],
-          `${x.call} \u00b7 ${x.course} \u00b7 ${ips(x)}`));
+        const pie = [x.call, x.course, ips(x),
+                     x.coord ? `${t("pid.coord")}: ${x.coord}` : "",
+                     x.team ? t("pid.team").replace("{n}", x.team) : "",
+                     x.rating
+                       ? `${t("pid.rated")} ${x.rating.toUpperCase()}`
+                       : "",
+                     x.score
+                       ? t("pid.score").replace("{n}", nf().format(x.score))
+                       : ""]
+          .filter(Boolean).join(" \u00b7 ");
+        bloques.push(entradaTrabajo(i + 1, x[ctx.lang], pie));
+      });
+    }
+
+    // Lo que no es docencia reglada pero es docencia: las horas de
+    // Ottawa y las jornadas para estudiantes. En el dosier entran, que
+    // para eso es el documento largo.
+    const fuera = ctx.content.teaching_abroad;
+    if (fuera && (fuera.items || []).length) {
+      const horas = fuera.items.reduce((a, x) => a + (x.hours || 0), 0);
+      bloques.push(barra(t("teach.abroad"),
+                         t("teach.hours").replace("{n}", fmt.format(horas)),
+                         { color: AZUL, fondo: AZUL_BG }));
+      if (fuera.centre) {
+        bloques.push({ text: fuera.centre, style: "meta",
+                       margin: [0, 0, 0, 6] });
+      }
+      fuera.items.forEach((x, i) => {
+        const F = x[ctx.lang] || {};
+        bloques.push(entradaTrabajo(i + 1, F.name,
+          [F.kind, F.host, String(x.date).slice(0, 4),
+           t("teach.hours").replace("{n}", String(x.hours))]
+            .filter(Boolean).join(" \u00b7 ")));
+      });
+    }
+
+    const jorn = ctx.content.teaching_events;
+    if (jorn && (jorn.items || []).length) {
+      bloques.push(barra(t("teach.events"), jorn.items.length));
+      jorn.items.forEach((x, i) => {
+        const J = x[ctx.lang] || {};
+        bloques.push(entradaTrabajo(i + 1, J.name,
+          [J.role, String(x.date).slice(0, 4),
+           t("teach.hours").replace("{n}", String(x.hours).replace(".", ",")),
+           x.online ? t("teach.online") : "", J.from]
+            .filter(Boolean).join(" \u00b7 ")));
       });
     }
 
@@ -822,6 +969,18 @@
     return hallado ? hallado.text : texto;
   }
 
+  function servicio(s) {
+    const rv = (ctx.profile.metrics || {}).reviews;
+    if (s.auto === "reviews" && rv && rv.count) {
+      return t("rec.reviews")
+        .replace("{n}", nf().format(rv.count))
+        .replace("{j}", nf().format(rv.journals))
+        .replace("{a}", rv.from)
+        .replace("{b}", rv.to);
+    }
+    return s[ctx.lang];
+  }
+
   function reconocimiento() {
     // Mismo criterio que la web: del raspado solo entran los premios
     // confirmados, y los docentes vienen a mano de content.json.
@@ -854,7 +1013,9 @@
     bloques.push(barra(t("rec.service"), ctx.content.service.length,
       { color: AZUL, fondo: AZUL_BG }));
     bloques.push({
-      ul: ctx.content.service.map((s) => s[ctx.lang]),
+      // Como en la web: la linea de las revisiones no esta escrita,
+      // se compone con lo que ORCID publica.
+      ul: ctx.content.service.map((s) => servicio(s)),
       style: "cuerpo", markerColor: AZUL_CLARO, margin: [9, 0, 0, 0],
     });
 
@@ -875,6 +1036,49 @@
       style: "cuerpo", markerColor: APAGADO, margin: [9, 0, 0, 0],
     });
 
+    const con = ctx.content.contracts;
+    if (con && (con.items || []).length) {
+      bloques.push({ text: t("rec.ip.contracts"), style: "grupoH",
+                     margin: [0, 10, 0, 6] });
+      con.items.forEach((x) => {
+        const C = x[ctx.lang] || {};
+        bloques.push(caja([
+          { text: (C.law || "").toUpperCase(), style: "kicker",
+            color: NARANJA },
+          { text: C.title, bold: true, fontSize: 10, margin: [0, 4, 0, 4] },
+          { text: [C.role, `${x.company} (${x.place})`,
+                   `${String(x.start).slice(0, 4)}`,
+                   euros().format(Number(x.amount))]
+              .filter(Boolean).join("   ·   "), style: "meta" },
+          ...(C.what ? [{ text: C.what, style: "cuerpo",
+                          margin: [0, 4, 0, 0] }] : []),
+        ], { banda: NARANJA_CLARO, fondo: NARANJA_BG }));
+      });
+    }
+
+    bloques.push(...divulgacion());
+    return bloques;
+  }
+
+  /* ── la divulgacion ──────────────────────────────────────── */
+
+  /* Doce entradas entre conferencias, entrevistas y ferias. En la web
+     van en su pestaña; aqui, al final de reconocimiento, que es donde
+     un lector las busca. Las que tienen pieza publicada llevan su
+     enlace. */
+  function divulgacion() {
+    const cfg = ctx.content.outreach;
+    if (!cfg || !(cfg.items || []).length) return [];
+    const bloques = [barra(t("rec.tab.out"), cfg.items.length,
+                           { color: AZUL, fondo: AZUL_BG })];
+    cfg.items.forEach((x, i) => {
+      const O = x[ctx.lang] || {};
+      const pie = [t("out." + x.kind), O.venue, x.org,
+                   String(x.date).slice(0, 4)].filter(Boolean)
+        .join("   ·   ");
+      bloques.push(entradaTrabajo(i + 1, O.title, pie,
+        x.url ? [enlace(t("pdf.link"), x.url, 7.2)] : null));
+    });
     return bloques;
   }
 
@@ -946,6 +1150,28 @@
      caian a una tercera pagina a cuarto de llenar. */
   const CV_PUBS = 8;
 
+  /* Las piezas del curriculum abreviado, en el orden en que salen.
+     El dialogo del checklist se dibuja con esta misma lista, asi que
+     no hay forma de que una seccion este en un sitio y no en el
+     otro. "on" es lo que viene marcado de serie: lo que un CV de dos
+     paginas lleva siempre. */
+  const CV_PIEZAS = [
+    ["metrics", "cv.pick.metrics", true],
+    ["lines", "cv.pick.lines", true],
+    ["pubs", "cv.pick.pubs", true],
+    ["projects", "cv.pick.projects", true],
+    ["stay", "cv.pick.stay", false],
+    ["teaching", "cv.pick.teaching", true],
+    ["pid", "cv.pick.pid", true],
+    ["awards", "cv.pick.awards", true],
+    ["ip", "cv.pick.ip", true],
+    ["service", "cv.pick.service", false],
+    ["outreach", "cv.pick.outreach", false],
+  ];
+
+  const cvPorDefecto = () => Object.fromEntries(
+    CV_PIEZAS.map(([clave, , on]) => [clave, on]));
+
   /* Diez articulos, con un criterio que se puede decir en voz alta:
      primero los de primer decil, luego los de primer cuartil, y
      dentro de cada grupo del mas reciente al mas antiguo. */
@@ -972,14 +1198,67 @@
     return { text: trozos, style: "cuerpo", margin: [0, 0, 0, 2] };
   }
 
-  function cvContenido(img) {
+  /* Las piezas que el curriculum no llevaba y que el checklist puede
+     pedir. Son cortas a proposito: en un CV de dos paginas, una
+     estancia son cuatro lineas, no una ficha. */
+  function cvEstancia() {
+    const x = ((ctx.content.stays || {}).items || [])[0];
+    if (!x) return [];
+    const S = x[ctx.lang] || {};
+    return [
+      barra(t("proj.tab.stays"), null, { color: AZUL, fondo: AZUL_BG }),
+      { text: [
+          { text: x.centre, bold: true },
+          { text: `   ${x.city} (${S.country})`, color: SUAVE },
+        ], style: "cuerpo" },
+      { text: [S.purpose, `${t("stay.host")}: ${x.host}`,
+               `${fechaCorta(x.start)} – ${fechaCorta(x.end)}`, S.funder]
+          .filter(Boolean).join("   ·   "), style: "meta" },
+    ];
+  }
+
+  function cvServicio() {
+    const lista = ctx.content.service || [];
+    if (!lista.length) return [];
+    return [
+      barra(t("rec.service"), lista.length),
+      { ul: lista.map((x) => servicio(x)), style: "cuerpo",
+        markerColor: AZUL_CLARO, margin: [9, 0, 0, 0] },
+    ];
+  }
+
+  function cvDivulgacion() {
+    const lista = ((ctx.content.outreach || {}).items || []);
+    if (!lista.length) return [];
+    const cuenta = lista.reduce((a, x) => (a[x.kind] = (a[x.kind] || 0) + 1, a),
+                                {});
+    return [
+      barra(t("rec.tab.out"), lista.length, { color: AZUL, fondo: AZUL_BG }),
+      cvLinea(Object.entries(cuenta).map(([k, v]) => [v,
+        (v === 1 ? t("out." + k) : t(`out.${k}.p`)).toLowerCase()])),
+    ];
+  }
+
+  /* "ago 2017", para la estancia en una linea. */
+  function fechaCorta(iso) {
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? ""
+      : d.toLocaleDateString(loc(), { month: "short", year: "numeric" });
+  }
+
+  function cvContenido(img, seleccion) {
     const fmt = nf();
     const m = ctx.profile.metrics;
-    const bloques = [identidad(img, t("pdf.kicker.cv")), cifras()];
+    // Sin seleccion, el curriculum de siempre.
+    const sel = { ...cvPorDefecto(), ...(seleccion || {}) };
+    const bloques = [identidad(img, t("pdf.kicker.cv"))];
+    if (sel.metrics) bloques.push(cifras());
 
     // Las tres lineas de investigacion, en un renglon
-    const lineas = (ctx.content.lines || [])
-      .map((l) => (l[ctx.lang] || {}).title).filter(Boolean);
+    const lineas = sel.lines
+      ? (ctx.content.lines || []).map((l) => (l[ctx.lang] || {}).title)
+          .filter(Boolean)
+      : [];
     if (lineas.length) {
       bloques.push({
         text: lineas.join("   ·   "),
@@ -988,11 +1267,14 @@
     }
 
     // Publicaciones seleccionadas
-    bloques.push(barra(t("cv.pubs"), `${CV_PUBS} / ${fmt.format(m.jcr_articles)}`,
-      { color: AZUL, fondo: AZUL_BG }));
-    bloques.push({ text: t("cv.pubs.rule"), style: "meta",
-                   margin: [0, 0, 0, 7] });
-    cvSeleccion().forEach((pub, i) => { bloques.push(referencia(pub, i)); });
+    if (sel.pubs) {
+      bloques.push(barra(t("cv.pubs"),
+        `${CV_PUBS} / ${fmt.format(m.jcr_articles)}`,
+        { color: AZUL, fondo: AZUL_BG }));
+      bloques.push({ text: t("cv.pubs.rule"), style: "meta",
+                     margin: [0, 0, 0, 7] });
+      cvSeleccion().forEach((pub, i) => { bloques.push(referencia(pub, i)); });
+    }
 
     // Proyectos: primero los que dirige, luego los mas recientes
     const lidera = (x) => x.role === "ip" || x.role === "co-ip"
@@ -1003,10 +1285,12 @@
       "director": t("proj.director"),
       "researcher": t("g.role.researcher"),
     };
-    const elegidos = ctx.content.projects.slice()
-      .sort((a, b) => (lidera(b) ? 1 : 0) - (lidera(a) ? 1 : 0)
-        || Number(b.from) - Number(a.from))
-      .slice(0, 6);
+    const elegidos = sel.projects
+      ? ctx.content.projects.slice()
+          .sort((a, b) => (lidera(b) ? 1 : 0) - (lidera(a) ? 1 : 0)
+            || Number(b.from) - Number(a.from))
+          .slice(0, 6)
+      : [];
     if (elegidos.length) {
       const ahora = new Date().getFullYear();
       const eur = euros();
@@ -1037,20 +1321,32 @@
       });
     }
 
+    // La estancia, cuando se pide: cuatro lineas, no mas.
+    if (sel.stay) bloques.push(...cvEstancia());
+
     // Docencia y supervision, en cifras y en dos renglones
-    bloques.push(barra(t("teach.h"), null, { color: AZUL, fondo: AZUL_BG }));
-    const cifrasDoc = ctx.content.teaching_figures;
-    if (cifrasDoc) {
-      bloques.push(cvLinea(cifrasDoc.items
-        .map((x) => [fmt.format(x.value), t(x.key).toLowerCase()])));
+    if (sel.teaching) {
+      bloques.push(barra(t("teach.h"), null, { color: AZUL, fondo: AZUL_BG }));
+      const cifrasDoc = ctx.content.teaching_figures;
+      if (cifrasDoc) {
+        bloques.push(cvLinea(cifrasDoc.items
+          .map((x) => [fmt.format(x.value), t(x.key).toLowerCase()])));
+      }
+      const sup = [[ctx.content.theses.length, t("sup.h.phd").toLowerCase()]];
+      ["tfm", "tfg", "prac"].forEach((kind) => {
+        const n = (ctx.content.tfgs || [])
+          .filter((x) => x.kind === kind).length;
+        if (n) sup.push([n, t("sup.h." + kind).toLowerCase()]);
+      });
+      bloques.push(cvLinea(sup));
+      const fuera = ctx.content.teaching_abroad;
+      if (fuera && (fuera.items || []).length) {
+        const horas = fuera.items.reduce((a, x) => a + (x.hours || 0), 0);
+        bloques.push(cvLinea([[t("teach.hours").replace("{n}", horas),
+                               t("teach.abroad").toLowerCase()]]));
+      }
     }
-    const sup = [[ctx.content.theses.length, t("sup.h.phd").toLowerCase()]];
-    ["tfm", "tfg", "prac"].forEach((kind) => {
-      const n = (ctx.content.tfgs || []).filter((x) => x.kind === kind).length;
-      if (n) sup.push([n, t("sup.h." + kind).toLowerCase()]);
-    });
-    bloques.push(cvLinea(sup));
-    const pid = ctx.content.teaching_projects;
+    const pid = sel.pid ? ctx.content.teaching_projects : null;
     if (pid) {
       bloques.push({
         text: [
@@ -1073,8 +1369,8 @@
         .map((a) => ({ year: a.year, text: a[ctx.lang] })),
     ].sort((a, b) => (b.year || 0) - (a.year || 0));
 
-    bloques.push(barra(t("rec.h"), premios.length));
-    premios.slice(0, 4).forEach((a) => {
+    if (sel.awards) bloques.push(barra(t("rec.h"), premios.length));
+    (sel.awards ? premios.slice(0, 4) : []).forEach((a) => {
       bloques.push({
         unbreakable: true,
         margin: [0, 0, 0, 5],
@@ -1085,8 +1381,8 @@
         ],
       });
     });
-    const patentes = ctx.content.patents || [];
-    const soft = ctx.content.ip || [];
+    const patentes = sel.ip ? (ctx.content.patents || []) : [];
+    const soft = sel.ip ? (ctx.content.ip || []) : [];
     if (patentes.length || soft.length) {
       const resumen = [];
       patentes.forEach((x) => resumen.push(
@@ -1095,6 +1391,9 @@
         t("rec.ip.soft").toLowerCase()]);
       bloques.push(cvLinea(resumen));
     }
+
+    if (sel.service) bloques.push(...cvServicio());
+    if (sel.outreach) bloques.push(...cvDivulgacion());
 
     // Colofon: de donde salen los numeros y donde esta todo lo demas
     // Colofon corto: el largo del dosier se comia dos lineas mas y
@@ -1119,7 +1418,7 @@
      pagina en el dosier. */
   let modo = "dosier";
 
-  function documento(recursos, cual) {
+  function documento(recursos, cual, seleccion) {
     modo = cual === "cv" ? "cv" : "dosier";
     // Admite la foto suelta por compatibilidad con la pagina de
     // prueba, que llamaba a documento(dataUri).
@@ -1137,7 +1436,7 @@
         author: "Javier Gómez Pilar",
         subject: t("hero.eyebrow"),
       },
-      content: modo === "cv" ? cvContenido(img) : [
+      content: modo === "cv" ? cvContenido(img, seleccion) : [
         identidad(img),
         cifras(),
         indice(),
@@ -1242,14 +1541,15 @@
     return `Javier-Gomez-Pilar-${que}-${ctx.lang}-${hoy}.pdf`;
   }
 
-  function genera(contexto, cual) {
+  function genera(contexto, cual, seleccion) {
     ctx = contexto;
     if (!ctx?.content || !ctx?.profile) {
       return Promise.reject(new Error("sin datos"));
     }
     return Promise.all([libreria(), foto(), silueta(RUTA_ATENEA, AZUL)])
       .then(([, retrato, atenea]) => {
-        window.pdfMake.createPdf(documento({ retrato, atenea }, cual))
+        window.pdfMake
+          .createPdf(documento({ retrato, atenea }, cual, seleccion))
           .download(nombreFichero(cual));
       });
   }
@@ -1257,6 +1557,10 @@
   // document(), foto() y setCtx() los usa la comprobación del PDF.
   window.JGPPdf = {
     generate: genera,
+    // El checklist del curriculum se dibuja con esta lista, que es la
+    // misma que arma el documento.
+    piezas: CV_PIEZAS,
+    porDefecto: cvPorDefecto,
     document: documento,
     foto,
     silueta,

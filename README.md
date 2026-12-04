@@ -452,6 +452,16 @@ tiene un bloque `es` y un bloque `en`; si añades uno, añade los dos.
 - **`teaching_events`** — las jornadas y talleres para estudiantes que ha
   coordinado o impartido. Van debajo de los PID porque es de donde salen casi
   todos: el PID es el proyecto, esto es lo que el proyecto produjo.
+- **El PDF** sale de `assets/js/pdf.js` y son dos documentos. El **dosier** lo
+  lleva todo: desde que se amplió, también el resumen de cada proyecto, lo que
+  él hizo en él y el equipo entero, la estancia con su artículo, las horas de
+  Ottawa, las jornadas, los contratos del 83 y la divulgación. Ese texto largo
+  va **debajo** de la ficha del proyecto y no dentro, porque la ficha es una
+  caja y una caja no se parte: metido dentro dejaba media página en blanco cada
+  vez que un resumen no cabía entero. El **currículum** se arma a la carta: al
+  pedirlo se abre un checklist, y las secciones están declaradas una sola vez
+  en `CV_PIEZAS`, que es con lo que se dibuja el diálogo y con lo que se compone
+  el documento, de modo que no pueden descuadrarse.
 - **`training`** — la formación recibida. Solo la cifra: el detalle, veintitantos
   certificados de asistencia a cursos y seminarios, no se publica, porque una
   lista de asistencias no dice nada de nadie. La página de evidencias sí la

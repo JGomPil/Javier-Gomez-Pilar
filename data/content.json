@@ -191,7 +191,10 @@
    "pr.mine": "Mi aportación",
    "pr.period": "Periodo",
    "pr.team": "Equipo de investigación",
-   "pr.team.work": "Equipo de trabajo"
+   "pr.team.work": "Equipo de trabajo",
+   "pr.director": "Director",
+   "pr.works": "Publicaciones con esta financiación",
+   "pr.about.works": "Resumen, aportación y publicaciones"
   },
   "en": {
    "skip": "Skip to content",
@@ -377,7 +380,10 @@
    "pr.mine": "My contribution",
    "pr.period": "Period",
    "pr.team": "Research team",
-   "pr.team.work": "Work team"
+   "pr.team.work": "Work team",
+   "pr.director": "Supervisor",
+   "pr.works": "Publications funded by this grant",
+   "pr.about.works": "Summary, contribution and publications"
   }
  },
  "epigraph": {
@@ -475,7 +481,11 @@
    "amount": 113700,
    "amount_basis": "uva",
    "start": "2026-02-16",
-   "end": "2030-01-27"
+   "end": "2030-01-27",
+   "director": "Javier Gómez Pilar",
+   "team": [
+    "Jorge Gijón Ortego"
+   ]
   },
   {
    "acronym": "",
@@ -607,7 +617,10 @@
    "amount_basis": "total",
    "coip": "Javier Gómez Pilar",
    "start": "2023-07-01",
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "grants": [
+    "0043_NET4SLEEP_2_E"
+   ]
   },
   {
    "acronym": "EuroAGE+",
@@ -633,7 +646,10 @@
    "coip": "Víctor Martínez Cagigal",
    "amount_basis": "total",
    "start": "2023-07-01",
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "grants": [
+    "0043_EUROAGE_4_E"
+   ]
   },
   {
    "acronym": "Tattoo4Sleep",
@@ -865,7 +881,10 @@
    "coip": "Carlos Gómez Peña",
    "amount_basis": "total",
    "start": "2017-10-01",
-   "end": "2022-12-31"
+   "end": "2022-12-31",
+   "grants": [
+    "0702_MIGRAINEE_2_E"
+   ]
   },
   {
    "acronym": "",

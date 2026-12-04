@@ -4436,6 +4436,204 @@
    }
   },
   "new": [],
-  "conflicts": []
+  "conflicts": [],
+  "works": {
+   "NET4SLEEP": [
+    {
+     "title": "A subject-based association network defines new pediatric sleep apnea phenotypes with different odds of recovery after treatment",
+     "year": 2026,
+     "journal": "Computer Methods and Programs in Biomedicine",
+     "doi": "10.1016/j.cmpb.2025.109209"
+    }
+   ],
+   "DEEPXSLEEP": [
+    {
+     "title": "A subject-based association network defines new pediatric sleep apnea phenotypes with different odds of recovery after treatment",
+     "year": 2026,
+     "journal": "Computer Methods and Programs in Biomedicine",
+     "doi": "10.1016/j.cmpb.2025.109209"
+    },
+    {
+     "title": "Are we missing something? Different OSA phenotypes as a possible driver of discrepancies in cognitive recovery after CPAP treatment",
+     "year": 2023,
+     "journal": "Sleep",
+     "doi": "10.1093/sleep/zsad269"
+    },
+    {
+     "title": "Headache-related circuits and high frequencies evaluated by EEG, MRI, PET as potential biomarkers to differentiate chronic and episodic migraine: Evidence from a systematic review",
+     "year": 2022,
+     "journal": "Journal of Headache and Pain",
+     "doi": "10.1186/s10194-022-01465-1"
+    },
+    {
+     "title": "Slow EEG Oscillation to Characterize Pediatric Sleep Apnea and Associated Cognitive Impairments",
+     "year": 2022,
+     "journal": "44th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC 2022)",
+     "doi": "10.1109/embc48229.2022.9871469"
+    }
+   ],
+   "SLEEPCONCEPT": [
+    {
+     "title": "A subject-based association network defines new pediatric sleep apnea phenotypes with different odds of recovery after treatment",
+     "year": 2026,
+     "journal": "Computer Methods and Programs in Biomedicine",
+     "doi": "10.1016/j.cmpb.2025.109209"
+    },
+    {
+     "title": "Are we missing something? Different OSA phenotypes as a possible driver of discrepancies in cognitive recovery after CPAP treatment",
+     "year": 2023,
+     "journal": "Sleep",
+     "doi": "10.1093/sleep/zsad269"
+    },
+    {
+     "title": "Headache-related circuits and high frequencies evaluated by EEG, MRI, PET as potential biomarkers to differentiate chronic and episodic migraine: Evidence from a systematic review",
+     "year": 2022,
+     "journal": "Journal of Headache and Pain",
+     "doi": "10.1186/s10194-022-01465-1"
+    },
+    {
+     "title": "Slow EEG Oscillation to Characterize Pediatric Sleep Apnea and Associated Cognitive Impairments",
+     "year": 2022,
+     "journal": "44th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC 2022)",
+     "doi": "10.1109/embc48229.2022.9871469"
+    }
+   ],
+   "SIMPLICITY": [
+    {
+     "title": "(Attenuated) hallucinations join basic symptoms in a transdiagnostic network cluster analysis",
+     "year": 2022,
+     "journal": "Schizophrenia Research",
+     "doi": "10.1016/j.schres.2022.02.018"
+    },
+    {
+     "title": "Overcoming rest-task divide – Abnormal temporo-spatial dynamics and its cognition in schizophrenia",
+     "year": 2021,
+     "journal": "Schizophrenia Bulletin",
+     "doi": "10.1093/schbul/sbaa178"
+    },
+    {
+     "title": "Pediatric Sleep Apnea: The Overnight Electroencephalogram as a Phenotypic Biomarker",
+     "year": 2021,
+     "journal": "Frontiers in Neuroscience",
+     "doi": "10.3389/fnins.2021.644697"
+    },
+    {
+     "title": "Spectral and temporal characterization of sleep spindles – Methodological implications",
+     "year": 2021,
+     "journal": "Journal of Neural Engineering",
+     "doi": "10.1088/1741-2552/abe8ad"
+    },
+    {
+     "title": "The role of gene to gene interaction in the breast's genomic signature of pregnancy",
+     "year": 2021,
+     "journal": "Scientific Reports",
+     "doi": "10.1038/s41598-021-81704-8"
+    },
+    {
+     "title": "Exploring EEG spectral patterns in episodic and chronic migraine during interictal state: Determining frequencies of interest in resting state",
+     "year": 2020,
+     "journal": "Pain Medicine",
+     "doi": "10.1093/pm/pnaa117"
+    },
+    {
+     "title": "Asynchronous Control of ERP-based BCI Spellers Using Steady-State Visual Evoked Potentials Elicited by Peripheral Stimuli",
+     "year": 2019,
+     "journal": "IEEE Transactions on Neural Systems and Rehabilitation Engineering",
+     "doi": "10.1109/tnsre.2019.2934645"
+    },
+    {
+     "title": "Towards an Accessible Use of Smartphone-Based Social Networks through Brain-Computer Interfaces",
+     "year": 2019,
+     "journal": "Expert Systems With Applications",
+     "doi": "10.1016/j.eswa.2018.11.026"
+    }
+   ],
+   "MIGRAINEE": [
+    {
+     "title": "Schizophrenia induces abnormal frequency-dependent patterns of dynamic brain network reconﬁguration during an auditory oddball task",
+     "year": 2022,
+     "journal": "Journal of Neural Engineering",
+     "doi": "10.1088/1741-2552/ac514e"
+    },
+    {
+     "title": "Exploring the Alterations in the Distribution of Neural Network Weights in Dementia Due to Alzheimer’s Disease",
+     "year": 2021,
+     "journal": "Entropy",
+     "doi": "10.3390/e23050500"
+    }
+   ],
+   "COGNITION": [
+    {
+     "title": "Overcoming rest-task divide – Abnormal temporo-spatial dynamics and its cognition in schizophrenia",
+     "year": 2021,
+     "journal": "Schizophrenia Bulletin",
+     "doi": "10.1093/schbul/sbaa178"
+    },
+    {
+     "title": "Pediatric Sleep Apnea: The Overnight Electroencephalogram as a Phenotypic Biomarker",
+     "year": 2021,
+     "journal": "Frontiers in Neuroscience",
+     "doi": "10.3389/fnins.2021.644697"
+    }
+   ],
+   "Alzhéimer": [
+    {
+     "title": "Towards an Accessible Use of Smartphone-Based Social Networks through Brain-Computer Interfaces",
+     "year": 2019,
+     "journal": "Expert Systems With Applications",
+     "doi": "10.1016/j.eswa.2018.11.026"
+    },
+    {
+     "title": "Altered predictive capability of the brain network EEG model in schizophrenia during cognition",
+     "year": 2018,
+     "journal": "Schizophrenia Research",
+     "doi": "10.1016/j.schres.2018.04.043"
+    },
+    {
+     "title": "Deficits of entropy modulation in schizophrenia are predicted by functional connectivity strength in the theta band and structural clustering",
+     "year": 2018,
+     "journal": "Neuroimage-Clinical",
+     "doi": "10.1016/j.nicl.2018.02.005"
+    },
+    {
+     "title": "Relations between structural and EEG-based graph metrics in healthy controls and schizophrenia patients",
+     "year": 2018,
+     "journal": "Human Brain Mapping",
+     "doi": "10.1002/hbm.24066"
+    },
+    {
+     "title": "An Asynchronous P300-Based Brain-Computer Interface Web Browser for Severely Disabled People",
+     "year": 2017,
+     "journal": "IEEE Transactions on Neural Systems and Rehabilitation Engineering",
+     "doi": "10.1109/tnsre.2016.2623381"
+    },
+    {
+     "title": "Exploring non-stationarity patterns in schizophrenia: neural reorganization abnormalities in the alpha band",
+     "year": 2017,
+     "journal": "Journal of Neural Engineering",
+     "doi": "10.1088/1741-2552/aa6e05"
+    },
+    {
+     "title": "Functional EEG network analysis in schizophrenia: Evidence of larger segregation and deficit of modulation",
+     "year": 2017,
+     "journal": "Progress in Neuro-Psychopharmacology & Biological Psychiatry",
+     "doi": "10.1016/j.pnpbp.2017.03.004"
+    }
+   ],
+   "ESC-MEG": [
+    {
+     "title": "Adaptive Stacked Generalization for Multiclass Motor Imagery-based Brain Computer Interfaces",
+     "year": 2015,
+     "journal": "IEEE Transactions on Neural Systems and Rehabilitation Engineering",
+     "doi": "10.1109/tnsre.2015.2398573"
+    },
+    {
+     "title": "Adaptive semi-supervised classification to reduce intersession non-stationarity in multiclass motor imagery-based brain computer interfaces",
+     "year": 2015,
+     "journal": "Neurocomputing",
+     "doi": "10.1016/j.neucom.2015.02.005"
+    }
+   ]
+  }
  }
 }

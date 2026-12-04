@@ -657,6 +657,9 @@
     // total del proyecto y el del Portal solo la parte de la UVa.
     const portal = state.profile.projects || {};
     const capa = portal.overlay || {};
+    // Publicaciones que declaran la ayuda de cada proyecto, segun lo
+    // que el propio articulo registro en Crossref.
+    const papeles = portal.works || {};
     const propios = state.content.projects.map((p) => {
       const extra = capa[p.acronym] || capa[p.label];
       if (!extra) return p;
@@ -726,6 +729,9 @@
           + `<b>${esc(t(clave))}</b> ${highlightName(nombre)}</span>`;
       };
       const gente = [
+        // Un contrato predoctoral no tiene IP: tiene quien dirige el
+        // trabajo. El rotulo lo dice, en lugar de llamarle IP.
+        p.director ? quienDirige("pr.director", p.director) : "",
         p.ip ? quienDirige("pr.ip", p.ip) : "",
         p.coip ? quienDirige("pr.coip", p.coip) : "",
       ].filter(Boolean).join("");
@@ -762,10 +768,30 @@
       // Lo que se lee con calma —el planteamiento del proyecto y que
       // hizo el en concreto— sigue plegado: son parrafos, y veintitres
       // seguidos no se pueden recorrer de un vistazo.
+      // Lo primero que mira una comision de acreditacion es que el
+      // proyecto haya producido algo. Cada entrada lleva su DOI, que es
+      // lo que permite comprobarlo sin creerse la pagina.
+      const obras = papeles[p.acronym] || papeles[p.label] || p.works || [];
+      const listaObras = obras.map((w) => `<li>`
+        + `<span class="w-title">${esc(w.title)}</span>`
+        // Un titulo que ya acaba en interrogacion no lleva punto detras.
+        + (/[.?!]$/.test(w.title) ? "" : ".")
+        + (w.journal ? ` <i>${esc(w.journal)}</i>` : "")
+        + (w.year ? `, ${esc(w.year)}` : "")
+        + (w.doi
+            ? `. <a href="https://doi.org/${esc(w.doi)}" target="_blank"`
+              + ` rel="noopener">${esc(w.doi)}</a>`
+            : "")
+        + `</li>`).join("");
+
       const texto = [
         P.summary ? `<p class="about">${esc(P.summary)}</p>` : "",
         P.mine
           ? `<p class="mine"><b>${esc(t("pr.mine"))}</b> ${esc(P.mine)}</p>`
+          : "",
+        listaObras
+          ? `<div class="works"><b>${esc(t("pr.works"))}</b>`
+            + `<ol>${listaObras}</ol></div>`
           : "",
       ].filter(Boolean).join("");
 
@@ -781,7 +807,8 @@
           ${datos ? `<p class="meta">${datos}</p>` : ""}
           ${ficha ? `<div class="proj-facts">${ficha}</div>` : ""}
           ${texto ? `<details class="proj-card">`
-            + `<summary>${esc(t("pr.about"))}</summary>`
+            + `<summary>${esc(t(obras.length ? "pr.about.works"
+                                             : "pr.about"))}</summary>`
             + `<div class="proj-card__body">${texto}</div></details>` : ""}
         </article>`;
     }).join("");

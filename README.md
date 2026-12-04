@@ -153,6 +153,7 @@ dotación de 0,01 €.
 | Ámbito, IP, co-IP | `content.json` | Comprobados a mano contra el CVN. |
 | Fechas exactas de inicio y fin | `content.json` | Las de la resolución, del CVN. En dos fichas antiguas el Portal guarda la fecha del trámite y no la del proyecto: la retinopatía diabética figura del 5 al 10 de diciembre de 2014, cuando duró el año entero. |
 | Equipo investigador | Portal | Es quien da de alta a cada contratado, y la ficha distingue equipo de investigación y equipo de trabajo, que es la separación que hacen las convocatorias. |
+| Publicaciones del proyecto | Crossref | Las declara el propio artículo en su sección de financiación. Ver abajo. |
 | ¿Sigue vigente? | Portal | Lo marca él; sin su dato se deduce del año de fin. |
 | Enlace a la ficha | Portal | Solo existe allí. |
 
@@ -184,6 +185,41 @@ para que se le añadan después el importe total y los IP.
 Sobre los importes: los que vienen del CVN son el total del proyecto y los que
 solo conoce el Portal son la parte de la UVa. La web lo dice al lado de la
 cifra («aportación UVa»), porque mezclar ambos sin avisar engañaría.
+
+### Las publicaciones de cada proyecto
+
+Una acreditación pregunta qué ha producido cada proyecto, así que cada uno
+enseña sus publicaciones con el DOI al lado. La lista no la escribe nadie: la
+declaran los papers.
+
+El Portal también vincula publicaciones a sus proyectos, pero sirve de poco:
+de las treinta y tantas que enlaza, cuatro son suyas. La fuente buena es el
+propio artículo, que en su sección de financiación cita el código de la ayuda;
+Crossref publica ese dato junto a los metadatos del DOI. El script pide a
+Crossref los códigos de sus ochenta DOI —en lotes de veinte— y cruza cada uno
+con la referencia del proyecto. Ahora mismo eso vincula 30 publicaciones a 8
+proyectos.
+
+Dos cuidados en el cruce:
+
+- **Los códigos vienen mal escritos.** Las editoriales los pasan con guion
+  largo, a veces sin el sufijo `-I00`, y con oes por ceros y unos por ies
+  (`PID2020-115468RB100`). `codigo_ayuda()` quita todo lo que no sea
+  alfanumérico y unifica esas dos confusiones; después se admite que un código
+  sea prefijo del otro, con diez caracteres mínimos para no casar de más.
+- **Los Interreg no usan la referencia del Plan Estatal.** Por eso esos tres
+  proyectos llevan en `content.json` un campo `grants` con su código POCTEP
+  (`0043_NET4SLEEP_2_E` y los suyos). Cualquier proyecto puede llevarlo si se
+  declara con más de un código.
+
+El rótulo en la web dice «publicaciones con esta financiación» y no «derivadas»
+a propósito: lo que afirma la página es exactamente lo que afirma el artículo.
+A veces sorprende —hay trabajos de esquizofrenia bajo un proyecto de apnea—,
+pero es que esos artículos agradecen esa ayuda, y el DOI está al lado para
+comprobarlo.
+
+Si Crossref no contesta, se conservan las publicaciones ya publicadas: un
+artículo no deja de declarar su ayuda de una semana para otra.
 
 ## Editar el contenido
 
@@ -223,6 +259,12 @@ tiene un bloque `es` y un bloque `en`; si añades uno, añade los dos.
   El equipo lo pone el Portal. Un proyecto que él no recoja —Tattoo4Sleep es
   CIBER-BBN— puede llevar su `team` y su `team_work` escritos aquí: el front
   usa el del Portal cuando existe y el de aquí cuando no.
+
+  Un contrato predoctoral no tiene IP: lleva `director` en lugar de `ip`, y
+  entonces la línea de personas se rotula «Director» y no «IP».
+
+  `grants` lista códigos de ayuda adicionales con los que buscar las
+  publicaciones del proyecto, cuando no basta con `ref`.
 - **`teaching`** — asignaturas.
 - **`theses`** — tesis en dirección. No incluyas números de expediente.
 - **`tfgs`** — Trabajos de Fin de Grado y de Máster dirigidos, sacados de los

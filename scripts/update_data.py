@@ -590,6 +590,113 @@ def portal_projects() -> list[dict] | None:
     return out
 
 
+# --- Crossref: which papers declare which grant ------------------------------
+#
+# Las acreditaciones piden las publicaciones de cada proyecto. El Portal
+# apenas vincula cuatro, y casi ninguna suya. La fuente buena es el
+# propio articulo: en su seccion de financiacion declara el codigo de la
+# ayuda, y Crossref lo publica junto a los metadatos del DOI. Asi que la
+# lista no la escribe nadie: la declaran los papers.
+
+CROSSREF = "https://api.crossref.org/works"
+CROSSREF_LOTE = 20          # DOIs por peticion; la URL no se dispara
+
+
+def doi_limpio(doi: str) -> str:
+    return re.sub(r"^https?://(dx\.)?doi\.org/", "",
+                  (doi or "").strip()).strip().rstrip(".").lower()
+
+
+def codigo_ayuda(texto: str) -> str:
+    """Normaliza un codigo de ayuda para poder compararlo.
+
+    Crossref guarda lo que escribio la editorial: con guion largo en vez
+    de corto, a veces sin el sufijo -I00, y con oes por ceros y unos por
+    ies ("PID2020-115468RB100"). Se quita todo lo que no sea alfanumerico
+    y se unifican esas dos confusiones."""
+    texto = (texto or "").replace("\\u2013", "-")
+    texto = re.sub(r"[\u2010-\u2015]", "-", texto)
+    texto = re.sub(r"[^A-Z0-9]", "", texto.upper())
+    return texto.replace("O", "0").replace("I", "1")
+
+
+def crossref_awards(dois: list[str]) -> dict[str, set[str]]:
+    """Codigos de ayuda que declara cada DOI. Lo que no conteste se
+    queda sin codigos, que es lo mismo que no declarar ninguno."""
+    fuera: dict[str, set[str]] = {}
+    for i in range(0, len(dois), CROSSREF_LOTE):
+        lote = dois[i:i + CROSSREF_LOTE]
+        url = (f"{CROSSREF}?rows={CROSSREF_LOTE}&select=DOI,funder&filter="
+               + quote(",".join("doi:" + d for d in lote), safe=":,/.-"))
+        try:
+            items = fetch_json(url)["message"]["items"]
+        except Exception as exc:                   # noqa: BLE001
+            print(f"  Crossref no contesta ({exc}); ese lote se queda sin "
+                  f"publicaciones de proyecto.", file=sys.stderr)
+            continue
+        for it in items:
+            fuera[doi_limpio(it.get("DOI"))] = {
+                codigo_ayuda(a)
+                for f in (it.get("funder") or [])
+                for a in (f.get("award") or [])
+            }
+        time.sleep(0.3)
+    return fuera
+
+
+def project_works(publications: list[dict]) -> dict[str, list[dict]]:
+    """Publicaciones suyas que declaran la ayuda de cada proyecto.
+
+    Se cruza por el codigo de la convocatoria, no por el titulo: un
+    articulo pertenece al proyecto que dice financiarlo, y eso es
+    justo lo que hay que acreditar."""
+    try:
+        content = json.loads(CONTENT.read_text(encoding="utf-8"))
+    except Exception as exc:                        # noqa: BLE001
+        print(f"  content.json unreadable ({exc}); no project papers.",
+              file=sys.stderr)
+        return {}
+
+    # Un proyecto puede declararse con mas de un codigo: los Interreg no
+    # usan la referencia del Plan Estatal, asi que llevan "grants".
+    proyectos: dict[str, list[str]] = {}
+    for p in content.get("projects", []):
+        clave = p.get("acronym") or p.get("label")
+        codigos = [codigo_ayuda(c) for c in
+                   ([p["ref"]] if p.get("ref") else []) + (p.get("grants") or [])]
+        codigos = [c for c in codigos if len(c) >= 8]
+        if clave and codigos:
+            proyectos[clave] = codigos
+    if not proyectos:
+        return {}
+
+    dois = [doi_limpio(p["doi"]) for p in publications if p.get("doi")]
+    declarados = crossref_awards(dois)
+    print(f"  {sum(1 for v in declarados.values() if v)} of {len(dois)} papers "
+          f"declare a grant", flush=True)
+
+    obras: dict[str, list[dict]] = {}
+    for pub in publications:
+        suyos = {c for c in declarados.get(doi_limpio(pub.get("doi")), set())
+                 if len(c) >= 10}
+        if not suyos:
+            continue
+        for clave, codigos in proyectos.items():
+            # Uno puede ser prefijo del otro: la editorial se come a
+            # veces el sufijo de la referencia.
+            if any(a.startswith(c) or c.startswith(a)
+                   for c in codigos for a in suyos):
+                obras.setdefault(clave, []).append({
+                    "title": pub["title"],
+                    "year": pub["year"],
+                    "journal": pub.get("journal", ""),
+                    "doi": doi_limpio(pub["doi"]),
+                })
+    for lista in obras.values():
+        lista.sort(key=lambda w: (-w["year"], w["title"]))
+    return obras
+
+
 CONTENT = Path(__file__).resolve().parent.parent / "data" / "content.json"
 
 
@@ -1032,6 +1139,8 @@ VIGILADOS = (
     ("miembros de equipo", lambda d: sum(
         len(p.get("team") or []) + len(p.get("team_work") or [])
         for p in d["projects"]["overlay"].values())),
+    ("publicaciones de proyecto", lambda d: sum(
+        len(v) for v in (d["projects"].get("works") or {}).values())),
     ("coautores", lambda d: d["collaboration"]["total_coauthors"]),
     ("citas (WoS)", lambda d: (d["metrics"].get("wos") or {}).get("citations")),
     ("indice h (WoS)", lambda d: (d["metrics"].get("wos") or {}).get("h_index")),
@@ -1176,6 +1285,22 @@ def main() -> int:
               f"{len(proyectos['overlay'])} matched, "
               f"{len(proyectos['new'])} not on the list, "
               f"{len(proyectos['conflicts'])} disagreements", flush=True)
+
+    print("Asking Crossref which papers declare which grant ...", flush=True)
+    obras = project_works(publications)
+    if obras:
+        proyectos["works"] = obras
+        print(f"  {sum(len(v) for v in obras.values())} papers across "
+              f"{len(obras)} projects", flush=True)
+    else:
+        # Crossref caido o sin respuesta: se conserva lo ya publicado,
+        # que no envejece —un articulo no deja de declarar su ayuda—.
+        heredadas = ((anterior or {}).get("projects") or {}).get("works")
+        if heredadas:
+            proyectos["works"] = heredadas
+            print(f"  Crossref no ha dado nada; se conservan las "
+                  f"{sum(len(v) for v in heredadas.values())} publicaciones "
+                  f"ya publicadas", flush=True)
 
     data = {
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

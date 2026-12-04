@@ -1891,6 +1891,30 @@ h2[data-icon] {
 }
 
 .project .proj-card__body p { margin: .5rem 0 0; }
+
+/* Las publicaciones del proyecto, con su DOI: es lo que permite
+   comprobar que el proyecto dio algo sin fiarse de esta pagina. */
+.project .proj-card__body .works { margin-top: .8rem; }
+
+.project .proj-card__body .works ol {
+  margin: .35rem 0 0; padding-left: 1.15rem;
+  font: 400 .8rem/1.6 var(--data);
+  color: var(--muted);
+  max-width: var(--measure);
+}
+
+.project .proj-card__body .works li { margin-top: .4rem; }
+.project .proj-card__body .works li::marker { color: var(--muted); }
+.project .proj-card__body .works .w-title { color: var(--ink-soft); }
+.project .proj-card__body .works i { font-style: italic; }
+
+.project .proj-card__body .works a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  word-break: break-word;
+}
+.project .proj-card__body .works a:hover { border-bottom-color: currentColor; }
 .project .proj-card__body .about {
   font-size: .875rem; line-height: 1.62; color: var(--ink-soft);
   margin-top: .2rem;

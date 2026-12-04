@@ -435,6 +435,29 @@ tiene un bloque `es` y un bloque `en`; si añades uno, añade los dos.
   ancho/alto —una mascara no la deduce— y `escala` corrige el tamano aparente,
   porque a la misma altura un sello cuadrado pesa mucho menos que un rotulo
   apaisado. Los originales en color estan en `fuentes/logos/`.
+- **`stays`** — las estancias de investigación. Solo hay una, la de Ottawa de
+  2017: la ayuda de movilidad del CIBER-BBN de 2021 se concedió pero no se
+  disfrutó, así que no figura. `coauthor` es el apellido del anfitrión y sirve
+  para que la web cuente sola las publicaciones conjuntas que hay en
+  `profile.json`; `paper` es el artículo que salió de la estancia. Una
+  estancia no se mide en meses, se mide en lo que sigue produciendo.
+- **`teaching_abroad`** — las horas impartidas en la Universidad de Ottawa, que
+  no son docencia reglada y por eso no están en la tabla de asignaturas, pero
+  en una acreditación cuentan y además cuentan como internacionales.
+- **`contracts`** — los contratos del artículo 83 de la LOU. No son
+  convocatorias competitivas, así que no van con los proyectos: van en la
+  pestaña de propiedad intelectual, que es donde la acreditación busca la
+  transferencia.
+- **`outreach`** — las actividades de divulgación. `url` solo se rellena cuando
+  la pieza se encuentra en abierto; los recortes que el GIB guarda en su
+  intranet no sirven, porque no se pueden abrir desde fuera.
+- **`sexenios`** — los sexenios de investigación. No hay fuente automática: se
+  escriben a mano, con sus periodos.
+- **`teaching_projects`** — los proyectos de innovación docente. Los de ATENEA
+  llevan `ips`; los anteriores son participación y llevan `rating`, la
+  valoración oficial de la UVa (Excelente, Destacado, Apto o No apto), que es
+  lo que los distingue de un simple «participó». Los certificados están en
+  `fuentes/AcreditacionMeritos_JavierGomezPilar.pdf`.
 - **`simulab`** y el campo del mismo nombre en cada asignatura — los
   simuladores web que Javier escribe para sus clases, en JGomPil/simulab. El
   repositorio se llamaba `docencia` y, al renombrarlo, GitHub Pages dejó de

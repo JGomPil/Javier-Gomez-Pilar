@@ -2320,3 +2320,22 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
 .stay-paper b { font-weight: 600; color: var(--ink); }
 .stay-paper a { color: var(--accent-ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
 .stay-paper a:hover { border-bottom-color: currentColor; }
+/* La valoración oficial de un PID es el dato que lo distingue de
+   "participó": va aparte y en su propia línea. */
+.course .rated {
+  display: block; margin-top: .18rem; font-style: normal;
+  font: 500 .68rem/1.5 var(--data); letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted);
+}
+.course .rated b { color: var(--accent-ink); font-weight: 600; }
+.abroad-where { margin: .1rem 0 .9rem; font-size: .85rem; color: var(--ink-soft); }
+.abroad { list-style: none; margin: 0; padding: 0; }
+.abroad li {
+  display: grid; grid-template-columns: 3.2rem 1fr; gap: .2rem .9rem;
+  padding: .6rem 0; border-top: 1px solid var(--rule); font-size: .855rem;
+}
+.ab-when { font: 500 .78rem/1.6 var(--data); color: var(--muted); font-variant-numeric: tabular-nums; }
+.ab-body b { font-weight: 600; color: var(--ink); }
+.ab-body > span { display: block; color: var(--muted); font-size: .8rem; margin-top: .15rem; }
+.patent.contract { border-left-color: var(--warm-mark, var(--accent)); margin-top: 1.1rem; }
+.contract-what { margin: .45rem 0 0; font-size: .845rem; color: var(--ink-soft); max-width: var(--measure); }

@@ -1005,12 +1005,23 @@
     if (!host || !cfg) return;
     host.innerHTML = `
       <h4 class="pids-h">${esc(t("pid.h"))}</h4>`
-      + cfg.items.map((x) => `
+      + cfg.items.map((x) => {
+        // De los proyectos en que solo participo, lo que cuenta es la
+        // valoracion que les puso la UVa al cerrarlos; de los que
+        // dirige, quienes los dirigen.
+        const pie = [
+          x.call, x.course,
+          x.ips ? ips(x) : "",
+          x.team ? t("pid.team").replace("{n}", x.team) : "",
+        ].filter(Boolean).join(" \u00b7 ");
+        return `
         <div class="course">
           <b>${esc(x[state.lang])}</b>
-          <span>${esc(x.call)} \u00b7 ${esc(x.course)} \u00b7 `
-          + `${esc(ips(x))}</span>
-        </div>`).join("");
+          <span>${esc(pie)}</span>
+          ${x.rating ? `<em class="rated">${esc(t("pid.rated"))} `
+            + `<b>${esc(x.rating)}</b></em>` : ""}
+        </div>`;
+      }).join("");
   }
 
   /* La guia docente de cada asignatura, en la web de la UVa.
@@ -1044,6 +1055,35 @@
       + `-webkit-mask-image:url('${ruta}');mask-image:url('${ruta}');`
       + `--prop:${Number(L.proporcion) || 1};`
       + `--esc:${Number(L.escala) || 1}"></span>`;
+  }
+
+  /* Docencia impartida fuera: setenta y nueve horas en Ottawa que no
+     son docencia reglada y por eso no estan en la tabla de
+     asignaturas, pero que en una acreditacion cuentan, y ademas
+     cuentan como internacionales. */
+  function renderTeachingAbroad() {
+    const host = $("#teaching-abroad");
+    const cfg = state.content.teaching_abroad;
+    if (!host || !cfg) return;
+    const total = (cfg.items || []).reduce((a, x) => a + (x.hours || 0), 0);
+    host.innerHTML = `
+      <h3 class="sub">${esc(t("teach.abroad"))}</h3>
+      <p class="abroad-where">${esc(cfg.centre)} · `
+      + `<span class="nm">${esc(t("teach.hours").replace("{n}", total))}</span></p>
+      <ul class="abroad">`
+      + (cfg.items || [])
+        .slice()
+        .sort((a, b) => String(a.date).localeCompare(String(b.date)))
+        .map((x) => {
+          const L = x[state.lang] || {};
+          return `<li>
+            <span class="ab-when">${esc(String(x.date).slice(0, 4))}</span>
+            <span class="ab-body"><b>${esc(L.name)}</b>
+              <span>${esc(L.kind)} · ${esc(L.host)} · `
+              + `${esc(t("teach.hours").replace("{n}", x.hours))}</span></span>
+          </li>`;
+        }).join("")
+      + `</ul>`;
   }
 
   function renderTeaching() {
@@ -1230,6 +1270,34 @@
             <span>${esc(t("rec.patent.of"))}: ${esc(p.holder)}</span>
           </p>
         </article>`).join("");
+    }
+
+    const conHost = $("#contracts");
+    const cfgCon = state.content.contracts;
+    if (conHost && cfgCon) {
+      // Un contrato del 83 no es una convocatoria competitiva, asi que
+      // no va con los proyectos; va aqui, que es donde la acreditacion
+      // busca la transferencia.
+      conHost.innerHTML = `<h3 class="sub">${esc(t("rec.ip.contracts"))}</h3>`
+        + (cfgCon.items || []).map((x) => {
+          const L = x[state.lang] || {};
+          const anos = `${String(x.start).slice(0, 4)}`;
+          return `
+            <article class="patent contract">
+              <p class="kicker">${icon("i-patent")}${esc(L.law)}</p>
+              <h4>${esc(L.title)}</h4>
+              <p class="refs">
+                <span class="num">${esc(L.role)}</span>
+                <span>${esc(x.company)} · ${esc(x.place)}</span>
+                <span>${esc(anos)}</span>
+                <span>${esc(new Intl.NumberFormat(
+                  state.lang === "es" ? "es-ES" : "en-GB",
+                  { style: "currency", currency: "EUR",
+                    maximumFractionDigits: 0 }).format(Number(x.amount)))}</span>
+              </p>
+              <p class="contract-what">${esc(L.what)}</p>
+            </article>`;
+        }).join("");
     }
 
     const ipHost = $("#ip-list");
@@ -1605,6 +1673,7 @@
     renderTeachingFigures();
     renderPids();
     renderTeaching();
+    renderTeachingAbroad();
     renderRecognition();
     renderStays();
     renderSimulab();

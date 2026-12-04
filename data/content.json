@@ -217,7 +217,12 @@
    "f.oa": "Acceso abierto",
    "foot.ev": "Evidencias por bloques",
    "stay.paper": "Artículo de la estancia",
-   "g.tab.list": "Lista"
+   "g.tab.list": "Lista",
+   "pid.rated": "Valorado como",
+   "pid.team": "{n} participantes",
+   "teach.abroad": "Docencia impartida en el extranjero",
+   "teach.hours": "{n} h",
+   "rec.ip.contracts": "Contratos de transferencia"
   },
   "en": {
    "skip": "Skip to content",
@@ -429,7 +434,12 @@
    "f.oa": "Open access",
    "foot.ev": "Evidence by block",
    "stay.paper": "Paper from the stay",
-   "g.tab.list": "List"
+   "g.tab.list": "List",
+   "pid.rated": "Rated",
+   "pid.team": "{n} participants",
+   "teach.abroad": "Teaching abroad",
+   "teach.hours": "{n} h",
+   "rec.ip.contracts": "Knowledge-transfer contracts"
   }
  },
  "epigraph": {
@@ -1326,8 +1336,20 @@
    "en": "Corresponding Academician, Royal Academy of Medicine and Surgery of Valladolid"
   },
   {
-   "es": "Revisor de proyectos para el Brain and Mind Research Institute y de artículos en revistas JCR",
-   "en": "Project reviewer for the Brain and Mind Research Institute and reviewer for JCR journals"
+   "es": "Editor principal del número especial «Signal Processing Techniques Applied to Complex Biological Systems», Complexity (2019-2020)",
+   "en": "Lead editor of the special issue “Signal Processing Techniques Applied to Complex Biological Systems”, Complexity (2019-2020)"
+  },
+  {
+   "es": "Editor invitado del número especial «Entropy in Brain Networks», Entropy",
+   "en": "Guest editor of the special issue “Entropy in Brain Networks”, Entropy"
+  },
+  {
+   "es": "52 revisiones de 40 manuscritos en 22 revistas JCR, verificadas en Web of Science (2017-2022)",
+   "en": "52 reviews of 40 manuscripts across 22 JCR journals, verified in Web of Science (2017-2022)"
+  },
+  {
+   "es": "Revisor de proyectos para el Brain and Mind Research Institute, Universidad de Ottawa",
+   "en": "Project reviewer for the Brain and Mind Research Institute, University of Ottawa"
   }
  ],
  "ip": [
@@ -1934,7 +1956,7 @@
   ]
  },
  "teaching_projects": {
-  "_readme": "Las cuatro convocatorias del programa ATENEA, como Proyecto de Innovacion Docente (PID) o como Mentor-UVa. 'ips' son los investigadores principales de cada una, en orden; el rotulo y la conjuncion salen de ui (pid.ips, conj.y).",
+  "_readme": "Proyectos de Innovacion Docente y Mentor-UVa. Los de ATENEA llevan 'ips', los investigadores principales en orden; el rotulo y la conjuncion salen de ui (pid.ips, conj.y). Los anteriores a ATENEA son participacion y llevan 'rating', la valoracion oficial de la UVa (Excelente, Destacado, Apto o No apto) que consta en el certificado del Vicerrectorado: en fuentes/AcreditacionMeritos_JavierGomezPilar.pdf, paginas 194 a 198.",
   "items": [
    {
     "course": "2026/27",
@@ -1976,6 +1998,47 @@
      "Javier Gómez Pilar",
      "Clara García Vicente"
     ]
+   },
+   {
+    "course": "2020/21",
+    "call": "PID",
+    "es": "Programa Orienta en el Grado en Ingeniería Biomédica en tiempos de COVID-19",
+    "en": "The Orienta programme in the Biomedical Engineering degree in COVID-19 times",
+    "rating": "Destacado",
+    "team": 14,
+    "budget": 400
+   },
+   {
+    "course": "2019/20",
+    "call": "PID",
+    "es": "Programa Orienta en el Grado en Ingeniería Biomédica",
+    "en": "The Orienta programme in the Biomedical Engineering degree",
+    "rating": "Excelente",
+    "team": 15,
+    "budget": 500
+   },
+   {
+    "course": "2019/20",
+    "call": "PID",
+    "es": "Entornos virtuales cooperativos y actividades formativas específicas para la mejora de la tutorización de Trabajos Fin de Grado y Trabajos Fin de Máster",
+    "en": "Cooperative virtual environments and specific training activities to improve the supervision of final-year and master’s projects",
+    "rating": "Apto",
+    "team": 9,
+    "budget": 170
+   },
+   {
+    "course": "2018/19",
+    "call": "PID",
+    "es": "Nuevas propuestas en la tutorización de Trabajos Fin de Grado y Trabajos Fin de Máster con el apoyo de entornos virtuales de aprendizaje colaborativo",
+    "en": "New approaches to supervising final-year and master’s projects with collaborative virtual learning environments",
+    "rating": "Excelente"
+   },
+   {
+    "course": "2018/19",
+    "call": "PID",
+    "es": "Desarrollo y evaluación del modelo de aprendizaje inverso (flipped classroom) en la docencia de la asignatura Tratamiento de Señales Biomédicas",
+    "en": "Developing and assessing the flipped classroom model in the teaching of Biomedical Signal Processing",
+    "rating": "Destacado"
    }
   ]
  },
@@ -2196,6 +2259,80 @@
     "en": {
      "title": "Home automation controlled by brain waves",
      "venue": "Open day"
+    }
+   }
+  ]
+ },
+ "teaching_abroad": {
+  "_readme": "Docencia no reglada impartida en la Universidad de Ottawa, certificada por Georg Northoff el 17/10/2022 (fuentes/AcreditacionMeritos_JavierGomezPilar.pdf, pagina 252). Son horas impartidas, no recibidas.",
+  "centre": "Institute of Mental Health Research, University of Ottawa",
+  "items": [
+   {
+    "date": "2017-11-30",
+    "hours": 70,
+    "es": {
+     "name": "Basic principles of EEG processing",
+     "kind": "Curso",
+     "host": "Royal Ottawa Mental Health"
+    },
+    "en": {
+     "name": "Basic principles of EEG processing",
+     "kind": "Course",
+     "host": "Royal Ottawa Mental Health"
+    }
+   },
+   {
+    "date": "2017-08-02",
+    "hours": 6,
+    "es": {
+     "name": "Training cycles: EEG processing and measure calculations useful in neuroscience",
+     "kind": "Ciclo formativo",
+     "host": "University of Ottawa"
+    },
+    "en": {
+     "name": "Training cycles: EEG processing and measure calculations useful in neuroscience",
+     "kind": "Training cycle",
+     "host": "University of Ottawa"
+    }
+   },
+   {
+    "date": "2020-11-04",
+    "hours": 3,
+    "es": {
+     "name": "How an engineer can help the psychologist! From chronnectomics to thought",
+     "kind": "Seminario",
+     "host": "University of Ottawa"
+    },
+    "en": {
+     "name": "How an engineer can help the psychologist! From chronnectomics to thought",
+     "kind": "Seminar",
+     "host": "University of Ottawa"
+    }
+   }
+  ]
+ },
+ "contracts": {
+  "_readme": "Contratos de transferencia al amparo del articulo 83 de la LOU. No son convocatorias competitivas, asi que no van con los proyectos: van con la patente y los registros, que es donde la acreditacion mira la transferencia. Certificado en fuentes/AcreditacionMeritos_JavierGomezPilar.pdf, paginas 191 a 193.",
+  "items": [
+   {
+    "role": "co-ip",
+    "start": "2022-06-01",
+    "end": "2022-08-31",
+    "amount": 8336.23,
+    "company": "Northoff Mental Health Diagnostics",
+    "place": "Malta · Canadá",
+    "with": "Roberto Hornero Sánchez",
+    "es": {
+     "title": "EEG signal processing for diagnosis and therapeutic treatment",
+     "what": "Desarrollo de software de ayuda al diagnóstico de enfermedades mentales a partir de la señal de electroencefalografía.",
+     "law": "Contrato del artículo 83 de la LOU",
+     "role": "Codirector"
+    },
+    "en": {
+     "title": "EEG signal processing for diagnosis and therapeutic treatment",
+     "what": "Software to support the diagnosis of mental illness from the electroencephalogram.",
+     "law": "Article 83 contract (Spanish Universities Act)",
+     "role": "Co-director"
     }
    }
   ]

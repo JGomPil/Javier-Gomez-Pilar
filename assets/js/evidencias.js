@@ -65,6 +65,7 @@
     const top10 = pubs.filter((p) => p.top10).length;
     const congresos = (m.by_kind || {});
     const sx = content.sexenios || {};
+    const contratos = ((content.contracts || {}).items || []);
 
     const stay = ((content.stays || {}).items || [])[0];
     const juntas = stay && stay.coauthor
@@ -108,6 +109,10 @@
         fila("Patentes", n((content.patents || []).length),
              (content.patents || []).map((p) => p.number).join(" · ")),
         fila("Registros de propiedad intelectual", n((content.ip || []).length)),
+        contratos.length
+          ? fila("Contratos del artículo 83 de la LOU", n(contratos.length),
+                 contratos.map((x) => `${x.company}, ${nf.format(x.amount)} €`).join(" · "))
+          : null,
       ], "#recognition"),
 
       apartado("1.2.3", "Divulgación científica", "hasta 10 puntos", [
@@ -133,18 +138,34 @@
       ], "#recognition"),
     ];
 
+    const pids = ((content.teaching_projects || {}).items || []);
+    const dirigidos = pids.filter((p) => p.ips);
+    const valorados = pids.filter((p) => p.rating);
+    const notas = valorados.reduce((a, p) => (a[p.rating] = (a[p.rating] || 0) + 1, a), {});
+    const fuera = ((content.teaching_abroad || {}).items || []);
+    const horasFuera = fuera.reduce((a, x) => a + (x.hours || 0), 0);
+
     const bloque2 = [
       apartado("2.1", "Experiencia docente", "25–45 puntos", [
         figuras["tm.horas"] ? fila("Horas de docencia reglada", n(figuras["tm.horas"]), "cursos 22/23 a 25/26") : null,
         figuras["tm.asig"] ? fila("Asignaturas distintas", n(figuras["tm.asig"])) : null,
         figuras["tm.titul"] ? fila("Titulaciones oficiales", n(figuras["tm.titul"])) : null,
         figuras["tm.centros"] ? fila("Centros de la UVa", n(figuras["tm.centros"])) : null,
+        horasFuera
+          ? fila("Horas impartidas en el extranjero", n(horasFuera),
+                 `${n(fuera.length)} actividades en la Universidad de Ottawa`)
+          : null,
       ], "#teaching"),
 
       apartado("2.2", "Calidad e innovación docente", "5–40 puntos", [
-        fila("Proyectos de innovación docente en la web",
-             n(((content.teaching_projects || {}).items || []).length),
-             "las convocatorias del programa ATENEA"),
+        fila("Proyectos de innovación docente", n(pids.length)),
+        dirigidos.length
+          ? fila("Dirigidos como IP", n(dirigidos.length), "las convocatorias de ATENEA")
+          : null,
+        valorados.length
+          ? fila("Con valoración oficial de la UVa", n(valorados.length),
+                 Object.entries(notas).map(([k, v]) => `${v} ${k.toLowerCase()}`).join(" · "))
+          : null,
         fila("Simuladores propios publicados", n(sims),
              `en ${n(((content.simulab || {}).labs || []).length)} laboratorios`),
       ], "#teaching"),

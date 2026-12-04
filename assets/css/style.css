@@ -932,6 +932,16 @@ h1 {
 }
 .q.q1 { color: var(--paper); background: var(--accent); border-color: var(--accent); }
 .q.d1 { color: var(--warm-ink); background: var(--warm-bg); border-color: transparent; }
+
+/* El percentil de citas del articulo y el acceso abierto son datos de
+   otra naturaleza que el cuartil de la revista: se marcan con el
+   contorno, no con relleno, para que no compitan con Q1 y D1. */
+.q.cited { color: var(--ink); border-color: color-mix(in oklab, var(--ink) 35%, transparent); }
+.q.oa {
+  color: var(--accent-ink);
+  border-color: color-mix(in oklab, var(--accent) 40%, transparent);
+  letter-spacing: .06em;
+}
 .pub-body { min-width: 0; }
 .pub-title {
   font: 500 1.03rem/1.42 var(--reading);

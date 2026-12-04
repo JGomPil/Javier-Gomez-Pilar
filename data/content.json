@@ -198,7 +198,12 @@
    "pr.role.team": "Miembro del equipo de investigación",
    "pr.role.work": "Miembro del equipo de trabajo",
    "pr.site": "web del proyecto",
-   "contact.gib": "Grupo de Ingeniería Biomédica (GIB-UVa)"
+   "contact.gib": "Grupo de Ingeniería Biomédica (GIB-UVa)",
+   "pub.oa": "Acceso abierto",
+   "pub.top10": "Entre el 10 % más citado de su campo y su año",
+   "pub.top1": "Entre el 1 % más citado de su campo y su año",
+   "m.oa": "En acceso abierto",
+   "m.sexenios": "Sexenios"
   },
   "en": {
    "skip": "Skip to content",
@@ -391,7 +396,12 @@
    "pr.role.team": "Research team member",
    "pr.role.work": "Work team member",
    "pr.site": "project website",
-   "contact.gib": "Biomedical Engineering Group (GIB-UVa)"
+   "contact.gib": "Biomedical Engineering Group (GIB-UVa)",
+   "pub.oa": "Open access",
+   "pub.top10": "Among the 10% most cited in its field and year",
+   "pub.top1": "Among the 1% most cited in its field and year",
+   "m.oa": "Open access",
+   "m.sexenios": "Research periods"
   }
  },
  "epigraph": {
@@ -1811,5 +1821,10 @@
   "org": "Universidad de Valladolid",
   "orcid": "0000-0001-7882-7890",
   "url": "https://jgompil.github.io/Javier-Gomez-Pilar/"
+ },
+ "sexenios": {
+  "_readme": "Sexenios de investigacion reconocidos por la CNEAI. No hay fuente automatica: se escriben a mano. \"span\" es el pie que sale debajo del numero; cuando se sepan los periodos exactos, ponerlos ahi (p. ej. \"2013-2018 y 2019-2024\").",
+  "count": 2,
+  "span": ""
  }
 }

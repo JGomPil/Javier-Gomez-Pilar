@@ -838,7 +838,8 @@ def openalex_works(author_id: str) -> list[dict]:
         url = (
             "https://api.openalex.org/works"
             f"?filter=author.id:{author_id}"
-            "&select=id,doi,publication_year,cited_by_count"
+            "&select=id,doi,publication_year,cited_by_count,open_access,"
+            "citation_normalized_percentile"
             "&per-page=200"
             f"&cursor={cursor}"
         )
@@ -846,6 +847,40 @@ def openalex_works(author_id: str) -> list[dict]:
         works.extend(payload.get("results", []))
         cursor = payload.get("meta", {}).get("next_cursor")
     return works
+
+
+def openalex_calidad(author_ids: list[str]) -> dict[str, dict]:
+    """Acceso abierto y percentil de citas de cada DOI.
+
+    Los criterios de acreditacion piden "indicadores contextualizados" y
+    valoran la apertura: no basta el cuartil de la revista. OpenAlex da
+    las dos cosas —si el articulo es de acceso abierto y en que
+    percentil de citas esta dentro de su campo y su ano—, de modo que
+    el dato no lo escribe nadie a mano."""
+    fuera: dict[str, dict] = {}
+    for author_id in author_ids:
+        try:
+            obras = openalex_works(author_id)
+        except Exception as exc:                    # noqa: BLE001
+            print(f"  OpenAlex no contesta ({exc}); las publicaciones se "
+                  f"quedan sin acceso abierto ni percentil.", file=sys.stderr)
+            continue
+        for w in obras:
+            doi = doi_limpio(w.get("doi"))
+            if not doi:
+                continue
+            oa = w.get("open_access") or {}
+            pct = (w.get("citation_normalized_percentile") or {})
+            fuera[doi] = {
+                "oa": bool(oa.get("is_oa")),
+                # green, gold, hybrid, bronze o closed: no es lo mismo
+                # pagar el APC que depositar en el repositorio.
+                "oa_status": oa.get("oa_status") or "",
+                "pct": round(pct["value"] * 100, 1) if pct.get("value") is not None else None,
+                "top10": bool(pct.get("is_in_top_10_percent")),
+                "top1": bool(pct.get("is_in_top_1_percent")),
+            }
+    return fuera
 
 
 def openalex_countries(author_ids: list[str]) -> list[dict]:
@@ -1161,6 +1196,8 @@ VIGILADOS = (
     ("miembros de equipo", lambda d: sum(
         len(p.get("team") or []) + len(p.get("team_work") or [])
         for p in d["projects"]["overlay"].values())),
+    ("publicaciones en acceso abierto",
+     lambda d: sum(1 for p in d["publications"] if p.get("oa"))),
     ("publicaciones de proyecto", lambda d: sum(
         len(v) for v in (d["projects"].get("works") or {}).values())),
     ("coautores", lambda d: d["collaboration"]["total_coauthors"]),
@@ -1263,6 +1300,30 @@ def main() -> int:
     confirmed = sum(1 for a in awards if a["confirmed"])
     print(f"  {len(awards)} matched ({confirmed} by full name, "
           f"{len(awards) - confirmed} needing review)", flush=True)
+
+    # Acceso abierto y percentil de citas: los criterios de acreditacion
+    # piden indicadores contextualizados, no solo el cuartil de la
+    # revista. Si OpenAlex no contesta, cada publicacion se queda sin
+    # estos campos y la web no los pinta.
+    print("Asking OpenAlex which papers are open access ...", flush=True)
+    calidad = openalex_calidad(OPENALEX_AUTHOR_IDS)
+    anotadas = 0
+    for pub in publications:
+        dato = calidad.get(doi_limpio(pub.get("doi")))
+        if not dato:
+            continue
+        anotadas += 1
+        pub["oa"] = dato["oa"]
+        if dato["oa_status"]:
+            pub["oa_status"] = dato["oa_status"]
+        if dato["pct"] is not None:
+            pub["pct"] = dato["pct"]
+        if dato["top10"]:
+            pub["top10"] = True
+        if dato["top1"]:
+            pub["top1"] = True
+    print(f"  {sum(1 for p in publications if p.get('oa'))} open access "
+          f"of {anotadas} papers found in OpenAlex", flush=True)
 
     publications.sort(key=lambda p: (-p["year"], -p["month"], p["title"]))
 

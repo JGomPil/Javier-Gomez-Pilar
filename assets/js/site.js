@@ -326,6 +326,29 @@
       ? `${pct}% · ${d1} en primer decil`
       : `${pct}% · ${d1} in top decile`);
 
+    // Acceso abierto: lo dice OpenAlex articulo a articulo. Solo se
+    // cuentan los que tienen DOI y ficha alli, asi que el denominador
+    // va al lado para que el numero no se lea como un porcentaje del
+    // total de la produccion.
+    const pubs = state.profile.publications || [];
+    const conDato = pubs.filter((p) => p.oa !== undefined);
+    const abiertas = conDato.filter((p) => p.oa).length;
+    if (conDato.length) {
+      set("oa", fmt.format(abiertas));
+      set("oa-src", state.lang === "es"
+        ? `de ${conDato.length} con DOI · ${Math.round(abiertas / conDato.length * 100)}%`
+        : `of ${conDato.length} with DOI · ${Math.round(abiertas / conDato.length * 100)}%`);
+    }
+
+    // Los sexenios no los publica ninguna base de datos: los concede la
+    // CNEAI y los lleva la propia universidad.
+    const sx = state.content.sexenios || {};
+    if (sx.count) {
+      set("sexenios", fmt.format(sx.count));
+      set("sexenios-src", sx.span || (state.lang === "es"
+        ? "investigación" : "research"));
+    }
+
     const stamp = $("#stamp-date");
     if (stamp && m.generated !== undefined) stamp.textContent = m.generated;
     if (stamp && state.profile.generated) {
@@ -548,6 +571,19 @@
         badges.push(`<span class="q ${pub.quartile === "Q1" ? "q1" : ""}">${pub.quartile}</span>`);
       }
       if (pub.top_decile) badges.push(`<span class="q d1">D1</span>`);
+      // Dos cosas distintas que conviene no confundir: D1 es el decil
+      // de la revista; esto es el percentil de citas del articulo
+      // dentro de su campo y su ano, que es el indicador contextualizado
+      // que piden los criterios de acreditacion.
+      if (pub.top1) {
+        badges.push(`<span class="q cited" title="${esc(t("pub.top1"))}">1%</span>`);
+      } else if (pub.top10) {
+        badges.push(`<span class="q cited" title="${esc(t("pub.top10"))}">10%</span>`);
+      }
+      if (pub.oa) {
+        badges.push(`<span class="q oa" title="${esc(t("pub.oa"))}`
+          + (pub.oa_status ? ` (${esc(pub.oa_status)})` : "") + `">OA</span>`);
+      }
 
       const kind = pub.kind || "journal";
 

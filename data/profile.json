@@ -187,7 +187,10 @@
    "doi": "10.1016/j.smrv.2026.102308",
    "url": "https://www.sciencedirect.com/science/article/pii/S1087079226000808",
    "quartile": "Q1",
-   "top_decile": true
+   "top_decile": true,
+   "oa": true,
+   "oa_status": "hybrid",
+   "pct": 87.9
   },
   {
    "kind": "conf_int",
@@ -215,7 +218,10 @@
    "doi": "10.1093/pm/pnag060",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 80.1
   },
   {
    "kind": "journal",
@@ -243,7 +249,10 @@
    "doi": "https://doi.org/10.1016/j.cmpb.2025.109209",
    "url": "",
    "quartile": "Q1",
-   "top_decile": true
+   "top_decile": true,
+   "oa": true,
+   "oa_status": "hybrid",
+   "pct": 76.9
   },
   {
    "kind": "conf_nat",
@@ -271,7 +280,10 @@
    "doi": "10.1016/j.opresp.2026.100543",
    "url": "https://www.sciencedirect.com/science/article/pii/S265966362600007X",
    "quartile": "",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 0.0
   },
   {
    "kind": "journal",
@@ -285,7 +297,10 @@
    "doi": "10.1109/jbhi.2025.3544966",
    "url": "",
    "quartile": "Q1",
-   "top_decile": true
+   "top_decile": true,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 78.9
   },
   {
    "kind": "conf_int",
@@ -299,7 +314,10 @@
    "doi": "10.1109/embc58623.2025.11254523",
    "url": "",
    "quartile": "",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 0.0
   },
   {
    "kind": "conf_int",
@@ -341,7 +359,10 @@
    "doi": "10.1016/s2667-0496(24)00043-7",
    "url": "",
    "quartile": "",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 0.0
   },
   {
    "kind": "conf_int",
@@ -383,7 +404,9 @@
    "doi": "https://doi.org/10.1183/13993003.congress-2024.pa1359",
    "url": "",
    "quartile": "",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed"
   },
   {
    "kind": "conf_int",
@@ -425,7 +448,10 @@
    "doi": "10.1016/j.pnpbp.2023.110902",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "bronze",
+   "pct": 66.1
   },
   {
    "kind": "journal",
@@ -439,7 +465,9 @@
    "doi": "10.1016/j.ajp.2023.103859",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed"
   },
   {
    "kind": "journal",
@@ -453,7 +481,9 @@
    "doi": "10.1093/sleep/zsad269",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "hybrid"
   },
   {
    "kind": "journal",
@@ -467,7 +497,10 @@
    "doi": "10.1109/tcbb.2023.3309998",
    "url": "",
    "quartile": "Q1",
-   "top_decile": true
+   "top_decile": true,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 63.1
   },
   {
    "kind": "conf_int",
@@ -510,7 +543,10 @@
    "doi": "10.1016/j.concog.2023.103600",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "hybrid",
+   "pct": 79.2
   },
   {
    "kind": "journal",
@@ -524,7 +560,11 @@
    "doi": "10.1038/s42003-023-05109-1",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 95.9,
+   "top10": true
   },
   {
    "kind": "journal",
@@ -538,7 +578,10 @@
    "doi": "10.1088/1741-2552/acd41c",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 47.8
   },
   {
    "kind": "journal",
@@ -552,7 +595,10 @@
    "doi": "10.1016/j.neuroimage.2022.119802",
    "url": "",
    "quartile": "Q1",
-   "top_decile": true
+   "top_decile": true,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 85.1
   },
   {
    "kind": "conf_int",
@@ -636,7 +682,10 @@
    "doi": "10.1186/s10194-022-01465-1",
    "url": "",
    "quartile": "Q1",
-   "top_decile": true
+   "top_decile": true,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 68.1
   },
   {
    "kind": "journal",
@@ -650,7 +699,11 @@
    "doi": "10.1016/j.neuroimage.2022.119245",
    "url": "",
    "quartile": "Q1",
-   "top_decile": true
+   "top_decile": true,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 94.3,
+   "top10": true
   },
   {
    "kind": "conf_int",
@@ -664,7 +717,11 @@
    "doi": "10.1109/embc48229.2022.9871469",
    "url": "",
    "quartile": "",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 96.8,
+   "top10": true
   },
   {
    "kind": "conf_int",
@@ -692,7 +749,11 @@
    "doi": "10.1016/j.schres.2022.02.018",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "hybrid",
+   "pct": 90.6,
+   "top10": true
   },
   {
    "kind": "journal",
@@ -706,7 +767,11 @@
    "doi": "10.1093/cercor/bhac042",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 94.2,
+   "top10": true
   },
   {
    "kind": "journal",
@@ -720,7 +785,11 @@
    "doi": "10.1016/j.tics.2021.11.007",
    "url": "",
    "quartile": "Q1",
-   "top_decile": true
+   "top_decile": true,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 98.4,
+   "top10": true
   },
   {
    "kind": "journal",
@@ -734,7 +803,10 @@
    "doi": "10.1088/1741-2552/ac514e",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 82.9
   },
   {
    "kind": "journal",
@@ -748,7 +820,10 @@
    "doi": "10.1093/cercor/bhab504",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 88.6
   },
   {
    "kind": "book",
@@ -762,7 +837,11 @@
    "doi": "10.1007/978-3-031-06413-5_8",
    "url": "",
    "quartile": "",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 94.8,
+   "top10": true
   },
   {
    "kind": "book",
@@ -776,7 +855,10 @@
    "doi": "10.1007/978-3-031-06413-5_2",
    "url": "",
    "quartile": "",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 65.9
   },
   {
    "kind": "conf_nat",
@@ -804,7 +886,11 @@
    "doi": "10.1093/cercor/bhab425",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 91.3,
+   "top10": true
   },
   {
    "kind": "journal",
@@ -818,7 +904,10 @@
    "doi": "10.1002/brb3.2415",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 41.9
   },
   {
    "kind": "conf_nat",
@@ -860,7 +949,10 @@
    "doi": "10.3389/fnins.2021.644697",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 84.9
   },
   {
    "kind": "journal",
@@ -874,7 +966,10 @@
    "doi": "10.1016/j.ejpsy.2021.06.004",
    "url": "",
    "quartile": "Q4",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "hybrid",
+   "pct": 0.0
   },
   {
    "kind": "journal",
@@ -888,7 +983,9 @@
    "doi": "10.3390/e23091157",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold"
   },
   {
    "kind": "journal",
@@ -902,7 +999,11 @@
    "doi": "10.1016/j.neuroimage.2021.118160",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 93.5,
+   "top10": true
   },
   {
    "kind": "journal",
@@ -916,7 +1017,11 @@
    "doi": "10.1038/s42003-021-02483-6",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 95.7,
+   "top10": true
   },
   {
    "kind": "journal",
@@ -930,7 +1035,11 @@
    "doi": "10.1093/schbul/sbaa178",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 95.2,
+   "top10": true
   },
   {
    "kind": "journal",
@@ -944,7 +1053,10 @@
    "doi": "10.3390/e23050500",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 55.5
   },
   {
    "kind": "journal",
@@ -958,7 +1070,10 @@
    "doi": "10.1016/j.schres.2020.11.013",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "bronze",
+   "pct": 84.8
   },
   {
    "kind": "journal",
@@ -972,7 +1087,10 @@
    "doi": "10.1088/1741-2552/abe8ad",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 59.6
   },
   {
    "kind": "journal",
@@ -986,7 +1104,12 @@
    "doi": "10.1038/s42003-021-01785-z",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 99.1,
+   "top10": true,
+   "top1": true
   },
   {
    "kind": "journal",
@@ -1000,7 +1123,11 @@
    "doi": "10.1016/j.neuroimage.2020.117579",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 97.3,
+   "top10": true
   },
   {
    "kind": "journal",
@@ -1014,7 +1141,10 @@
    "doi": "10.1038/s41598-021-81704-8",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 49.9
   },
   {
    "kind": "journal",
@@ -1028,7 +1158,10 @@
    "doi": "10.1093/pm/pnaa117",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 84.7
   },
   {
    "kind": "conf_nat",
@@ -1070,7 +1203,10 @@
    "doi": "10.1016/j.schres.2020.03.056",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 45.9
   },
   {
    "kind": "conf_int",
@@ -1084,7 +1220,11 @@
    "doi": "10.1109/embc44109.2020.9176342",
    "url": "",
    "quartile": "",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 98.7,
+   "top10": true
   },
   {
    "kind": "conf_int",
@@ -1098,7 +1238,10 @@
    "doi": "10.1109/embc44109.2020.9176315",
    "url": "",
    "quartile": "",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 55.8
   },
   {
    "kind": "conf_int",
@@ -1168,7 +1311,10 @@
    "doi": "10.1007/s00406-018-0977-0",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 74.8
   },
   {
    "kind": "journal",
@@ -1182,7 +1328,11 @@
    "doi": "10.1016/j.pnpbp.2019.109801",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "bronze",
+   "pct": 92.3,
+   "top10": true
   },
   {
    "kind": "journal",
@@ -1196,7 +1346,10 @@
    "doi": "10.1503/jpn.190032",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "diamond",
+   "pct": 89.9
   },
   {
    "kind": "journal",
@@ -1210,7 +1363,10 @@
    "doi": "10.1016/j.pnpbp.2020.109907",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 89.1
   },
   {
    "kind": "journal",
@@ -1224,7 +1380,11 @@
    "doi": "10.1093/schbul/sbz140",
    "url": "",
    "quartile": "Q1",
-   "top_decile": true
+   "top_decile": true,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 91.2,
+   "top10": true
   },
   {
    "kind": "book",
@@ -1252,7 +1412,10 @@
    "doi": "10.1016/j.neuroimage.2019.116015",
    "url": "",
    "quartile": "Q1",
-   "top_decile": true
+   "top_decile": true,
+   "oa": true,
+   "oa_status": "bronze",
+   "pct": 83.9
   },
   {
    "kind": "conf_nat",
@@ -1322,7 +1485,10 @@
    "doi": "10.1109/tnsre.2019.2934645",
    "url": "",
    "quartile": "Q1",
-   "top_decile": true
+   "top_decile": true,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 86.0
   },
   {
    "kind": "conf_nat",
@@ -1350,7 +1516,10 @@
    "doi": "10.1016/j.pnpbp.2019.109672",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 66.7
   },
   {
    "kind": "journal",
@@ -1364,7 +1533,10 @@
    "doi": "10.1016/j.pnpbp.2019.02.006",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 84.0
   },
   {
    "kind": "journal",
@@ -1378,7 +1550,10 @@
    "doi": "10.1016/j.neuroimage.2019.02.070",
    "url": "",
    "quartile": "Q1",
-   "top_decile": true
+   "top_decile": true,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 86.0
   },
   {
    "kind": "journal",
@@ -1392,7 +1567,11 @@
    "doi": "10.1016/j.eswa.2018.11.026",
    "url": "",
    "quartile": "Q1",
-   "top_decile": true
+   "top_decile": true,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 90.8,
+   "top10": true
   },
   {
    "kind": "journal",
@@ -1406,7 +1585,10 @@
    "doi": "10.1038/s41598-019-40743-y",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 80.0
   },
   {
    "kind": "journal",
@@ -1420,7 +1602,10 @@
    "doi": "10.1016/j.nicl.2018.101634",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 81.8
   },
   {
    "kind": "journal",
@@ -1434,7 +1619,11 @@
    "doi": "10.1002/hbm.24412",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "bronze",
+   "pct": 97.4,
+   "top10": true
   },
   {
    "kind": "book",
@@ -1462,7 +1651,10 @@
    "doi": "10.1016/j.schres.2018.04.043",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 86.4
   },
   {
    "kind": "conf_nat",
@@ -1490,7 +1682,10 @@
    "doi": "10.3233/jad-170475",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 76.3
   },
   {
    "kind": "conf_int",
@@ -1518,7 +1713,11 @@
    "doi": "10.1002/hbm.24066",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "bronze",
+   "pct": 90.2,
+   "top10": true
   },
   {
    "kind": "journal",
@@ -1532,7 +1731,10 @@
    "doi": "10.1016/j.schres.2017.08.057",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 87.1
   },
   {
    "kind": "conf_int",
@@ -1560,7 +1762,10 @@
    "doi": "10.3233/rnn-170754",
    "url": "",
    "quartile": "Q4",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 89.0
   },
   {
    "kind": "journal",
@@ -1574,7 +1779,10 @@
    "doi": "10.1016/j.nicl.2018.02.005",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 88.9
   },
   {
    "kind": "journal",
@@ -1588,7 +1796,11 @@
    "doi": "10.1142/s0129065717500320",
    "url": "",
    "quartile": "Q1",
-   "top_decile": true
+   "top_decile": true,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 92.9,
+   "top10": true
   },
   {
    "kind": "conf_nat",
@@ -1630,7 +1842,11 @@
    "doi": "10.1109/tnsre.2016.2623381",
    "url": "",
    "quartile": "Q1",
-   "top_decile": true
+   "top_decile": true,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 90.7,
+   "top10": true
   },
   {
    "kind": "conf_nat",
@@ -1658,7 +1874,11 @@
    "doi": "10.1088/1741-2552/aa6e05",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "bronze",
+   "pct": 90.6,
+   "top10": true
   },
   {
    "kind": "conf_int",
@@ -1714,7 +1934,11 @@
    "doi": "10.1016/j.pnpbp.2017.03.004",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 93.0,
+   "top10": true
   },
   {
    "kind": "journal",
@@ -1728,7 +1952,10 @@
    "doi": "10.1007/s00406-015-0659-0",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 54.0
   },
   {
    "kind": "conf_nat",
@@ -1798,7 +2025,10 @@
    "doi": "10.1007/s11517-016-1454-4",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "green",
+   "pct": 84.6
   },
   {
    "kind": "conf_int",
@@ -1854,7 +2084,10 @@
    "doi": "10.1111/pcn.12390",
    "url": "",
    "quartile": "Q3",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "bronze",
+   "pct": 66.4
   },
   {
    "kind": "conf_nat",
@@ -1882,7 +2115,10 @@
    "doi": "10.1016/j.pnpbp.2015.11.010",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 64.9
   },
   {
    "kind": "conf_nat",
@@ -1938,7 +2174,10 @@
    "doi": "10.1109/tnsre.2015.2398573",
    "url": "",
    "quartile": "Q1",
-   "top_decile": true
+   "top_decile": true,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 87.9
   },
   {
    "kind": "journal",
@@ -1952,7 +2191,11 @@
    "doi": "10.1016/j.neucom.2015.02.005",
    "url": "",
    "quartile": "Q1",
-   "top_decile": false
+   "top_decile": false,
+   "oa": false,
+   "oa_status": "closed",
+   "pct": 94.8,
+   "top10": true
   },
   {
    "kind": "journal",
@@ -1966,7 +2209,10 @@
    "doi": "10.3390/e17085241",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 87.0
   },
   {
    "kind": "conf_int",
@@ -2022,7 +2268,11 @@
    "doi": "10.3390/e17010123",
    "url": "",
    "quartile": "Q2",
-   "top_decile": false
+   "top_decile": false,
+   "oa": true,
+   "oa_status": "gold",
+   "pct": 91.5,
+   "top10": true
   },
   {
    "kind": "book",

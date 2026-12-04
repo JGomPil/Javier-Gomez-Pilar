@@ -4037,7 +4037,9 @@
      "María Herrero Tudela",
      "Roberto Romero Oraa"
     ],
-    "team_work": []
+    "team_work": [],
+    "start": "2025-01-01",
+    "end": "2026-12-31"
    },
    "STR": {
     "amount_uva": 116065,
@@ -4050,14 +4052,18 @@
      "Víctor Rodríguez González",
      "Eduardo Santamaría Vázquez"
     ],
-    "team_work": []
+    "team_work": [],
+    "start": "2014-03-01",
+    "end": "2022-12-31"
    },
    "Demencia JCyL": {
     "amount_uva": 113700,
     "live": true,
     "url": "https://portaldelaciencia.uva.es/proyectos/1696709/detalle",
     "team": [],
-    "team_work": []
+    "team_work": [],
+    "start": "2026-02-16",
+    "end": "2030-01-27"
    },
    "ESC-MEG": {
     "amount_uva": 130075,
@@ -4080,7 +4086,9 @@
      "José Víctor Marcos Martín",
      "Jesús Poza Crespo"
     ],
-    "team_work": []
+    "team_work": [],
+    "start": "2012-01-01",
+    "end": "2015-03-31"
    },
    "BCI domótica": {
     "amount_uva": 174257,
@@ -4096,7 +4104,9 @@
      "Luis Fernando Nicolás Alonso",
      "Jesús Poza Crespo"
     ],
-    "team_work": []
+    "team_work": [],
+    "start": "2012-01-01",
+    "end": "2015-09-30"
    },
    "Retinopatía diabética": {
     "amount_uva": 7957,
@@ -4111,7 +4121,9 @@
      "María Isabel López Gálvez",
      "Carmen Valverde Collar"
     ],
-    "team_work": []
+    "team_work": [],
+    "start": "2014-12-05",
+    "end": "2014-12-10"
    },
    "Alzhéimer lúdico": {
     "amount_uva": 8987,
@@ -4127,7 +4139,9 @@
      "Jesús Poza Crespo",
      "María Rodríguez Poyo"
     ],
-    "team_work": []
+    "team_work": [],
+    "start": "2014-12-05",
+    "end": "2014-12-10"
    },
    "Alzhéimer": {
     "amount_uva": 162745,
@@ -4157,7 +4171,9 @@
      "Roberto Romero Oraa",
      "Miguel Ángel Tola Arribas",
      "Fernando Vaquerizo Villar"
-    ]
+    ],
+    "start": "2015-01-01",
+    "end": "2018-06-30"
    },
    "Alzhéimer terapias": {
     "amount_uva": 10028,
@@ -4171,7 +4187,9 @@
      "Jesús Poza Crespo",
      "Miguel Ángel Tola Arribas"
     ],
-    "team_work": []
+    "team_work": [],
+    "start": "2015-10-14",
+    "end": "2015-12-31"
    },
    "MIGRAINEE": {
     "amount_uva": 109679,
@@ -4182,7 +4200,9 @@
      "María García Gadañón",
      "Jesús Poza Crespo"
     ],
-    "team_work": []
+    "team_work": [],
+    "start": "2017-10-01",
+    "end": "2022-12-31"
    },
    "SIMPLICITY": {
     "amount_uva": 187550,
@@ -4196,7 +4216,9 @@
      "Jaime Gómez Gil",
      "Adrián Martín Montero"
     ],
-    "team_work": []
+    "team_work": [],
+    "start": "2018-01-01",
+    "end": "2021-07-31"
    },
    "COGNITION": {
     "amount_uva": 97473,
@@ -4205,7 +4227,9 @@
     "team": [
      "Javier Gómez Pilar"
     ],
-    "team_work": []
+    "team_work": [],
+    "start": "2018-11-01",
+    "end": "2022-03-31"
    },
    "COVID-19": {
     "amount_uva": 110000,
@@ -4222,7 +4246,9 @@
      "Eduardo Santamaría Vázquez",
      "Fernando Vaquerizo Villar"
     ],
-    "team_work": []
+    "team_work": [],
+    "start": "2020-06-19",
+    "end": "2021-10-15"
    },
    "DEEPXSLEEP": {
     "amount_uva": 302016,
@@ -4249,7 +4275,9 @@
      "Adrián Martín Montero",
      "Thomas Penzel",
      "Rosa Elena Sánchez Gutiérrez"
-    ]
+    ],
+    "start": "2021-09-01",
+    "end": "2025-04-30"
    },
    "SLEEPCONCEPT": {
     "amount_uva": 115000,
@@ -4274,7 +4302,9 @@
      "Tomás Ruiz Albi",
      "Eduardo Santamaría Vázquez",
      "Fernando Vaquerizo Villar"
-    ]
+    ],
+    "start": "2021-12-01",
+    "end": "2024-05-31"
    },
    "cALLIOPE": {
     "amount_uva": 51379,
@@ -4288,7 +4318,9 @@
      "Adrián Martín Gutiérrez",
      "Marta María Ruiz Mambrilla"
     ],
-    "team_work": []
+    "team_work": [],
+    "start": "2025-10-01",
+    "end": "2028-09-30"
    },
    "DEEPSCREENAMD": {
     "amount_uva": 238510,
@@ -4317,7 +4349,9 @@
      "Laura Prieto Domínguez",
      "Ana María Rodrígues de Sousa Faria Mendonça",
      "Víctor Rodríguez González"
-    ]
+    ],
+    "start": "2022-12-01",
+    "end": "2025-08-31"
    },
    "BRAINGYM": {
     "amount_uva": 251735,
@@ -4345,7 +4379,9 @@
      "Sergio Pérez Velasco",
      "Diego Pinal Fernández",
      "Víctor Rodríguez González"
-    ]
+    ],
+    "start": "2022-12-01",
+    "end": "2025-05-31"
    },
    "CRONOS": {
     "amount_uva": 198375,
@@ -4365,7 +4401,9 @@
      "Pablo Núñez Novo",
      "Nadia Pinto",
      "Yoshihito Shigihara"
-    ]
+    ],
+    "start": "2023-09-01",
+    "end": "2027-02-28"
    },
    "NET4SLEEP": {
     "amount_uva": 205750,
@@ -4382,7 +4420,9 @@
      "Mario Martínez Zarzuela",
      "Jesús Poza Crespo"
     ],
-    "team_work": []
+    "team_work": [],
+    "start": "2023-07-01",
+    "end": "2026-12-31"
    },
    "EuroAGE+": {
     "amount_uva": 346272,
@@ -4396,7 +4436,9 @@
      "Beatriz Pascual Roa",
      "Jesús Poza Crespo"
     ],
-    "team_work": []
+    "team_work": [],
+    "start": "2023-07-01",
+    "end": "2026-12-31"
    },
    "PhenoXleep": {
     "amount_uva": 202500,
@@ -4432,7 +4474,9 @@
      "Cristóbal Rubén Ruiz Gálvez",
      "Ralf Seepold",
      "Fernando Vaquerizo Villar"
-    ]
+    ],
+    "start": "2024-09-01",
+    "end": "2027-12-31"
    }
   },
   "new": [],

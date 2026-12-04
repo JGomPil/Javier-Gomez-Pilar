@@ -343,6 +343,18 @@ PORTAL_FUNDING = (f"https://portaldelaciencia.uva.es/investigadores/"
                   f"{PORTAL_ID}/financiacion?size={PORTAL_PAGE_SIZE}")
 PORTAL_DETAIL = "https://portaldelaciencia.uva.es/proyectos/{}/detalle"
 
+# La ficha escribe la duracion en letra: "del 01 de septiembre de 2024
+# al 31 de diciembre de 2027". De ahi salen las fechas exactas.
+PORTAL_MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4,
+                "mayo": 5, "junio": 6, "julio": 7, "agosto": 8,
+                "septiembre": 9, "octubre": 10, "noviembre": 11,
+                "diciembre": 12}
+
+
+def portal_fecha(dia: str, mes: str, ano: str) -> str:
+    m = PORTAL_MESES.get((mes or "").lower())
+    return f"{ano}-{m:02d}-{int(dia):02d}" if m else ""
+
 PORTAL_SCOPE = {
     "europeo": "europeo", "europea": "europeo",
     "internacional": "europeo",
@@ -575,6 +587,8 @@ def portal_projects() -> list[dict] | None:
                             parts[0]) if parts else "",
             "from": fechas.group(3) if fechas else "",
             "to": fechas.group(6) if fechas else "",
+            "start": portal_fecha(*fechas.group(1, 2, 3)) if fechas else "",
+            "end": portal_fecha(*fechas.group(4, 5, 6)) if fechas else "",
             "amount_uva": int(amount.group(1).replace(".", ""))
                           if amount else None,
             "scope": PORTAL_SCOPE.get(
@@ -636,9 +650,13 @@ def crossref_awards(dois: list[str]) -> dict[str, set[str]]:
             continue
         for it in items:
             fuera[doi_limpio(it.get("DOI"))] = {
-                codigo_ayuda(a)
+                codigo_ayuda(trozo)
                 for f in (it.get("funder") or [])
                 for a in (f.get("award") or [])
+                # Un solo campo "award" trae a veces dos ayudas pegadas
+                # —"PID2023-148895OB-I00; CPP2022-009735"—, y entonces
+                # la segunda no la ve nadie si no se separan.
+                for trozo in re.split(r"[;,/]|\s{2,}", a)
             }
         time.sleep(0.3)
     return fuera
@@ -777,6 +795,10 @@ def merge_projects(portal: list[dict]) -> dict:
             # porque eso no cambia y se declara en las acreditaciones.
             "team": p["team"],
             "team_work": p["team_work"],
+            # Las fechas exactas tambien las manda la ficha: es la que
+            # recoge las prorrogas, que un CV ya impreso no tiene.
+            "start": p["start"],
+            "end": p["end"],
         }
         for field, theirs in (("from", p["from"]), ("to", p["to"]),
                               ("scope", p["scope"])):

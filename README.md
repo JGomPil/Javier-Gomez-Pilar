@@ -151,7 +151,7 @@ dotación de 0,01 €.
 |---|---|---|
 | Importe | `content.json` | Es el **total del proyecto**, sacado del CVN. El Portal solo conoce la aportación de la UVa, que se guarda aparte en `amount_uva`. |
 | Ámbito, IP, co-IP | `content.json` | Comprobados a mano contra el CVN. |
-| Fechas exactas de inicio y fin | `content.json` | Las de la resolución, del CVN. En dos fichas antiguas el Portal guarda la fecha del trámite y no la del proyecto: la retinopatía diabética figura del 5 al 10 de diciembre de 2014, cuando duró el año entero. |
+| Fechas exactas de inicio y fin | Portal | La ficha recoge las prórrogas, que un CV ya impreso no tiene: el CVN da DEEPXSLEEP por terminado en agosto de 2024 y el Portal, prorrogado hasta abril de 2025. Tres proyectos antiguos son la excepción y llevan `dates_src`: ver abajo. |
 | Equipo investigador | Portal | Es quien da de alta a cada contratado, y la ficha distingue equipo de investigación y equipo de trabajo, que es la separación que hacen las convocatorias. |
 | Publicaciones del proyecto | Crossref | Las declara el propio artículo en su sección de financiación. Ver abajo. |
 | ¿Sigue vigente? | Portal | Lo marca él; sin su dato se deduce del año de fin. |
@@ -185,6 +185,22 @@ para que se le añadan después el importe total y los IP.
 Sobre los importes: los que vienen del CVN son el total del proyecto y los que
 solo conoce el Portal son la parte de la UVa. La web lo dice al lado de la
 cifra («aportación UVa»), porque mezclar ambos sin avisar engañaría.
+
+### Las fechas mandan desde la ficha
+
+Las fechas de inicio y fin salen de la ficha del Portal, que las escribe en
+letra —«Duración del 01 de septiembre de 2024 al 31 de diciembre de 2027»— y
+que es la única fuente que recoge las prórrogas. Un CVN exportado hace meses
+da por cerrados proyectos que siguen vivos; el Portal, no.
+
+La excepción son tres proyectos regionales de 2014 y 2015, donde la ficha
+guarda cuándo se tramitó el expediente y no cuánto duró el proyecto: la
+retinopatía diabética figura del 5 al 10 de diciembre de 2014, cinco días,
+cuando duró el año. Esos tres llevan `"dates_src": "cvn"` en `content.json`, y
+con esa marca el front usa las fechas de ahí en lugar de las del Portal.
+
+La duración en años y meses no se escribe: se calcula de las dos fechas, y
+coincide con la que el Portal publica entre paréntesis.
 
 ### Cómo se cuenta cada proyecto
 

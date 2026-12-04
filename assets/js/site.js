@@ -690,6 +690,12 @@
         ...p, ...extra, amount: p.amount,
         team: extra.team?.length ? extra.team : p.team,
         team_work: extra.team_work?.length ? extra.team_work : p.team_work,
+        // Las fechas exactas las manda la ficha del Portal, que recoge
+        // las prorrogas que un CV ya impreso no tiene. Salvo donde la
+        // ficha guarda la fecha del papeleo y no la del proyecto: esas
+        // tres lo dicen con dates_src.
+        start: (!p.dates_src && extra.start) ? extra.start : p.start,
+        end: (!p.dates_src && extra.end) ? extra.end : p.end,
       };
     });
 

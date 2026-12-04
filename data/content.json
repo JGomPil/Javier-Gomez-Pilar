@@ -555,13 +555,13 @@
     "title": "Definición de fenotipos en la apnea del sueño mediante aprendizaje profundo multitarea e inteligencia artificial explicable",
     "note": "",
     "summary": "Proyecto nacional de convocatoria pública competitiva, financiado por el Ministerio de Ciencia, Innovación y Universidades en su convocatoria de Proyectos de Generación de Conocimiento 2023. Proyecto multidisciplinar en el ámbito de la ingeniería biomédica, multicéntrico y de carácter internacional, con participación de investigadores líderes como el Dr. David Gozal (Marshall University), el Prof. Thomas Penzel (Charité Universitätsmedizin Berlin), el Dr. Timo Leppänen o el Prof. Ralf Seepold. La apnea obstructiva del sueño es una entidad heterogénea cuya gravedad se resume habitualmente en un único número, el índice de apnea-hipopnea, insuficiente para explicar la variabilidad observada en la respuesta al tratamiento y en el riesgo cardiovascular y neurocognitivo asociado. El proyecto define fenotipos a partir de las señales de la polisomnografía mediante arquitecturas de aprendizaje profundo multitarea, e incorpora inteligencia artificial explicable para que las agrupaciones obtenidas admitan interpretación fisiológica y no solo valor predictivo.",
-    "mine": "Participación como miembro doctor del equipo de investigación desde el inicio del proyecto. Participé de forma relevante en la elaboración de la propuesta y tengo responsabilidad elevada sobre la aproximación basada en redes, que constituye una de mis líneas principales: construcción de redes de asociación entre sujetos a partir de descriptores de oximetría y variabilidad del ritmo cardiaco, que permiten delimitar fenotipos sin fijar de antemano el número de grupos, y validación de esos fenotipos frente al desenlace tras el tratamiento. Intervengo igualmente en el diseño experimental, en la validación estadística y en la dirección del personal investigador adscrito a esta tarea."
+    "mine": "Participación como miembro doctor del equipo de investigación desde el inicio del proyecto. Participé de forma relevante en la elaboración de la propuesta y tengo responsabilidad elevada dentro del paquete de definición automática de fenotipos, que recoge una de mis líneas principales: construcción de redes de asociación entre sujetos a partir de descriptores de oximetría y variabilidad del ritmo cardiaco, que permiten delimitar fenotipos sin fijar de antemano el número de grupos, y validación de esos fenotipos frente al desenlace tras el tratamiento. Intervengo igualmente en la comparación estadística de métodos, en el diseño experimental y en la dirección del personal investigador adscrito a esta tarea."
    },
    "en": {
     "title": "Defining sleep apnoea phenotypes through multitask deep learning and explainable AI",
     "note": "",
     "summary": "Competitive national project funded by the Spanish Ministry of Science, Innovation and Universities under its 2023 Knowledge Generation call. A multidisciplinary biomedical engineering project, multicentre and international, involving leading researchers such as Dr David Gozal (Marshall University), Prof. Thomas Penzel (Charité Universitätsmedizin Berlin), Dr Timo Leppänen and Prof. Ralf Seepold. Obstructive sleep apnoea is a heterogeneous condition whose severity is usually summarised in a single number, the apnoea-hypopnoea index, which fails to explain the observed variability in treatment response and in cardiovascular and neurocognitive risk. The project defines phenotypes from polysomnography signals using multi-task deep learning architectures, and adds explainable artificial intelligence so that the resulting groupings admit a physiological reading and not merely predictive value.",
-    "mine": "Doctoral member of the research team since the start of the project. I took a substantial part in preparing the proposal and hold high responsibility for the network-based approach, one of my main lines: building subject-association networks from oximetry and heart rate variability descriptors, which delimit phenotypes without fixing the number of groups beforehand, and validating those phenotypes against post-treatment outcome. I am likewise involved in experimental design, statistical validation and the supervision of the research staff assigned to this task."
+    "mine": "Doctoral member of the research team since the start of the project. I took a substantial part in preparing the proposal and hold high responsibility within the automatic phenotype definition work package, which covers one of my main lines: building subject-association networks from oximetry and heart rate variability descriptors, which delimit phenotypes without fixing the number of groups beforehand, and validating those phenotypes against post-treatment outcome. I am likewise involved in the statistical comparison of methods, in experimental design and in supervising the research staff assigned to this task."
    },
    "ref": "PID2023-148895OB-I00",
    "amount": 202500,
@@ -598,7 +598,8 @@
    "coip": "Carlos Gómez Peña",
    "amount_basis": "total",
    "start": "2023-09-01",
-   "end": "2027-02-28"
+   "end": "2027-02-28",
+   "site": "https://gib.uva.es/cronos/"
   },
   {
    "acronym": "NET4SLEEP",
@@ -609,14 +610,14 @@
    "es": {
     "title": "Dinamización de una red I+D+i colaborativa transfronteriza para el fenotipado integral de la apnea del sueño",
     "note": "Coordinación científica y económica de una red de 9 investigadores, con un presupuesto medio anual de 70.000 €.",
-    "summary": "Proyecto internacional de convocatoria pública competitiva, financiado por el programa Interreg VI-A España-Portugal (POCTEP) con fondos FEDER. Red de cooperación transfronteriza dedicada al fenotipado integral de la apnea del sueño, que articula a investigadores de centros universitarios y hospitalarios de ambos países para compartir cohortes, protocolos de registro y métodos de análisis. El objetivo es construir una caracterización común que integre las dimensiones respiratoria, cardiovascular, neurocognitiva y metabólica de la enfermedad, y transferir los resultados a la práctica clínica del espacio transfronterizo.",
-    "mine": "Participación como investigador principal, en coordinación con el IP del proyecto; es el único proyecto internacional en el que ejerzo esta figura. Asumo la dirección científica compartida, la planificación y el seguimiento de las actividades de la red, la gestión económica de un presupuesto medio anual de 70.000 € y la justificación ante el programa, además de la coordinación de los grupos participantes de España y Portugal. En el plano científico aporto la metodología de fenotipado basada en redes de asociación entre sujetos, línea en la que el proyecto ha producido ya resultados publicados en revistas del primer cuartil."
+    "summary": "Proyecto internacional de convocatoria pública competitiva, financiado por la Comisión Europea en la tercera convocatoria del programa Interreg VI-A España-Portugal (POCTEP) con fondos FEDER. Consorcio de cuatro socios —Universidad de Valladolid, Hospital Universitario Río Hortega, Universidade do Porto y Centro Hospitalar Universitário de São João—, con un presupuesto conjunto de 693.212 €. Red de cooperación transfronteriza dedicada al fenotipado integral de la apnea del sueño mediante aprendizaje no supervisado sobre variables clínicas, variabilidad del ritmo cardiaco y saturación de oxígeno. El objetivo es construir una caracterización común que integre las dimensiones respiratoria, cardiovascular, neurocognitiva y metabólica de la enfermedad, y transferirla a la práctica clínica del espacio transfronterizo.",
+    "mine": "Participación como investigador principal, en coordinación con el IP del proyecto; es el único proyecto internacional en el que ejerzo esta figura. Asumo la dirección científica compartida, la planificación y el seguimiento de las actividades de la red, la gestión económica de un presupuesto medio anual de 70.000 € y la justificación ante el programa, además de la coordinación con los socios portugueses. En el plano científico aporto la metodología de fenotipado basada en redes de asociación entre sujetos, dentro de la actividad de fenotipado integral, línea en la que el proyecto ha producido ya resultados publicados en revistas del primer cuartil."
    },
    "en": {
     "title": "A cross-border collaborative R&D network for comprehensive sleep apnoea phenotyping",
     "note": "Scientific and financial coordination of a 9-researcher network, averaging €70,000 a year.",
-    "summary": "Competitive international project funded by the Interreg VI-A Spain-Portugal programme (POCTEP) with ERDF funds. A cross-border cooperation network devoted to comprehensive sleep apnoea phenotyping, bringing together researchers from university and hospital centres in both countries to share cohorts, recording protocols and analysis methods. The aim is to build a common characterisation spanning the respiratory, cardiovascular, neurocognitive and metabolic dimensions of the disease, and to transfer the results to clinical practice across the border region.",
-    "mine": "Principal investigator, jointly with the project's PI; this is the only international project in which I hold that role. I share scientific direction and am responsible for planning and monitoring the network's activities, for financial management of an average annual budget of €70,000 and for reporting to the programme, as well as for coordinating the Spanish and Portuguese partner groups. Scientifically I contribute the phenotyping methodology based on subject-association networks, a line that has already produced results published in first-quartile journals."
+    "summary": "Competitive international project funded by the European Commission in the third call of the Interreg VI-A Spain-Portugal programme (POCTEP) with ERDF funds. A four-partner consortium —University of Valladolid, Río Hortega University Hospital, Universidade do Porto and Centro Hospitalar Universitário de São João— with a joint budget of €693,212. A cross-border cooperation network devoted to comprehensive sleep apnoea phenotyping through unsupervised learning on clinical variables, heart rate variability and oxygen saturation. The aim is to build a common characterisation spanning the respiratory, cardiovascular, neurocognitive and metabolic dimensions of the disease and transfer it to clinical practice across the border region.",
+    "mine": "Principal investigator, jointly with the project's PI; this is the only international project in which I hold that role. I share scientific direction and am responsible for planning and monitoring the network's activities, for financial management of an average annual budget of €70,000 and for reporting to the programme, as well as for coordination with the Portuguese partners. Scientifically I contribute the phenotyping methodology based on subject-association networks, within the comprehensive phenotyping activity, a line that has already produced results published in first-quartile journals."
    },
    "amount": 693211,
    "scope": "europeo",
@@ -735,7 +736,8 @@
    "ip": "Roberto Hornero Sánchez",
    "amount_basis": "total",
    "start": "2022-12-01",
-   "end": "2025-05-31"
+   "end": "2025-05-31",
+   "site": "https://gib.uva.es/braingym/"
   },
   {
    "acronym": "DEEPXSLEEP",
@@ -788,7 +790,8 @@
    "coip": "Félix del Campo Matía",
    "amount_basis": "uva",
    "start": "2021-12-01",
-   "end": "2024-05-31"
+   "end": "2024-05-31",
+   "site": "https://gib.uva.es/sleepconcept/"
   },
   {
    "acronym": "",
@@ -893,7 +896,8 @@
    "end": "2022-12-31",
    "grants": [
     "0702_MIGRAINEE_2_E"
-   ]
+   ],
+   "site": "https://gib.uva.es/migrainee/"
   },
   {
    "acronym": "",
@@ -943,7 +947,8 @@
    "amount_basis": "uva",
    "ref": "BIO/VA08/15",
    "start": "2015-01-01",
-   "end": "2015-12-31"
+   "end": "2015-12-31",
+   "dates_src": "cvn"
   },
   {
    "acronym": "",
@@ -994,7 +999,8 @@
    "amount_basis": "uva",
    "ref": "BIO/VA24/14",
    "start": "2014-01-01",
-   "end": "2014-12-31"
+   "end": "2014-12-31",
+   "dates_src": "cvn"
   },
   {
    "acronym": "",
@@ -1019,7 +1025,8 @@
    "amount_basis": "uva",
    "ref": "BIO/VA38/14",
    "start": "2014-01-01",
-   "end": "2014-12-31"
+   "end": "2014-12-31",
+   "dates_src": "cvn"
   },
   {
    "acronym": "ESC-MEG",

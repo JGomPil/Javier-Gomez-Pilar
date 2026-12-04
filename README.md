@@ -469,8 +469,8 @@ tiene un bloque `es` y un bloque `en`; si añades uno, añade los dos.
   el documento, de modo que no pueden descuadrarse.
 - **`cv_summary`** y **`cv_indicators`** — el «Resumen libre del currículum» y
   los «Indicadores generales de calidad de la producción científica», los dos
-  apartados con los que abre un CVN. Abren también la sección de Investigación,
-  en sus pestañas, y el dosier. **Las cifras no se escriben**: van entre llaves
+  apartados con los que abre un CVN. Van en Investigación, en las dos
+  pestañas que siguen a las líneas, y cierran la primera sección del dosier. **Las cifras no se escriben**: van entre llaves
   —`{jcr}`, `{q1}`, `{woscitas}`, `{revisiones}`…— y las rellenan `site.js`,
   `pdf.js` y `prerender.py` con los datos de los dos JSON. Es la lección del
   CVN, que seguía diciendo 64 artículos y 1892 citas cuando ya eran otros. Los

@@ -136,6 +136,12 @@
       apartado("1.4", "Otros méritos de investigación", "hasta 10 puntos", [
         fila("Premios y distinciones", n((profile.awards || []).length)),
         fila("Servicio, comités y evaluación", n((content.service || []).length)),
+        ((content.memberships || {}).items || []).length
+          ? fila("Pertenencia a centros y academias",
+                 n(content.memberships.items.length),
+                 content.memberships.items.slice(0, 3)
+                   .map((x) => x.org.split(",")[0]).join(" · "))
+          : null,
         rev.count
           ? fila("Revisiones para revistas", n(rev.count),
                  `${n(rev.journals)} revistas distintas, ${rev.from}–${rev.to}; `

@@ -2411,3 +2411,79 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
   font-weight: 600;
 }
 .cv-pick-foot .go:hover { filter: brightness(1.08); }
+
+/* La página del currículum a medida: una lista larga de casillas, así
+   que lo que importa es que se lea de un vistazo lo que está marcado. */
+.cv-page main { padding-bottom: 6rem; }
+.cv-pick-more { margin: 0 0 .9rem; font-size: .83rem; }
+.cv-secs { display: grid; gap: 1.6rem; }
+.cv-sec { border-top: 1px solid var(--rule-soft); padding-top: .9rem; }
+.cv-sec-h {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  flex-wrap: wrap;
+  margin-bottom: .6rem;
+  font-size: .97rem;
+}
+.cv-sec-h label { display: flex; align-items: center; gap: .55rem; cursor: pointer; }
+.cv-sec-n {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: .78rem;
+  color: var(--muted);
+}
+.cv-sec-h .link {
+  font: inherit;
+  font-size: .78rem;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: .1rem .2rem;
+}
+.cv-sec-h .link:hover { color: var(--accent); }
+.cv-items { display: grid; gap: .1rem; }
+.cv-item {
+  display: flex;
+  gap: .65rem;
+  align-items: flex-start;
+  padding: .4rem .5rem;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.cv-item:hover { background: var(--paper-alt); }
+.cv-item input { margin-top: .22rem; accent-color: var(--accent); }
+.cv-item b { font-weight: 500; font-size: .89rem; display: block; }
+.cv-item em {
+  display: block;
+  font-style: normal;
+  font-size: .78rem;
+  color: var(--muted);
+  margin-top: .12rem;
+}
+.cv-item input:checked + span b { font-weight: 650; }
+.cv-bar {
+  position: fixed;
+  inset: auto 0 0 0;
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+  padding: .7rem 0;
+  box-shadow: 0 -6px 24px rgb(16 34 46 / 10%);
+}
+.cv-bar .wrap { display: flex; align-items: center; gap: .7rem; }
+.cv-count { margin: 0; flex: 1; font-size: .85rem; color: var(--ink-soft); }
+.cv-bar button {
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: .48rem 1rem;
+  border: 1px solid transparent;
+}
+.cv-bar .ghost { background: none; border-color: var(--rule); color: var(--ink-soft); }
+.cv-bar .go { background: var(--accent); color: #fff; font-weight: 600; }
+.cv-bar .go:hover { filter: brightness(1.08); }
+.cv-bar .go:disabled { opacity: .65; cursor: default; }
+.memb-note { display: block; font-style: normal; font-size: .8rem; color: var(--muted); margin-top: .12rem; }

@@ -248,7 +248,15 @@
    "out.talk.p": "conferencias invitadas",
    "out.media.p": "entrevistas",
    "out.fair.p": "ferias y jornadas",
-   "out.video.p": "vídeos"
+   "out.video.p": "vídeos",
+   "cv.page.h": "Currículum a medida",
+   "cv.page.sub": "Cada convocatoria pide una cosa. Aquí se elige, uno a uno, qué entra en el currículum: qué artículos, qué proyectos, qué premios. Lo marcado de serie es el currículum de dos páginas de siempre.",
+   "cv.page.reset": "De serie",
+   "cv.pick.count": "{n} elementos elegidos",
+   "cv.pick.one": "Elegir uno a uno",
+   "rec.memb": "Pertenencia a centros y academias",
+   "memb.since": "desde {y}",
+   "cv.pick.memb": "Pertenencia a centros y academias"
   },
   "en": {
    "skip": "Skip to content",
@@ -491,7 +499,15 @@
    "out.talk.p": "invited talks",
    "out.media.p": "interviews",
    "out.fair.p": "fairs and open days",
-   "out.video.p": "videos"
+   "out.video.p": "videos",
+   "cv.page.h": "A CV to measure",
+   "cv.page.sub": "Every call asks for something different. Here you pick, one by one, what goes in the CV: which papers, which projects, which awards. What is ticked by default is the usual two-page CV.",
+   "cv.page.reset": "Defaults",
+   "cv.pick.count": "{n} items picked",
+   "cv.pick.one": "Pick them one by one",
+   "rec.memb": "Memberships",
+   "memb.since": "since {y}",
+   "cv.pick.memb": "Memberships"
   }
  },
  "epigraph": {
@@ -1376,16 +1392,8 @@
    "en": "Scientific reviewer, Agència de Qualitat Universitària de les Illes Balears (AQUIB), since 2023"
   },
   {
-   "es": "Miembro de la Mind, Brain Imaging and Neuroethics Research Unit, Universidad de Ottawa, desde 2017",
-   "en": "Member, Mind, Brain Imaging and Neuroethics Research Unit, University of Ottawa, since 2017"
-  },
-  {
    "es": "Comité científico y organizador del CASEIB 2020 y CASEIB 2022 (Sociedad Española de Ingeniería Biomédica)",
    "en": "Scientific and organising committee, CASEIB 2020 and CASEIB 2022 (Spanish Society of Biomedical Engineering)"
-  },
-  {
-   "es": "Académico Corresponsal de la Real Academia de Medicina y Cirugía de Valladolid",
-   "en": "Corresponding Academician, Royal Academy of Medicine and Surgery of Valladolid"
   },
   {
    "es": "Editor principal del número especial «Signal Processing Techniques Applied to Complex Biological Systems», Complexity (2019-2020)",
@@ -2487,5 +2495,96 @@
   "from": 2009,
   "to": 2021,
   "teaching_hours": 49
+ },
+ "memberships": {
+  "_readme": "Pertenencia a centros, redes, academias y unidades de investigacion. No es lo mismo que el servicio: alli esta lo que hace para otros (asesorar, editar, revisar); aqui, a que pertenece. Fuentes: el CVA y el CVN en fuentes/, y para el Centro de IA el listado publico del pleno. Las dos que estaban en \"service\" —Ottawa y la Real Academia— se han traido aqui para no decirlas dos veces.",
+  "items": [
+   {
+    "since": 2025,
+    "org": "Centro de Inteligencia Artificial de la Universidad de Valladolid",
+    "url": "https://centroia.uva.es/listado-de-miembros-del-pleno/",
+    "es": {
+     "role": "Miembro del Pleno",
+     "note": "Área de Ingeniería de Telecomunicación"
+    },
+    "en": {
+     "role": "Member of the Plenary",
+     "note": "Telecommunications Engineering area"
+    }
+   },
+   {
+    "since": 2024,
+    "org": "Academia de Alumnos Internos de Medicina (AAIM), Universidad de Valladolid",
+    "es": {
+     "role": "Tutor académico",
+     "note": "Institución con más de cien años en la Facultad de Medicina"
+    },
+    "en": {
+     "role": "Academic tutor",
+     "note": "A century-old institution of the School of Medicine"
+    }
+   },
+   {
+    "since": 2020,
+    "org": "CIBER de Bioingeniería, Biomateriales y Nanomedicina (CIBER-BBN), Instituto de Salud Carlos III",
+    "es": {
+     "role": "Miembro adscrito",
+     "note": "Contratado en el CIBER-BBN entre 2020 y 2023, adscrito desde entonces"
+    },
+    "en": {
+     "role": "Affiliated member",
+     "note": "On CIBER-BBN contract from 2020 to 2023, affiliated ever since"
+    }
+   },
+   {
+    "since": 2018,
+    "org": "Unidad de Investigación Consolidada UIC-060, Junta de Castilla y León",
+    "es": {
+     "role": "Miembro",
+     "note": ""
+    },
+    "en": {
+     "role": "Member",
+     "note": ""
+    }
+   },
+   {
+    "since": 2017,
+    "org": "Mind, Brain Imaging and Neuroethics Research Unit, Universidad de Ottawa",
+    "es": {
+     "role": "Miembro",
+     "note": "Unidad que dirige Georg Northoff, en el Royal Ottawa"
+    },
+    "en": {
+     "role": "Member",
+     "note": "Georg Northoff’s unit at The Royal Ottawa"
+    }
+   },
+   {
+    "since": 2013,
+    "org": "Grupo de Ingeniería Biomédica (GIB), Universidad de Valladolid",
+    "url": "https://gib.tel.uva.es/",
+    "es": {
+     "role": "Miembro ordinario",
+     "note": ""
+    },
+    "en": {
+     "role": "Full member",
+     "note": ""
+    }
+   },
+   {
+    "since": 2024,
+    "org": "Real Academia de Medicina y Cirugía de Valladolid",
+    "es": {
+     "role": "Académico Corresponsal",
+     "note": "Título concedido con el Premio Mutual Médica Bioingeniería"
+    },
+    "en": {
+     "role": "Corresponding Fellow",
+     "note": "Awarded with the Mutual Médica Bioengineering Prize"
+    }
+   }
+  ]
  }
 }

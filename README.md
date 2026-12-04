@@ -467,6 +467,20 @@ tiene un bloque `es` y un bloque `en`; si añades uno, añade los dos.
   pedirlo se abre un checklist, y las secciones están declaradas una sola vez
   en `CV_PIEZAS`, que es con lo que se dibuja el diálogo y con lo que se compone
   el documento, de modo que no pueden descuadrarse.
+- **`memberships`** — a qué pertenece: centros, redes, unidades y academias.
+  No es lo mismo que `service`, donde está lo que hace para otros (asesorar,
+  editar, revisar); aquí, a qué pertenece. Las dos entradas que vivían en
+  `service` —Ottawa y la Real Academia— se trajeron aquí para no decirlas dos
+  veces. Salen del CVA y del CVN de `fuentes/`, y la del Centro de IA, del
+  listado público del pleno.
+- **`cv.html`** — el currículum a medida. El menú del PDF da a elegir secciones
+  enteras; esta página baja un escalón y deja marcar cada artículo, cada
+  proyecto y cada premio por separado. La lista no se escribe allí: la da
+  `JGPPdf.inventario()`, que es quien luego compone el PDF, así que la página
+  enseña exactamente lo que el documento sabe imprimir. Lo marcado se guarda en
+  el navegador. Los identificadores son texto estable —el DOI de un artículo,
+  el acrónimo de un proyecto—: con índices, añadir algo al JSON habría hecho
+  que una selección guardada señalara otra cosa.
 - **`training`** — la formación recibida. Solo la cifra: el detalle, veintitantos
   certificados de asistencia a cursos y seminarios, no se publica, porque una
   lista de asistencias no dice nada de nadie. La página de evidencias sí la

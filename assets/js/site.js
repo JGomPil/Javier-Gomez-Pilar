@@ -1298,6 +1298,26 @@
         .join("");
     }
 
+    // A que pertenece, que no es lo mismo que lo que hace para
+    // otros: eso esta arriba, en el servicio.
+    const membHost = $("#memb-list");
+    const memb = state.content.memberships;
+    if (membHost && memb) {
+      membHost.innerHTML = (memb.items || []).map((x) => {
+        const M = x[state.lang] || {};
+        const nombre = x.url
+          ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">`
+            + `${esc(x.org)}</a>`
+          : esc(x.org);
+        const pie = [M.note, x.since
+          ? t("memb.since").replace("{y}", x.since) : ""]
+          .filter(Boolean).join(" \u00b7 ");
+        return `<li>${icon("i-advise")}<span><b>${esc(M.role)}</b> — `
+          + `${nombre}${pie ? `<em class="memb-note">${esc(pie)}</em>` : ""}`
+          + `</span></li>`;
+      }).join("");
+    }
+
     const patHost = $("#patents");
     if (patHost) {
       // La patente pesa mas que los registros de software, asi que va

@@ -1056,6 +1056,7 @@
       });
     }
 
+    bloques.push(...pertenencias());
     bloques.push(...divulgacion());
     return bloques;
   }
@@ -1165,6 +1166,7 @@
     ["pid", "cv.pick.pid", true],
     ["awards", "cv.pick.awards", true],
     ["ip", "cv.pick.ip", true],
+    ["memb", "cv.pick.memb", true],
     ["service", "cv.pick.service", false],
     ["outreach", "cv.pick.outreach", false],
   ];
@@ -1175,16 +1177,53 @@
   /* Diez articulos, con un criterio que se puede decir en voz alta:
      primero los de primer decil, luego los de primer cuartil, y
      dentro de cada grupo del mas reciente al mas antiguo. */
-  function cvSeleccion() {
+  /* Las publicaciones candidatas, mejor primero: decil, luego Q1,
+     luego por fecha. Sin seleccion a mano se cogen las ocho primeras. */
+  function cvPubsOrdenadas() {
     const peso = (p) => (p.top_decile ? 0 : p.quartile === "Q1" ? 1 : 2);
     return ctx.profile.publications
       .filter((p) => (p.kind || "journal") === "journal")
       .slice()
       .sort((a, b) => peso(a) - peso(b)
         || (b.year - a.year)
-        || ((b.month || 0) - (a.month || 0)))
-      .slice(0, CV_PUBS);
+        || ((b.month || 0) - (a.month || 0)));
   }
+
+  function cvSeleccion(elegidas) {
+    const todas = cvPubsOrdenadas();
+    if (!elegidas) return todas.slice(0, CV_PUBS);
+    // El orden lo pone el documento, no el orden en que se marcaron.
+    return todas.filter((p) => elegidas.includes(idPub(p)));
+  }
+
+  /* ── que entra y que no ──────────────────────────────────────
+     Una seccion puede venir como true o false —toda o nada— o como
+     una lista de identificadores, cuando se han elegido uno a uno en
+     la pagina del curriculum. Los identificadores son texto estable:
+     el DOI de un articulo, el acronimo de un proyecto. Un indice
+     habria bastado hasta el dia en que se añade algo al JSON y la
+     seleccion guardada en el navegador empieza a señalar otra cosa. */
+
+  const idPub = (p) => doiLimpio(p.doi) || (p.title || "").slice(0, 80);
+  const idProy = (p) => p.acronym || p.label
+    || ((p[ctx.lang] || p.es || {}).title || "").slice(0, 80);
+  const idPid = (x) => `${x.course}|${(x.es || "").slice(0, 60)}`;
+  const idPremio = (a) => `${a.year}|${(a.text || "").slice(0, 60)}`;
+  const idServicio = (x, i) => (x.auto ? `auto:${x.auto}` : `s${i}`);
+  const idMemb = (x) => `${x.since}|${(x.org || "").slice(0, 60)}`;
+  const idDivulga = (x) => `${x.date}|${((x.es || {}).title || "")
+    .slice(0, 60)}`;
+
+  /* true: entra entera. false o ausente: no entra. Lista: entra lo
+     que figure en ella. */
+  function entra(sel, clave, id) {
+    const v = sel[clave];
+    if (Array.isArray(v)) return v.includes(id);
+    return Boolean(v);
+  }
+
+  const hay = (sel, clave) => (Array.isArray(sel[clave])
+    ? sel[clave].length > 0 : Boolean(sel[clave]));
 
   /* Una linea de "7 asignaturas · 5 titulaciones · ..." a partir de
      las mismas cifras que abren Docencia en la web. */
@@ -1217,8 +1256,49 @@
     ];
   }
 
-  function cvServicio() {
-    const lista = ctx.content.service || [];
+  /* A que pertenece. En el dosier entera; en el curriculum, lo que
+     se haya marcado. */
+  function pertenencias(elegidos) {
+    const lista = ((ctx.content.memberships || {}).items || [])
+      .filter((x) => !Array.isArray(elegidos) || elegidos.includes(idMemb(x)));
+    if (!lista.length) return [];
+    // En el curriculum, una linea cada una: la nota explicativa se
+    // queda para el dosier, que es donde hay sitio.
+    const corto = modo === "cv";
+    return [
+      barra(t("rec.memb"), lista.length),
+      ...lista.map((x) => {
+        const M = x[ctx.lang] || {};
+        const pie = [corto ? "" : M.note, x.since
+          ? t("memb.since").replace("{y}", x.since) : ""]
+          .filter(Boolean).join("   ·   ");
+        if (corto) {
+          return {
+            unbreakable: true,
+            margin: [0, 0, 0, 3],
+            text: [{ text: `${M.role} — `, bold: true },
+                   { text: x.org },
+                   { text: `   ${pie}`, color: APAGADO, fontSize: 8 }],
+            style: "cuerpo",
+          };
+        }
+        return {
+          unbreakable: true,
+          margin: [0, 0, 0, 5],
+          stack: [
+            { text: [{ text: `${M.role} — `, bold: true },
+                     { text: x.org }], style: "cuerpo" },
+            ...(pie ? [{ text: pie, style: "meta" }] : []),
+          ],
+        };
+      }),
+    ];
+  }
+
+  function cvServicio(elegidos) {
+    const lista = (ctx.content.service || [])
+      .filter((x, i) => !Array.isArray(elegidos)
+        || elegidos.includes(idServicio(x, i)));
     if (!lista.length) return [];
     return [
       barra(t("rec.service"), lista.length),
@@ -1227,13 +1307,36 @@
     ];
   }
 
-  function cvDivulgacion() {
-    const lista = ((ctx.content.outreach || {}).items || []);
+  function cvDivulgacion(elegidos) {
+    const lista = ((ctx.content.outreach || {}).items || [])
+      .filter((x) => !Array.isArray(elegidos)
+        || elegidos.includes(idDivulga(x)));
     if (!lista.length) return [];
     const cuenta = lista.reduce((a, x) => (a[x.kind] = (a[x.kind] || 0) + 1, a),
                                 {});
+    const cabeza = barra(t("rec.tab.out"), lista.length,
+                         { color: AZUL, fondo: AZUL_BG });
+    // Doce entradas se resumen por tipo; tres elegidas se citan.
+    if (Array.isArray(elegidos) && lista.length <= 6) {
+      return [cabeza, ...lista.map((x) => {
+        const O = x[ctx.lang] || {};
+        return {
+          unbreakable: true,
+          margin: [0, 0, 0, 4],
+          columns: [
+            { text: String(x.date).slice(0, 4), width: 34, fontSize: 8.2,
+              color: APAGADO },
+            { stack: [
+              { text: O.title, fontSize: 9 },
+              { text: [t("out." + x.kind), O.venue, x.org]
+                  .filter(Boolean).join("   ·   "), style: "meta" },
+            ] },
+          ],
+        };
+      })];
+    }
     return [
-      barra(t("rec.tab.out"), lista.length, { color: AZUL, fondo: AZUL_BG }),
+      cabeza,
       cvLinea(Object.entries(cuenta).map(([k, v]) => [v,
         (v === 1 ? t("out." + k) : t(`out.${k}.p`)).toLowerCase()])),
     ];
@@ -1267,13 +1370,17 @@
     }
 
     // Publicaciones seleccionadas
-    if (sel.pubs) {
+    if (hay(sel, "pubs")) {
+      const pubs = cvSeleccion(Array.isArray(sel.pubs) ? sel.pubs : null);
       bloques.push(barra(t("cv.pubs"),
-        `${CV_PUBS} / ${fmt.format(m.jcr_articles)}`,
+        `${pubs.length} / ${fmt.format(m.jcr_articles)}`,
         { color: AZUL, fondo: AZUL_BG }));
-      bloques.push({ text: t("cv.pubs.rule"), style: "meta",
-                     margin: [0, 0, 0, 7] });
-      cvSeleccion().forEach((pub, i) => { bloques.push(referencia(pub, i)); });
+      // La regla de seleccion solo se declara cuando es la de siempre.
+      if (!Array.isArray(sel.pubs)) {
+        bloques.push({ text: t("cv.pubs.rule"), style: "meta",
+                       margin: [0, 0, 0, 7] });
+      }
+      pubs.forEach((pub, i) => { bloques.push(referencia(pub, i)); });
     }
 
     // Proyectos: primero los que dirige, luego los mas recientes
@@ -1285,12 +1392,12 @@
       "director": t("proj.director"),
       "researcher": t("g.role.researcher"),
     };
-    const elegidos = sel.projects
-      ? ctx.content.projects.slice()
-          .sort((a, b) => (lidera(b) ? 1 : 0) - (lidera(a) ? 1 : 0)
-            || Number(b.from) - Number(a.from))
-          .slice(0, 6)
-      : [];
+    const ordenados = ctx.content.projects.slice()
+      .sort((a, b) => (lidera(b) ? 1 : 0) - (lidera(a) ? 1 : 0)
+        || Number(b.from) - Number(a.from));
+    const elegidos = Array.isArray(sel.projects)
+      ? ordenados.filter((x) => sel.projects.includes(idProy(x)))
+      : (sel.projects ? ordenados.slice(0, 6) : []);
     if (elegidos.length) {
       const ahora = new Date().getFullYear();
       const eur = euros();
@@ -1322,7 +1429,7 @@
     }
 
     // La estancia, cuando se pide: cuatro lineas, no mas.
-    if (sel.stay) bloques.push(...cvEstancia());
+    if (hay(sel, "stay")) bloques.push(...cvEstancia());
 
     // Docencia y supervision, en cifras y en dos renglones
     if (sel.teaching) {
@@ -1346,8 +1453,30 @@
                                t("teach.abroad").toLowerCase()]]));
       }
     }
-    const pid = sel.pid ? ctx.content.teaching_projects : null;
-    if (pid) {
+    const pid = ctx.content.teaching_projects;
+    if (pid && Array.isArray(sel.pid)) {
+      // Elegidos uno a uno: se citan, no se resumen.
+      const suyos = pid.items.filter((x) => sel.pid.includes(idPid(x)));
+      if (suyos.length) {
+        bloques.push(barra(t("pid.h"), suyos.length));
+        suyos.forEach((x) => {
+          const nota = x.rating ? `${t("pid.rated")} ${x.rating}`
+            : (x.score ? t("pid.score").replace("{n}", x.score) : "");
+          bloques.push({
+            unbreakable: true,
+            margin: [0, 0, 0, 5],
+            columns: [
+              { text: x.course, width: 44, fontSize: 8.2, color: APAGADO },
+              { stack: [
+                { text: x[ctx.lang], fontSize: 9, bold: true },
+                { text: [x.call, x.ips ? ips(x) : "", nota]
+                    .filter(Boolean).join("   ·   "), style: "meta" },
+              ] },
+            ],
+          });
+        });
+      }
+    } else if (pid && sel.pid) {
       bloques.push({
         text: [
           { text: t("atenea.h"), bold: true },
@@ -1369,8 +1498,14 @@
         .map((a) => ({ year: a.year, text: a[ctx.lang] })),
     ].sort((a, b) => (b.year || 0) - (a.year || 0));
 
-    if (sel.awards) bloques.push(barra(t("rec.h"), premios.length));
-    (sel.awards ? premios.slice(0, 4) : []).forEach((a) => {
+    const suyosPremios = Array.isArray(sel.awards)
+      ? premios.filter((a) => sel.awards.includes(idPremio(a)))
+      : (sel.awards ? premios.slice(0, 4) : []);
+    if (suyosPremios.length) {
+      bloques.push(barra(t("rec.h"),
+        `${suyosPremios.length} / ${premios.length}`));
+    }
+    suyosPremios.forEach((a) => {
       bloques.push({
         unbreakable: true,
         margin: [0, 0, 0, 5],
@@ -1381,8 +1516,8 @@
         ],
       });
     });
-    const patentes = sel.ip ? (ctx.content.patents || []) : [];
-    const soft = sel.ip ? (ctx.content.ip || []) : [];
+    const patentes = hay(sel, "ip") ? (ctx.content.patents || []) : [];
+    const soft = hay(sel, "ip") ? (ctx.content.ip || []) : [];
     if (patentes.length || soft.length) {
       const resumen = [];
       patentes.forEach((x) => resumen.push(
@@ -1392,8 +1527,9 @@
       bloques.push(cvLinea(resumen));
     }
 
-    if (sel.service) bloques.push(...cvServicio());
-    if (sel.outreach) bloques.push(...cvDivulgacion());
+    if (hay(sel, "memb")) bloques.push(...pertenencias(sel.memb));
+    if (hay(sel, "service")) bloques.push(...cvServicio(sel.service));
+    if (hay(sel, "outreach")) bloques.push(...cvDivulgacion(sel.outreach));
 
     // Colofon: de donde salen los numeros y donde esta todo lo demas
     // Colofon corto: el largo del dosier se comia dos lineas mas y
@@ -1410,6 +1546,109 @@
       style: "colofon",
     });
     return bloques;
+  }
+
+  /* ── el inventario ───────────────────────────────────────── */
+
+  /* Todo lo que puede entrar en el curriculum, pieza a pieza, para que
+     la pagina del curriculum lo pinte. Sale de aqui y no de alli para
+     que no haya dos listas que mantener: la que se ve y la que se
+     imprime son la misma. "on" marca lo que lleva el curriculum de
+     serie. */
+  function inventario(contexto) {
+    ctx = contexto;
+    const porDefecto = cvPorDefecto();
+    const pubs = cvPubsOrdenadas();
+    const deSerie = pubs.slice(0, CV_PUBS).map(idPub);
+
+    const lidera = (x) => x.role === "ip" || x.role === "co-ip"
+      || x.role === "director";
+    const proyectos = ctx.content.projects.slice()
+      .sort((a, b) => (lidera(b) ? 1 : 0) - (lidera(a) ? 1 : 0)
+        || Number(b.from) - Number(a.from));
+    const proySerie = proyectos.slice(0, 6).map(idProy);
+
+    const permitidos = ctx.content.awards_confirmed_by_cv || [];
+    const premios = [
+      ...(ctx.profile.awards || [])
+        .filter((a) => a.confirmed
+          || permitidos.some((aguja) => a.text.includes(aguja)))
+        .map((a) => ({ year: a.year, text: enIngles(a.text) })),
+      ...(ctx.content.awards_extra || [])
+        .map((a) => ({ year: a.year, text: a[ctx.lang] })),
+    ].sort((a, b) => (b.year || 0) - (a.year || 0));
+
+    const pid = ((ctx.content.teaching_projects || {}).items || []);
+    const divulga = ((ctx.content.outreach || {}).items || []);
+
+    return [
+      { clave: "metrics", titulo: t("cv.pick.metrics"), suelto: true,
+        on: porDefecto.metrics },
+      { clave: "lines", titulo: t("cv.pick.lines"), suelto: true,
+        on: porDefecto.lines },
+      { clave: "pubs", titulo: t("cv.pick.pubs"), on: porDefecto.pubs,
+        items: pubs.map((p) => ({
+          id: idPub(p),
+          texto: p.title,
+          pie: [p.journal, p.year, p.top_decile ? "D1" : p.quartile]
+            .filter(Boolean).join("  ·  "),
+          on: deSerie.includes(idPub(p)),
+        })) },
+      { clave: "projects", titulo: t("cv.pick.projects"),
+        on: porDefecto.projects,
+        items: proyectos.map((x) => ({
+          id: idProy(x),
+          texto: [x.acronym, (x[ctx.lang] || {}).title].filter(Boolean)
+            .join(" — "),
+          pie: [t("pr." + (x.role === "co-ip" ? "coip" : x.role))
+                  || x.role,
+                x.funder, `${x.from}–${x.to}`].filter(Boolean)
+            .join("  ·  "),
+          on: proySerie.includes(idProy(x)),
+        })) },
+      { clave: "stay", titulo: t("cv.pick.stay"), suelto: true,
+        on: porDefecto.stay },
+      { clave: "teaching", titulo: t("cv.pick.teaching"), suelto: true,
+        on: porDefecto.teaching },
+      { clave: "pid", titulo: t("cv.pick.pid"), on: porDefecto.pid,
+        items: pid.map((x) => ({
+          id: idPid(x),
+          texto: x[ctx.lang],
+          pie: [x.call, x.course, x.rating
+            ? `${t("pid.rated")} ${x.rating}`
+            : (x.score ? t("pid.score").replace("{n}", x.score) : "")]
+            .filter(Boolean).join("  ·  "),
+          on: false,
+        })) },
+      { clave: "awards", titulo: t("cv.pick.awards"), on: porDefecto.awards,
+        items: premios.map((a, i) => ({
+          id: idPremio(a), texto: a.text, pie: String(a.year || ""),
+          on: i < 4,
+        })) },
+      { clave: "ip", titulo: t("cv.pick.ip"), suelto: true,
+        on: porDefecto.ip },
+      { clave: "memb", titulo: t("cv.pick.memb"), on: porDefecto.memb,
+        items: ((ctx.content.memberships || {}).items || []).map((x) => ({
+          id: idMemb(x),
+          texto: `${(x[ctx.lang] || {}).role} — ${x.org}`,
+          pie: x.since ? t("memb.since").replace("{y}", x.since) : "",
+          on: true,
+        })) },
+      { clave: "service", titulo: t("cv.pick.service"),
+        on: porDefecto.service,
+        items: (ctx.content.service || []).map((x, i) => ({
+          id: idServicio(x, i), texto: servicio(x), pie: "", on: true,
+        })) },
+      { clave: "outreach", titulo: t("cv.pick.outreach"),
+        on: porDefecto.outreach,
+        items: divulga.map((x) => ({
+          id: idDivulga(x),
+          texto: (x[ctx.lang] || {}).title,
+          pie: [t("out." + x.kind), (x[ctx.lang] || {}).venue, x.org,
+                String(x.date).slice(0, 4)].filter(Boolean).join("  ·  "),
+          on: true,
+        })) },
+    ];
   }
 
   /* ── el documento ────────────────────────────────────────── */
@@ -1561,6 +1800,7 @@
     // misma que arma el documento.
     piezas: CV_PIEZAS,
     porDefecto: cvPorDefecto,
+    inventario,
     document: documento,
     foto,
     silueta,

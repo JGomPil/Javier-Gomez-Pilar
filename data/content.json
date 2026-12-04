@@ -224,7 +224,8 @@
    "teach.hours": "{n} h",
    "rec.ip.contracts": "Contratos de transferencia",
    "teach.events": "Jornadas y talleres para estudiantes",
-   "teach.online": "en línea"
+   "teach.online": "en línea",
+   "rec.reviews": "{n} revisiones para {j} revistas internacionales, registradas en ORCID ({a}-{b})"
   },
   "en": {
    "skip": "Skip to content",
@@ -443,7 +444,8 @@
    "teach.hours": "{n} h",
    "rec.ip.contracts": "Knowledge-transfer contracts",
    "teach.events": "Workshops for students",
-   "teach.online": "online"
+   "teach.online": "online",
+   "rec.reviews": "{n} reviews for {j} international journals, recorded in ORCID ({a}-{b})"
   }
  },
  "epigraph": {
@@ -1348,8 +1350,9 @@
    "en": "Guest editor of the special issue “Entropy in Brain Networks”, Entropy"
   },
   {
-   "es": "52 revisiones de 40 manuscritos en 22 revistas JCR, verificadas en Web of Science (2017-2022)",
-   "en": "52 reviews of 40 manuscripts across 22 JCR journals, verified in Web of Science (2017-2022)"
+   "auto": "reviews",
+   "es": "Revisor para revistas internacionales",
+   "en": "Reviewer for international journals"
   },
   {
    "es": "Revisor de proyectos para el Brain and Mind Research Institute, Universidad de Ottawa",
@@ -2168,7 +2171,8 @@
     "en": {
      "title": "Why a self-driving car would rather run over a poor person than a rich one",
      "venue": ""
-    }
+    },
+    "url": "https://www.elconfidencial.com/tecnologia/2019-11-01/cerebro-ia-coches-autonomos-conductor-motor-ciencia-tecnologia-descubrimiento-neuronas_2259008/"
    },
    {
     "kind": "media",

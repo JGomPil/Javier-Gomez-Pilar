@@ -1276,8 +1276,22 @@
 
     const serviceHost = $("#service-list");
     if (serviceHost) {
+      // La linea de las revisiones se escribe sola con lo que ORCID
+      // publica: la anterior venia de un certificado de 2022 y se habia
+      // quedado treinta revisiones corta.
+      const rv = (state.profile.metrics || {}).reviews;
       serviceHost.innerHTML = state.content.service
-        .map((s) => `<li>${icon("i-advise")}<span>${esc(s[state.lang])}</span></li>`)
+        .map((s) => {
+          let texto = s[state.lang];
+          if (s.auto === "reviews" && rv && rv.count) {
+            texto = t("rec.reviews")
+              .replace("{n}", nf().format(rv.count))
+              .replace("{j}", nf().format(rv.journals))
+              .replace("{a}", rv.from)
+              .replace("{b}", rv.to);
+          }
+          return `<li>${icon("i-advise")}<span>${esc(texto)}</span></li>`;
+        })
         .join("");
     }
 

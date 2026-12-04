@@ -65,6 +65,7 @@
     const top10 = pubs.filter((p) => p.top10).length;
     const congresos = (m.by_kind || {});
     const sx = content.sexenios || {};
+    const rev = (profile.metrics || {}).reviews || {};
     const contratos = ((content.contracts || {}).items || []);
 
     const stay = ((content.stays || {}).items || [])[0];
@@ -135,6 +136,13 @@
       apartado("1.4", "Otros méritos de investigación", "hasta 10 puntos", [
         fila("Premios y distinciones", n((profile.awards || []).length)),
         fila("Servicio, comités y evaluación", n((content.service || []).length)),
+        rev.count
+          ? fila("Revisiones para revistas", n(rev.count),
+                 `${n(rev.journals)} revistas distintas, ${rev.from}–${rev.to}; `
+                 + `las más frecuentes, `
+                 + (rev.named || []).slice(0, 3)
+                     .map((x) => `${x.title} (${n(x.n)})`).join(", "))
+          : null,
       ], "#recognition"),
     ];
 

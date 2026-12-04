@@ -158,6 +158,139 @@
    "records": 89,
    "as_of": "2026-11-30",
    "source": "Web of Science Starter API"
+  },
+  "reviews": {
+   "count": 86,
+   "venues": 35,
+   "journals": 31,
+   "from": 2014,
+   "to": 2026,
+   "named": [
+    {
+     "title": "IEEE Journal of Biomedical and Health Informatics",
+     "n": 11
+    },
+    {
+     "title": "Medical & Biological Engineering & Computing",
+     "n": 11
+    },
+    {
+     "title": "Entropy",
+     "n": 6
+    },
+    {
+     "title": "IEEE Transactions on Biomedical Engineering",
+     "n": 5
+    },
+    {
+     "title": "IEEE Transactions on Neural Systems and Rehabilitation Engineering",
+     "n": 4
+    },
+    {
+     "title": "Journal of Neural Engineering",
+     "n": 3
+    },
+    {
+     "title": "Frontiers in Neuroscience",
+     "n": 3
+    },
+    {
+     "title": "Scientific Reports",
+     "n": 3
+    },
+    {
+     "title": "Acta Neuropsychiatrica",
+     "n": 3
+    },
+    {
+     "title": "Cognitive Computation",
+     "n": 3
+    },
+    {
+     "title": "Journal of Sleep Research",
+     "n": 2
+    },
+    {
+     "title": "Sensors",
+     "n": 2
+    },
+    {
+     "title": "Molecules",
+     "n": 2
+    },
+    {
+     "title": "Brain Sciences",
+     "n": 2
+    },
+    {
+     "title": "Heliyon",
+     "n": 2
+    },
+    {
+     "title": "Clinical EEG and Neuroscience",
+     "n": 2
+    },
+    {
+     "title": "PLOS One",
+     "n": 2
+    },
+    {
+     "title": "Biomedical Signal Processing and Control",
+     "n": 1
+    },
+    {
+     "title": "Translational Psychiatry",
+     "n": 1
+    },
+    {
+     "title": "Trends in Cognitive Sciences",
+     "n": 1
+    },
+    {
+     "title": "Schizophrenia Bulletin",
+     "n": 1
+    },
+    {
+     "title": "Headache The Journal of Head and Face Pain",
+     "n": 1
+    },
+    {
+     "title": "Neuropsychopharmacology",
+     "n": 1
+    },
+    {
+     "title": "IEEE Transactions on Cognitive and Developmental Systems",
+     "n": 1
+    },
+    {
+     "title": "Schizophrenia",
+     "n": 1
+    },
+    {
+     "title": "Frontiers in Robotics and AI",
+     "n": 1
+    },
+    {
+     "title": "IEEE Access",
+     "n": 1
+    },
+    {
+     "title": "Journal of Psychiatry and Neuroscience",
+     "n": 1
+    },
+    {
+     "title": "NeuroImage Clinical",
+     "n": 1
+    },
+    {
+     "title": "BMC Neurology",
+     "n": 1
+    },
+    {
+     "title": "Schizophrenia Research",
+     "n": 1
+    }
+   ]
   }
  },
  "publications": [

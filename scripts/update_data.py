@@ -1168,6 +1168,71 @@ def orcid_latest() -> dict:
     return latest
 
 
+def orcid_revisiones() -> dict:
+    """Las revisiones para revistas, contadas en ORCID.
+
+    Esta cifra envejecia a ojo: la anterior venia de un certificado de
+    Web of Science de 2022 y se quedo corta en treinta revisiones. ORCID
+    las tiene todas y las publica, asi que se cuentan aqui cada semana.
+
+    La API publica agrupa las revisiones por ISSN, de modo que los grupos
+    son las revistas y los resumenes son las revisiones. La vista de
+    propietario de ORCID muestra un numero algo menor, porque junta las
+    rondas de un mismo manuscrito; la cifra de aqui es la que ve
+    cualquiera que consulte el registro publico.
+    """
+    payload = fetch_json(f"https://pub.orcid.org/v3.0/{ORCID}/peer-reviews")
+    revistas: dict[str, int] = {}
+    anos: list[int] = []
+    for group in payload.get("group", []):
+        issn = next(
+            (e.get("external-id-value", "")[5:]
+             for e in (group.get("external-ids") or {}).get("external-id", [])
+             if str(e.get("external-id-value", "")).startswith("issn:")),
+            "",
+        )
+        for sub in group.get("peer-review-group", []):
+            for summary in sub.get("peer-review-summary", []):
+                if issn:
+                    revistas[issn] = revistas.get(issn, 0) + 1
+                year = ((summary.get("completion-date") or {}).get("year") or {})
+                try:
+                    anos.append(int(year.get("value", 0)))
+                except (TypeError, ValueError):
+                    pass
+
+    anos = [a for a in anos if a > 1990]
+    nombres = []
+    for issn, veces in sorted(revistas.items(), key=lambda kv: -kv[1]):
+        titulo = crossref_revista(issn)
+        if titulo:
+            nombres.append({"title": titulo, "n": veces})
+
+    return {
+        "count": sum(revistas.values()),
+        # "venues" son todas las publicaciones para las que ha revisado;
+        # "journals", solo las que Crossref reconoce como revista. La
+        # diferencia son actas de congreso, que no deben contarse como
+        # revistas aunque la revision sea igual de real.
+        "venues": len(revistas),
+        "journals": len(nombres),
+        "from": min(anos) if anos else 0,
+        "to": max(anos) if anos else 0,
+        "named": nombres,
+    }
+
+
+def crossref_revista(issn: str) -> str:
+    """El nombre de una revista a partir de su ISSN. Sin nombre no hay
+    entrada: los cuatro ISSN que Crossref no conoce son actas de congreso,
+    y mezclarlas con las revistas falsearia la cuenta."""
+    try:
+        payload = fetch_json(f"https://api.crossref.org/journals/{issn}")
+    except Exception:
+        return ""
+    return ((payload.get("message") or {}).get("title") or "").strip()
+
+
 # --- main --------------------------------------------------------------------
 
 # ── Red de seguridad ─────────────────────────────────────────────────
@@ -1196,6 +1261,7 @@ VIGILADOS = (
     ("miembros de equipo", lambda d: sum(
         len(p.get("team") or []) + len(p.get("team_work") or [])
         for p in d["projects"]["overlay"].values())),
+    ("revisiones", lambda d: d["metrics"]["reviews"]["count"]),
     ("publicaciones en acceso abierto",
      lambda d: sum(1 for p in d["publications"] if p.get("oa"))),
     ("publicaciones de proyecto", lambda d: sum(
@@ -1277,6 +1343,9 @@ def main() -> int:
 
     print("Cross-checking ORCID ...", flush=True)
     orcid = orcid_latest()
+    revisiones = orcid_revisiones()
+    print(f"  {revisiones['count']} revisiones para "
+          f"{revisiones['journals']} revistas", flush=True)
     print(f"  {orcid['works']} works, latest {orcid['year']}", flush=True)
 
     print("Querying Web of Science (if a key is configured) ...", flush=True)
@@ -1394,6 +1463,7 @@ def main() -> int:
             "openalex": metrics,
             "citations_by_year": citations_by_year,
             "orcid": orcid,
+            "reviews": revisiones,
             **({"wos": wos} if wos else {}),
         },
         "publications": publications,

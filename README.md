@@ -444,6 +444,11 @@ tiene un bloque `es` y un bloque `en`; si añades uno, añade los dos.
 - **`teaching_abroad`** — las horas impartidas en la Universidad de Ottawa, que
   no son docencia reglada y por eso no están en la tabla de asignaturas, pero
   en una acreditación cuentan y además cuentan como internacionales.
+- **`service`** — el servicio a la comunidad científica. La entrada de las
+  revisiones no lleva texto con cifras: lleva `auto: "reviews"`, y la frase se
+  escribe sola con lo que ORCID publica (`metrics.reviews` de `profile.json`).
+  La cifra anterior venía de un certificado de Web of Science de 2022 y se
+  había quedado treinta revisiones corta; así no vuelve a pasar.
 - **`teaching_events`** — las jornadas y talleres para estudiantes que ha
   coordinado o impartido. Van debajo de los PID porque es de donde salen casi
   todos: el PID es el proyecto, esto es lo que el proyecto produjo.

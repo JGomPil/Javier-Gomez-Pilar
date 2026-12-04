@@ -197,7 +197,8 @@
    "pr.about.works": "Resumen, aportación y {n} publicaciones",
    "pr.role.team": "Miembro del equipo de investigación",
    "pr.role.work": "Miembro del equipo de trabajo",
-   "pr.site": "web del proyecto"
+   "pr.site": "web del proyecto",
+   "contact.gib": "Grupo de Ingeniería Biomédica (GIB-UVa)"
   },
   "en": {
    "skip": "Skip to content",
@@ -389,7 +390,8 @@
    "pr.about.works": "Summary, contribution and {n} publications",
    "pr.role.team": "Research team member",
    "pr.role.work": "Work team member",
-   "pr.site": "project website"
+   "pr.site": "project website",
+   "contact.gib": "Biomedical Engineering Group (GIB-UVa)"
   }
  },
  "epigraph": {

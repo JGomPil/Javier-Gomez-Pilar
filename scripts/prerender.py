@@ -128,7 +128,13 @@ def proyectos(content: dict) -> str:
             partes.append(ROL[p["role"]])
         elif p.get("role") == "director":
             partes.append(content["ui"]["es"]["proj.director"])
-        items.append(f"<li>{nombre} · {' · '.join(x for x in partes if x)}</li>")
+        linea = f"{nombre} · {' · '.join(x for x in partes if x)}"
+        # El resumen tambien sin JavaScript: es la unica version de la
+        # pagina que lee un buscador y quien la abre con el script
+        # bloqueado, y es justo lo que se busca de un proyecto.
+        if p["es"].get("summary"):
+            linea += f" — {esc(p['es']['summary'])}"
+        items.append(f"<li>{linea}</li>")
     return (
         f"\n          <h3>Proyectos de investigación ({len(ps)})</h3>"
         "\n          <ul>\n            "

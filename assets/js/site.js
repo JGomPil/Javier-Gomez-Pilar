@@ -615,6 +615,25 @@
 
   /* ── projects ────────────────────────────────────────────── */
 
+  /* Las fechas exactas van en content.json en ISO. Se construye la
+     fecha por componentes y no con new Date("2024-09-01"), que es
+     medianoche UTC: a quien lea la pagina desde America le saldria el
+     dia anterior. */
+  const fechaLarga = (iso) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return "";
+    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return new Intl.DateTimeFormat(state.lang === "es" ? "es-ES" : "en-GB",
+      { day: "numeric", month: "long", year: "numeric" }).format(d);
+  };
+
+  /* En su propia web, su nombre dentro del equipo se marca igual que
+     en la lista de coautores: es lo primero que se busca al abrir la
+     ficha de un proyecto que dirige otra persona. */
+  const equipo = (gente) => gente
+    .map((quien) => `<span class="nm">${highlightName(quien)}</span>`)
+    .join(" \u00b7 ");
+
   function renderProjects() {
     const host = $("#projects-list");
     if (!host) return;
@@ -635,7 +654,15 @@
     const capa = portal.overlay || {};
     const propios = state.content.projects.map((p) => {
       const extra = capa[p.acronym] || capa[p.label];
-      return extra ? { ...p, ...extra, amount: p.amount } : p;
+      if (!extra) return p;
+      // Una ficha del Portal sin equipo dado de alta no borra el que
+      // este escrito a mano: devuelve [], que no es "no hay equipo"
+      // sino "el Portal no lo sabe".
+      return {
+        ...p, ...extra, amount: p.amount,
+        team: extra.team?.length ? extra.team : p.team,
+        team_work: extra.team_work?.length ? extra.team_work : p.team_work,
+      };
     });
 
     // Y los que aparecen en el Portal sin estar todavia en la lista a
@@ -701,6 +728,28 @@
           + ` rel="noopener">${esc(t("pr.portal"))}</a>` : "",
       ].filter(Boolean).join("");
 
+      // Lo que se mira con calma —de que iba el proyecto, que hice
+      // yo, las fechas exactas y quien estaba— va plegado: la lista
+      // se lee de un golpe y la ficha se abre solo si interesa.
+      const periodo = [fechaLarga(p.start), fechaLarga(p.end)]
+        .filter(Boolean).join(" \u2013 ");
+      const ficha = [
+        P.summary ? `<p class="about">${esc(P.summary)}</p>` : "",
+        P.mine
+          ? `<p class="mine"><b>${esc(t("pr.mine"))}</b> ${esc(P.mine)}</p>`
+          : "",
+        periodo
+          ? `<p class="span"><b>${esc(t("pr.period"))}</b> ${esc(periodo)}</p>`
+          : "",
+        p.team?.length
+          ? `<p class="team"><b>${esc(t("pr.team"))}</b> ${equipo(p.team)}</p>`
+          : "",
+        p.team_work?.length
+          ? `<p class="team"><b>${esc(t("pr.team.work"))}</b>`
+            + ` ${equipo(p.team_work)}</p>`
+          : "",
+      ].filter(Boolean).join("");
+
       return `
         <article class="project${vivo ? " live" : ""}">
           <p class="when">
@@ -711,6 +760,9 @@
           <p class="funder">${esc(p.funder)}${P.note ? ` \u2014 ${esc(P.note)}` : ""}</p>
           ${gente ? `<p class="people">${gente}</p>` : ""}
           ${datos ? `<p class="meta">${datos}</p>` : ""}
+          ${ficha ? `<details class="proj-card">`
+            + `<summary>${esc(t("pr.about"))}</summary>`
+            + `<div class="proj-card__body">${ficha}</div></details>` : ""}
         </article>`;
     }).join("");
 

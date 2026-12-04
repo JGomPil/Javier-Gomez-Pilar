@@ -361,6 +361,121 @@ def portal_text(page: str) -> list[str]:
     return [p.strip() for p in flat.split("\x00") if p.strip()]
 
 
+# El Portal escribe los nombres en mayusculas y sin tildes, y guarda
+# las particulas del apellido pegadas al nombre ("FELIX DEL" +
+# "CAMPO MATIA"). Para publicarlos hay que devolverlos a su forma. Las
+# tildes no se pueden adivinar: se traducen las palabras conocidas y la
+# que no este en la lista se queda tal como viene, sin inventarsela.
+PORTAL_TILDES = {
+    # Nombres de pila
+    "MARIA": "María", "JESUS": "Jesús", "VICTOR": "Víctor", "JOSE": "José",
+    "ANGEL": "Ángel", "RUBEN": "Rubén", "ADRIAN": "Adrián", "CESAR": "César",
+    "FELIX": "Félix", "MONICA": "Mónica", "VERONICA": "Verónica",
+    "RAUL": "Raúl", "TOMAS": "Tomás", "MAXIMO": "Máximo", "LEON": "León",
+    "AGUSTIN": "Agustín", "OSCAR": "Óscar", "ANDRES": "Andrés",
+    "HECTOR": "Héctor", "INES": "Inés", "SOFIA": "Sofía", "LUCIA": "Lucía",
+    "ROCIO": "Rocío", "BELEN": "Belén", "JOAQUIN": "Joaquín",
+    "CRISTOBAL": "Cristóbal", "NICOLAS": "Nicolás", "MARTIN": "Martín",
+    "GERMAN": "Germán",
+    # Apellidos
+    "GARCIA": "García", "GOMEZ": "Gómez", "MARTINEZ": "Martínez",
+    "SANCHEZ": "Sánchez", "LOPEZ": "López", "RODRIGUEZ": "Rodríguez",
+    "GONZALEZ": "González", "FERNANDEZ": "Fernández",
+    "HERNANDEZ": "Hernández", "JIMENEZ": "Jiménez", "GUTIERREZ": "Gutiérrez",
+    "PEREZ": "Pérez", "DIAZ": "Díaz", "DIEZ": "Díez", "NUÑEZ": "Núñez",
+    "IBAÑEZ": "Ibáñez", "VAZQUEZ": "Vázquez", "BLAZQUEZ": "Blázquez",
+    "MARQUEZ": "Márquez", "ENRIQUEZ": "Enríquez", "RAMIREZ": "Ramírez",
+    "DOMINGUEZ": "Domínguez", "ALVAREZ": "Álvarez", "GALVEZ": "Gálvez",
+    "GIJON": "Gijón", "CALDERON": "Calderón", "ARAGON": "Aragón",
+    "MATIA": "Matía", "GADAÑON": "Gadañón", "SANTAMARIA": "Santamaría",
+    "SUAREZ": "Suárez", "FORTUN": "Fortún", "BENITEZ": "Benítez",
+    "CORTES": "Cortés", "MORAN": "Morán", "ORDOÑEZ": "Ordóñez",
+}
+PORTAL_PARTICULAS = {"DE", "DEL", "LA", "LAS", "LOS", "Y", "DA", "DO",
+                     "DOS", "E", "VAN", "VON"}
+
+# El Portal guarda el nombre del registro y no el de la firma. Donde la
+# web ya nombra a alguien a mano, las dos formas tienen que coincidir.
+PORTAL_FIRMA = {"Gonzalo César Gutiérrez Tobal": "Gonzalo C. Gutiérrez Tobal"}
+
+YO = "Javier Gómez Pilar"
+
+
+def portal_palabra(palabra: str, inicial: bool) -> str:
+    conocida = PORTAL_TILDES.get(palabra)
+    if conocida:
+        return conocida
+    if palabra in PORTAL_PARTICULAS and not inicial:
+        return palabra.lower()
+    if "-" in palabra:
+        return "-".join(portal_palabra(p, True) for p in palabra.split("-"))
+    return palabra.capitalize()
+
+
+def portal_capitaliza(texto: str, inicial: bool = True) -> str:
+    return " ".join(portal_palabra(p, inicial and i == 0)
+                    for i, p in enumerate(texto.split()))
+
+
+def portal_nombre(nombre: str, apellidos: str) -> str:
+    """'FELIX DEL' + 'CAMPO MATIA' -> 'Félix del Campo Matía'."""
+    nombre, apellidos = nombre.strip(), apellidos.strip().rstrip(",")
+    if not apellidos:
+        # Unas pocas fichas traen el nombre completo y ya bien escrito.
+        return nombre if nombre != nombre.upper() else portal_capitaliza(nombre)
+    partes = nombre.split()
+    particula: list[str] = []
+    while partes and partes[-1].upper() in PORTAL_PARTICULAS:
+        particula.insert(0, partes.pop().lower())
+    pila = portal_capitaliza(" ".join(partes))
+    # Con nombre de pila delante, el apellido nunca abre la cadena: su
+    # particula va en minuscula ("Carla de León Morán").
+    resto = portal_capitaliza(apellidos, inicial=not pila)
+    quien = " ".join(x for x in [pila, " ".join(particula), resto] if x)
+    return PORTAL_FIRMA.get(quien, quien)
+
+
+# Las fichas marcan a quien dirige ("Responsable", "Corresponsable") y
+# separan el equipo de investigacion del equipo de trabajo, que es la
+# distincion que hacen las convocatorias del Plan Estatal.
+MIEMBRO = re.compile(r'class="proyecto-miembros__item".*?'
+                     r'(?=class="proyecto-miembros__item"|</section>)', re.S)
+M_NOMBRE = re.compile(r'c-persona-card__nombre">(.*?)</div>', re.S)
+M_APELLIDOS = re.compile(r'c-persona-card__apellidos">(.*?)</div>', re.S)
+M_ROL = re.compile(r'c-persona-card__rol">(.*?)</div>', re.S)
+
+
+def portal_equipo(page: str) -> dict:
+    """Quien dirige y quien compone el equipo, de una ficha del Portal.
+
+    Solo los miembros de ahora: la ficha lista aparte, en
+    #ex-miembros, a quien paso por el proyecto y ya no esta."""
+    actuales = page.split('id="ex-miembros"')[0]
+    corte = actuales.find("proyecto-miembros__items")
+    if corte < 0:
+        return {"ip": "", "coip": "", "team": [], "team_work": []}
+    ip, coip = "", ""
+    equipo: list[str] = []
+    trabajo: list[str] = []
+    for bloque in MIEMBRO.findall(actuales[corte:]):
+        def campo(patron):
+            mt = patron.search(bloque)
+            return html.unescape(mt.group(1).strip()) if mt else ""
+        quien = portal_nombre(campo(M_NOMBRE), campo(M_APELLIDOS))
+        if not quien:
+            continue
+        rol = campo(M_ROL)
+        if rol == "Responsable":
+            ip = quien
+        elif rol == "Corresponsable":
+            coip = quien
+        elif rol == "Miembro del equipo de trabajo":
+            trabajo.append(quien)
+        else:
+            equipo.append(quien)
+    return {"ip": ip, "coip": coip, "team": equipo, "team_work": trabajo}
+
+
 def portal_projects() -> list[dict] | None:
     """Competitive projects from the UVa's Portal de la Ciencia.
 
@@ -401,19 +516,20 @@ def portal_projects() -> list[dict] | None:
         # pero dejando la ejecucion en rojo. Se reintenta con pausa, y si
         # una ficha sigue sin llegar, el Portal cuenta como caido en esta
         # vuelta: los proyectos heredan lo publicado, que es completo.
-        parts = None
+        page = None
         for intento in range(3):
             try:
-                parts = portal_text(fetch(PORTAL_DETAIL.format(pid)))
+                page = fetch(PORTAL_DETAIL.format(pid))
                 break
             except Exception as exc:               # noqa: BLE001
                 ultimo = exc
                 time.sleep(3 * (intento + 1))
-        if parts is None:
+        if page is None:
             print(f"  Portal answered only in part (project {pid}: "
                   f"{ultimo}); projects keep their published data.",
                   file=sys.stderr)
             return None
+        parts = portal_text(page)
         time.sleep(0.5)                            # sin prisa con el Portal
 
         joined = " ".join(parts)
@@ -428,13 +544,17 @@ def portal_projects() -> list[dict] | None:
         amount = re.search(r"([\d.]+),\d\d[\s\u00a0]*€", joined)
         scope = re.search(r"De ámbito\s*([A-Za-zÁ-ú]+)", joined)
 
-        # The PI is the person tagged "Responsable" in the team list;
-        # the name sits in the two entries just before that tag.
-        ip = ""
-        if "Responsable" in parts:
-            i = parts.index("Responsable")
-            if i >= 2:
-                ip = " ".join(parts[i - 2:i]).title()
+        gente = portal_equipo(page)
+        # Las fichas antiguas no tienen dado de alta a todo el equipo:
+        # en seis de ellas falta el. Pero estas fichas salen de su
+        # propia pagina de financiacion, asi que participa en todas por
+        # definicion, y el CVN lo acredita como miembro de equipo. Si no
+        # aparece, se le pone: lo contrario seria publicar un equipo del
+        # que falta justamente quien firma la pagina.
+        if "gomez pilar" not in flatten_title(
+                " ".join([gente["ip"], gente["coip"],
+                          *gente["team"], *gente["team_work"]])):
+            gente["team"].insert(0, YO)
 
         funder = ""
         if "Financiador:" in parts:
@@ -460,7 +580,10 @@ def portal_projects() -> list[dict] | None:
             "scope": PORTAL_SCOPE.get(
                 (scope.group(1) if scope else "").lower(), ""),
             "funder": funder,
-            "ip": ip,
+            "ip": gente["ip"],
+            "coip": gente["coip"],
+            "team": gente["team"],
+            "team_work": gente["team_work"],
             "live": "Vigente" in parts,
             "url": PORTAL_DETAIL.format(pid),
         })
@@ -542,11 +665,29 @@ def merge_projects(portal: list[dict]) -> dict:
             "amount_uva": p["amount_uva"],
             "live": p["live"],
             "url": p["url"],
+            # El equipo lo mantiene el Portal, que es el que da de alta
+            # a cada contratado; content.json solo guarda quien dirige,
+            # porque eso no cambia y se declara en las acreditaciones.
+            "team": p["team"],
+            "team_work": p["team_work"],
         }
         for field, theirs in (("from", p["from"]), ("to", p["to"]),
                               ("scope", p["scope"])):
             ours = str(best.get(field, ""))
             if theirs and ours and theirs != ours:
+                conflicts.append(
+                    f"{key}: {field} — a mano {ours}, Portal {theirs}")
+        # Quien dirige se compara por apellidos: a mano esta "Gonzalo C.
+        # Gutiérrez Tobal" y en el Portal "Gonzalo César Gutiérrez
+        # Tobal", que es la misma persona. Lo que importa avisar es si
+        # el Portal nombra a otra.
+        for field in ("ip", "coip"):
+            theirs, ours = p[field], str(best.get(field, ""))
+            if not theirs or not ours:
+                continue
+            suyo, nuestro = set(flatten_title(theirs).split()), \
+                set(flatten_title(ours).split())
+            if not (suyo & nuestro) or len(suyo & nuestro) < 2:
                 conflicts.append(
                     f"{key}: {field} — a mano {ours}, Portal {theirs}")
 
@@ -888,6 +1029,9 @@ VIGILADOS = (
     ("premios", lambda d: len(d["awards"])),
     ("proyectos", lambda d: len(d["projects"]["overlay"])
                           + len(d["projects"]["new"])),
+    ("miembros de equipo", lambda d: sum(
+        len(p.get("team") or []) + len(p.get("team_work") or [])
+        for p in d["projects"]["overlay"].values())),
     ("coautores", lambda d: d["collaboration"]["total_coauthors"]),
     ("citas (WoS)", lambda d: (d["metrics"].get("wos") or {}).get("citations")),
     ("indice h (WoS)", lambda d: (d["metrics"].get("wos") or {}).get("h_index")),

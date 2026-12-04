@@ -1815,6 +1815,78 @@ h2[data-icon] {
 
 .project .ref-link:hover { border-bottom-color: currentColor; }
 
+/* ── proyectos: la ficha plegada ─────────────────────────────── */
+/* De que iba el proyecto, que hizo el, las fechas exactas y el equipo
+   completo. Son datos de acreditacion: hacen falta, pero no pueden
+   ocupar la lista, que se lee de un vistazo. Asi que van en un
+   <details> nativo, que funciona sin JavaScript y sin ARIA. */
+.project .proj-card {
+  grid-column: 1;
+  margin-top: .6rem;
+  max-width: var(--measure);
+}
+
+.project .proj-card > summary {
+  display: inline-flex; align-items: center; gap: .4rem;
+  width: fit-content;
+  cursor: pointer;
+  font: 500 .7rem/1 var(--data);
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted);
+  padding: .3rem 0;
+  list-style: none;                 /* el triangulo se dibuja aparte */
+}
+.project .proj-card > summary::-webkit-details-marker { display: none; }
+.project .proj-card > summary::before {
+  content: ""; flex: none;
+  width: .34rem; height: .34rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform .2s var(--ease);
+}
+.project .proj-card[open] > summary::before { transform: rotate(45deg); }
+.project .proj-card > summary:hover,
+.project .proj-card[open] > summary { color: var(--accent); }
+.project .proj-card > summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px;
+}
+
+.project .proj-card__body {
+  padding: .25rem 0 .35rem .85rem;
+  border-left: 1px solid var(--rule-soft);
+}
+
+.project .proj-card__body p { margin: .5rem 0 0; }
+.project .proj-card__body .about {
+  font-size: .875rem; line-height: 1.62; color: var(--ink-soft);
+  margin-top: .2rem;
+}
+.project .proj-card__body .mine { font-size: .875rem; line-height: 1.62; }
+.project .proj-card__body .span,
+.project .proj-card__body .team {
+  font: 400 .79rem/1.6 var(--data);
+  color: var(--muted);
+}
+
+/* El mismo rotulo en versalitas que en «IP / co-IP»: lo que se lee es
+   el contenido, no la etiqueta. */
+.project .proj-card__body b {
+  display: block;
+  font: 600 .68rem/1.5 var(--data);
+  letter-spacing: .09em; text-transform: uppercase;
+  color: var(--muted);
+}
+
+.project .proj-card__body .me { font-weight: 600; color: var(--ink); }
+
+/* Un nombre partido en dos renglones se lee como dos personas. */
+.project .proj-card__body .team .nm { white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .project .proj-card > summary::before { transition: none; }
+}
+
 /* ── logos de afiliación, bajo los enlaces del hero ──────────── */
 
 /* Sobre fondo transparente estos tres logos no se leerían en el tema

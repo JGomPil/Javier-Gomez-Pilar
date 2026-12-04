@@ -4028,112 +4028,411 @@
    "Stargardt": {
     "amount_uva": 140249,
     "live": true,
-    "url": "https://portaldelaciencia.uva.es/proyectos/1550903/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/1550903/detalle",
+    "team": [
+     "María García Gadañón",
+     "Javier Gómez Pilar",
+     "Víctor Gutiérrez de Pablo",
+     "Gonzalo C. Gutiérrez Tobal",
+     "María Herrero Tudela",
+     "Roberto Romero Oraa"
+    ],
+    "team_work": []
    },
    "STR": {
     "amount_uva": 116065,
     "live": false,
-    "url": "https://portaldelaciencia.uva.es/proyectos/165424/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/165424/detalle",
+    "team": [
+     "Javier Gómez Pilar",
+     "Gonzalo C. Gutiérrez Tobal",
+     "Jesús Poza Crespo",
+     "Víctor Rodríguez González",
+     "Eduardo Santamaría Vázquez"
+    ],
+    "team_work": []
    },
    "Demencia JCyL": {
     "amount_uva": 113700,
     "live": true,
-    "url": "https://portaldelaciencia.uva.es/proyectos/1696709/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/1696709/detalle",
+    "team": [],
+    "team_work": []
    },
    "ESC-MEG": {
     "amount_uva": 130075,
     "live": false,
-    "url": "https://portaldelaciencia.uva.es/proyectos/178842/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/178842/detalle",
+    "team": [
+     "Daniel Emilio Abasolo Baz",
+     "Daniel Álvarez González",
+     "Alicia Carreres Rodríguez",
+     "Rebeca Corralejo Palacios",
+     "Javier Escudero Rodríguez",
+     "María García Gadañón",
+     "Carlos Gómez Peña",
+     "Javier Gómez Pilar",
+     "Gonzalo C. Gutiérrez Tobal",
+     "Arjan Hillebrand",
+     "Natalia Jimeno Bulnes",
+     "Amine Khadmaoui",
+     "Miguel López-Coronado Sánchez-Fortún",
+     "José Víctor Marcos Martín",
+     "Jesús Poza Crespo"
+    ],
+    "team_work": []
    },
    "BCI domótica": {
     "amount_uva": 174257,
     "live": false,
-    "url": "https://portaldelaciencia.uva.es/proyectos/178913/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/178913/detalle",
+    "team": [
+     "Javier Gómez Pilar",
+     "Rebeca Corralejo Palacios",
+     "María García Gadañón",
+     "Carlos Gómez Peña",
+     "Gonzalo C. Gutiérrez Tobal",
+     "José Víctor Marcos Martín",
+     "Luis Fernando Nicolás Alonso",
+     "Jesús Poza Crespo"
+    ],
+    "team_work": []
    },
    "Retinopatía diabética": {
     "amount_uva": 7957,
     "live": false,
-    "url": "https://portaldelaciencia.uva.es/proyectos/179644/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/179644/detalle",
+    "team": [
+     "Daniel Álvarez González",
+     "Rebeca Corralejo Palacios",
+     "Javier Gómez Pilar",
+     "Gonzalo C. Gutiérrez Tobal",
+     "Roberto Hornero Sánchez",
+     "María Isabel López Gálvez",
+     "Carmen Valverde Collar"
+    ],
+    "team_work": []
    },
    "Alzhéimer lúdico": {
     "amount_uva": 8987,
     "live": false,
-    "url": "https://portaldelaciencia.uva.es/proyectos/179647/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/179647/detalle",
+    "team": [
+     "Rebeca Corralejo Palacios",
+     "Manuel Figueruelo Martínez",
+     "Javier Gómez Pilar",
+     "Gonzalo C. Gutiérrez Tobal",
+     "Roberto Hornero Sánchez",
+     "Luis Fernando Nicolás Alonso",
+     "Jesús Poza Crespo",
+     "María Rodríguez Poyo"
+    ],
+    "team_work": []
    },
    "Alzhéimer": {
     "amount_uva": 162745,
     "live": false,
-    "url": "https://portaldelaciencia.uva.es/proyectos/179762/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/179762/detalle",
+    "team": [
+     "Mónica Cano del Pozo",
+     "Alicia Carreres Rodríguez",
+     "María García Gadañón",
+     "Carlos Gómez Peña",
+     "Natalia Jimeno Bulnes",
+     "Miguel López-Coronado Sánchez-Fortún",
+     "Adrián Martín Montero",
+     "Jesús Poza Crespo",
+     "Eduardo Santamaría Vázquez",
+     "David Santamarta Gómez",
+     "Isabel de la Torre Díez",
+     "Martín Lorenzo Vargas Aragón"
+    ],
+    "team_work": [
+     "Alejandro Bachiller Matarranz",
+     "Verónica Barroso García",
+     "Javier Gómez Pilar",
+     "Arjan Hillebrand",
+     "Víctor Martínez Cagigal",
+     "Pablo Núñez Novo",
+     "Roberto Romero Oraa",
+     "Miguel Ángel Tola Arribas",
+     "Fernando Vaquerizo Villar"
+    ]
    },
    "Alzhéimer terapias": {
     "amount_uva": 10028,
     "live": false,
-    "url": "https://portaldelaciencia.uva.es/proyectos/179887/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/179887/detalle",
+    "team": [
+     "Alejandro Bachiller Matarranz",
+     "Mónica Cano del Pozo",
+     "Javier Gómez Pilar",
+     "Luis Fernando Nicolás Alonso",
+     "Jesús Poza Crespo",
+     "Miguel Ángel Tola Arribas"
+    ],
+    "team_work": []
    },
    "MIGRAINEE": {
     "amount_uva": 109679,
     "live": false,
-    "url": "https://portaldelaciencia.uva.es/proyectos/180332/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/180332/detalle",
+    "team": [
+     "Javier Gómez Pilar",
+     "María García Gadañón",
+     "Jesús Poza Crespo"
+    ],
+    "team_work": []
    },
    "SIMPLICITY": {
     "amount_uva": 187550,
     "live": false,
-    "url": "https://portaldelaciencia.uva.es/proyectos/180437/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/180437/detalle",
+    "team": [
+     "Javier Gómez Pilar",
+     "Carmen Ainhoa Arroyo Domingo",
+     "Nuria Díez Monge",
+     "María García Gadañón",
+     "Jaime Gómez Gil",
+     "Adrián Martín Montero"
+    ],
+    "team_work": []
    },
    "COGNITION": {
     "amount_uva": 97473,
     "live": false,
-    "url": "https://portaldelaciencia.uva.es/proyectos/180516/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/180516/detalle",
+    "team": [
+     "Javier Gómez Pilar"
+    ],
+    "team_work": []
    },
    "COVID-19": {
     "amount_uva": 110000,
     "live": false,
-    "url": "https://portaldelaciencia.uva.es/proyectos/180854/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/180854/detalle",
+    "team": [
+     "Daniel Álvarez González",
+     "Félix del Campo Matía",
+     "Javier Gómez Pilar",
+     "Gonzalo C. Gutiérrez Tobal",
+     "Raúl López Izquierdo",
+     "Fernando Moreno Torrero",
+     "Jesús Poza Crespo",
+     "Eduardo Santamaría Vázquez",
+     "Fernando Vaquerizo Villar"
+    ],
+    "team_work": []
    },
    "DEEPXSLEEP": {
     "amount_uva": 302016,
     "live": false,
-    "url": "https://portaldelaciencia.uva.es/proyectos/181082/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/181082/detalle",
+    "team": [
+     "Javier Gómez Pilar",
+     "Daniel Álvarez González",
+     "Mónica Cano del Pozo",
+     "Nuria Díez Monge",
+     "Julio Fernando de Frutos Arribas",
+     "María García Gadañón",
+     "Jaime Gómez Gil",
+     "Gonzalo C. Gutiérrez Tobal",
+     "Selene Moreno Calderón",
+     "Tomás Ruiz Albi"
+    ],
+    "team_work": [
+     "Carmen Ainhoa Arroyo Domingo",
+     "Verónica Barroso García",
+     "Clara García Vicente",
+     "David Gozal",
+     "Leila Kheirandish-Gozal",
+     "Adrián Martín Montero",
+     "Thomas Penzel",
+     "Rosa Elena Sánchez Gutiérrez"
+    ]
    },
    "SLEEPCONCEPT": {
     "amount_uva": 115000,
     "live": false,
-    "url": "https://portaldelaciencia.uva.es/proyectos/181127/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/181127/detalle",
+    "team": [
+     "Javier Gómez Pilar",
+     "Daniel Álvarez González",
+     "Verónica Barroso García",
+     "María García Gadañón",
+     "Jaime Gómez Gil",
+     "Carlos Gómez Peña",
+     "Gonzalo C. Gutiérrez Tobal",
+     "Mario Martínez Zarzuela"
+    ],
+    "team_work": [
+     "Carmen Ainhoa Arroyo Domingo",
+     "Mónica Cano del Pozo",
+     "Nuria Díez Monge",
+     "Julio Fernando de Frutos Arribas",
+     "Víctor Martínez Cagigal",
+     "Tomás Ruiz Albi",
+     "Eduardo Santamaría Vázquez",
+     "Fernando Vaquerizo Villar"
+    ]
    },
    "cALLIOPE": {
     "amount_uva": 51379,
     "live": true,
-    "url": "https://portaldelaciencia.uva.es/proyectos/1862607/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/1862607/detalle",
+    "team": [
+     "Juan Francisco Arenillas Lara",
+     "Rubén Cuadrado Asensio",
+     "Antonio Dueñas Laita",
+     "Javier Gómez Pilar",
+     "Adrián Martín Gutiérrez",
+     "Marta María Ruiz Mambrilla"
+    ],
+    "team_work": []
    },
    "DEEPSCREENAMD": {
     "amount_uva": 238510,
     "live": false,
-    "url": "https://portaldelaciencia.uva.es/proyectos/276622/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/276622/detalle",
+    "team": [
+     "Daniel Álvarez González",
+     "Francisco Blázquez Arauzo",
+     "Jorge Gijón Ortego",
+     "Carlos Gómez Peña",
+     "Gonzalo C. Gutiérrez Tobal",
+     "Agustín Mayo Iscar",
+     "María Teresa Pardo Hervella",
+     "Jesús Poza Crespo",
+     "Pere Romero Aroca",
+     "Roberto Romero Oraa",
+     "Yolanda Valpuesta Martín"
+    ],
+    "team_work": [
+     "José Ignacio Alonso de la Fuente",
+     "Alicia Canalejo Oliva",
+     "Javier Gómez Pilar",
+     "María Herrero Tudela",
+     "Jorge Jiménez García",
+     "Adrián Martín Montero",
+     "Laura Prieto Domínguez",
+     "Ana María Rodrígues de Sousa Faria Mendonça",
+     "Víctor Rodríguez González"
+    ]
    },
    "BRAINGYM": {
     "amount_uva": 251735,
     "live": false,
-    "url": "https://portaldelaciencia.uva.es/proyectos/276623/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/276623/detalle",
+    "team": [
+     "Daniel Álvarez González",
+     "Juan Francisco Arenillas Lara",
+     "Alfonso Jorge García Monge",
+     "Carlos Gómez Peña",
+     "Gonzalo C. Gutiérrez Tobal",
+     "Rebeca Martínez Velasco",
+     "Beatriz Pascual Roa",
+     "Jesús Poza Crespo"
+    ],
+    "team_work": [
+     "Javier Gómez Pilar",
+     "María Teresa Gutiérrez Fuentes",
+     "Diego Marcos Martínez",
+     "Ana Martín Fernández",
+     "Víctor Martínez Cagigal",
+     "León Morales Quezada",
+     "Selene Moreno Calderón",
+     "Gernot R. Müller Putz",
+     "Sergio Pérez Velasco",
+     "Diego Pinal Fernández",
+     "Víctor Rodríguez González"
+    ]
    },
    "CRONOS": {
     "amount_uva": 198375,
     "live": true,
-    "url": "https://portaldelaciencia.uva.es/proyectos/631372/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/631372/detalle",
+    "team": [
+     "Mónica Cano del Pozo",
+     "María García Gadañón",
+     "Javier Gómez Pilar",
+     "Marina Sandonis Fernández",
+     "Miguel Ángel Tola Arribas"
+    ],
+    "team_work": [
+     "Víctor Gutiérrez de Pablo",
+     "Arjan Hillebrand",
+     "Yoko Hirata",
+     "Pablo Núñez Novo",
+     "Nadia Pinto",
+     "Yoshihito Shigihara"
+    ]
    },
    "NET4SLEEP": {
     "amount_uva": 205750,
     "live": true,
-    "url": "https://portaldelaciencia.uva.es/proyectos/661863/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/661863/detalle",
+    "team": [
+     "Daniel Álvarez González",
+     "Lidia Enríquez Meijome",
+     "María García Gadañón",
+     "Clara García Vicente",
+     "Jaime Gómez Gil",
+     "Carlos Gómez Peña",
+     "Roberto Hornero Sánchez",
+     "Mario Martínez Zarzuela",
+     "Jesús Poza Crespo"
+    ],
+    "team_work": []
    },
    "EuroAGE+": {
     "amount_uva": 346272,
     "live": true,
-    "url": "https://portaldelaciencia.uva.es/proyectos/661864/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/661864/detalle",
+    "team": [
+     "María García Gadañón",
+     "Alfonso Jorge García Monge",
+     "Carlos Gómez Peña",
+     "Javier Gómez Pilar",
+     "Beatriz Pascual Roa",
+     "Jesús Poza Crespo"
+    ],
+    "team_work": []
    },
    "PhenoXleep": {
     "amount_uva": 202500,
     "live": true,
-    "url": "https://portaldelaciencia.uva.es/proyectos/802357/detalle"
+    "url": "https://portaldelaciencia.uva.es/proyectos/802357/detalle",
+    "team": [
+     "Daniel Álvarez González",
+     "Carmen Ainhoa Arroyo Domingo",
+     "Mónica Cano del Pozo",
+     "María Fernández Vaquerizo",
+     "Julio Fernando de Frutos Arribas",
+     "Jaime Gómez Gil",
+     "Javier Gómez Pilar",
+     "Víctor Martínez Cagigal",
+     "Tomás Ruiz Albi"
+    ],
+    "team_work": [
+     "Verónica Barroso García",
+     "Félix del Campo Matía",
+     "Carla de León Morán",
+     "Máximo Domínguez Guerrero",
+     "Clara García Vicente",
+     "David Gozal",
+     "Enrique Gurdiel González",
+     "María Herrero Tudela",
+     "Timo Leppänen",
+     "José Víctor Marcos Martín",
+     "Diego Marcos Martínez",
+     "Ana Martín Fernández",
+     "Beatriz Pascual Roa",
+     "Thomas Penzel",
+     "Pedro Pereira",
+     "Cristóbal Rubén Ruiz Gálvez",
+     "Ralf Seepold",
+     "Fernando Vaquerizo Villar"
+    ]
    }
   },
   "new": [],

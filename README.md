@@ -151,8 +151,26 @@ dotación de 0,01 €.
 |---|---|---|
 | Importe | `content.json` | Es el **total del proyecto**, sacado del CVN. El Portal solo conoce la aportación de la UVa, que se guarda aparte en `amount_uva`. |
 | Ámbito, IP, co-IP | `content.json` | Comprobados a mano contra el CVN. |
+| Fechas exactas de inicio y fin | `content.json` | Las de la resolución, del CVN. En dos fichas antiguas el Portal guarda la fecha del trámite y no la del proyecto: la retinopatía diabética figura del 5 al 10 de diciembre de 2014, cuando duró el año entero. |
+| Equipo investigador | Portal | Es quien da de alta a cada contratado, y la ficha distingue equipo de investigación y equipo de trabajo, que es la separación que hacen las convocatorias. |
 | ¿Sigue vigente? | Portal | Lo marca él; sin su dato se deduce del año de fin. |
 | Enlace a la ficha | Portal | Solo existe allí. |
+
+**Los nombres del equipo se reescriben.** El Portal los guarda en mayúsculas,
+sin tildes y con las partículas del apellido pegadas al nombre («FELIX DEL» +
+«CAMPO MATIA»). El script los devuelve a su forma —«Félix del Campo Matía»— con
+una lista de palabras conocidas, `PORTAL_TILDES`: la que no esté en ella se
+queda tal como viene, porque una tilde no se adivina. `PORTAL_FIRMA` arregla
+aparte el caso en que el nombre del registro no es el de la firma («Gonzalo
+César» en el Portal, «Gonzalo C.» en todas partes).
+
+**Y se le añade a él si falta.** Seis fichas antiguas no tienen dado de alta a
+todo el equipo y en ellas no aparece. Como la lista de proyectos sale de su
+propia página de financiación, participa en todos por definición, y el CVN lo
+acredita; publicar un equipo sin quien firma la página sería peor que
+completarlo. Las dos listas se guardan en `profile.json`, dentro de cada
+proyecto del `overlay`, y la red de seguridad vigila el total de miembros: si
+el Portal cambia su HTML y los equipos se vacían, no se publica nada.
 
 Cuando los dos discrepan, el script **lo dice y no toca nada**. La decisión es
 de una persona. Ahora mismo no discrepan en nada: las dos diferencias que
@@ -184,10 +202,22 @@ tiene un bloque `es` y un bloque `en`; si añades uno, añade los dos.
 - **`lines`** — las líneas de investigación. Las etiquetas van en `signals`, y
   solo donde cambian de idioma se añade `signals_en`: «EEG» es «EEG» en los dos,
   «Teoría de grafos» no.
-- **`projects`** — proyectos. `role` acepta `"ip"`, `"co-ip"` o `"researcher"`;
-  solo los dos primeros muestran etiqueta. Aquí van también los proyectos de
-  CIBER-BBN, GRS y cualquier otro que el Portal de la Ciencia de la UVa no
-  recoja.
+- **`projects`** — proyectos. `role` acepta `"ip"`, `"co-ip"`, `"director"` o
+  `"researcher"`; solo los tres primeros muestran etiqueta. Aquí van también
+  los proyectos de CIBER-BBN, GRS y cualquier otro que el Portal de la Ciencia
+  de la UVa no recoja.
+
+  Cada proyecto lleva, dentro de `es` y `en`, un `summary` —de qué va, en dos
+  frases— y un `mine` —qué hizo él en concreto—. Es lo que piden las
+  acreditaciones y lo que no se deduce de un título y un importe. Van plegados
+  en la web, en un `<details>`, junto a las fechas exactas (`start` y `end`, en
+  ISO) y el equipo: la lista se lee de un vistazo y la ficha se abre solo si
+  interesa. Los años de `from` y `to` tienen que coincidir con los de `start` y
+  `end`; son los que ordenan la lista y los que usa la cronología.
+
+  El equipo lo pone el Portal. Un proyecto que él no recoja —Tattoo4Sleep es
+  CIBER-BBN— puede llevar su `team` y su `team_work` escritos aquí: el front
+  usa el del Portal cuando existe y el de aquí cuando no.
 - **`teaching`** — asignaturas.
 - **`theses`** — tesis en dirección. No incluyas números de expediente.
 - **`tfgs`** — Trabajos de Fin de Grado y de Máster dirigidos, sacados de los

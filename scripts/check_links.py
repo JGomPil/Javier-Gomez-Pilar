@@ -95,7 +95,7 @@ def recoge() -> dict[str, str]:
     # de la web y los servidores excluidos.
     return {u: o for u, o in out.items()
             if "{" not in u
-            and "jgompil.github.io/Javier-Gomez-Pilar" not in u
+            and "jgompil.github.io" not in u
             and not any(h in u for h in EXCLUIDOS)}
 
 

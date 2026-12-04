@@ -387,11 +387,11 @@ tiene un bloque `es` y un bloque `en`; si añades uno, añade los dos.
   van en sus casillas de la portada porque el contador las haría saltar de
   68 a 0 y vuelta a subir.
 - **`404.html`** — lo que GitHub Pages enseña ante una dirección que no
-  existe. Es el único fichero con rutas absolutas (`/Javier-Gomez-Pilar/…`),
+  existe. Es el único fichero con rutas absolutas (`/assets/…`),
   porque se sirve a cualquier profundidad.
 - **`sitemap.xml`** — las dos versiones de idioma, cada una apuntando a la
   otra. Solo sirve si se da de alta: en Google Search Console, añade la
-  propiedad `https://jgompil.github.io/Javier-Gomez-Pilar/` (prefijo de URL)
+  propiedad `https://jgompil.github.io/` (prefijo de URL)
   y envía `sitemap.xml`. **No hay `robots.txt` a propósito**: los buscadores
   solo lo leen en la raíz del dominio, `jgompil.github.io/robots.txt`, que
   pertenecería a un repositorio `jgompil.github.io` que no existe; uno en
@@ -724,11 +724,11 @@ guarda en `isbn` y la publicación sale sin enlace, en vez de con uno roto.
 
 ## Publicar en GitHub Pages
 
-El repositorio es `JGomPil/Javier-Gomez-Pilar` y la web se sirve en
-<https://jgompil.github.io/Javier-Gomez-Pilar/>. Al ser una *project page* vive
+El repositorio es `JGomPil/jgompil.github.io` y la web se sirve en
+<https://jgompil.github.io/>. Al ser una *project page* vive
 en un subdirectorio, así que todas las rutas del HTML son relativas. Si alguna
 vez escribes una ruta que empiece por `/`, romperá. La excepción es
-`404.html`, que lleva `/Javier-Gomez-Pilar/` delante de todo porque GitHub
+`404.html`, que lleva `/` delante de todo porque GitHub
 la sirve en cualquier ruta.
 
 Para publicar un cambio basta con:
@@ -744,11 +744,12 @@ GitHub Pages reconstruye en menos de un minuto.
 
 ### Si algún día quieres dominio propio
 
-Con `javiergomezpilar.com` tienes dos caminos. El sencillo es renombrar el
-repositorio a `jgompil.github.io`, que lo convierte en *user page* y lo sirve en
-la raíz; entonces hay que quitar `/Javier-Gomez-Pilar` del `canonical`, de las
-etiquetas `og:`, de `sitemap.xml` y de `404.html`. El otro es dejarlo donde está, añadir un fichero `CNAME` en la
-raíz con el dominio dentro y apuntar el DNS a GitHub Pages.
+El repositorio ya es `jgompil.github.io`, o sea *user page*, y la web se sirve
+en la raíz del dominio. Para pasar a un dominio propio —`javiergomezpilar.es`,
+por ejemplo— basta con añadir un fichero `CNAME` en la raíz con el dominio
+dentro, apuntar el DNS a GitHub Pages y cambiar las direcciones absolutas:
+`canonical`, las etiquetas `og:`, los dos bloques JSON-LD, `sitemap.xml`,
+`robots.txt`, `tarjeta.vcf` y el pie del PDF.
 
 ---
 
@@ -835,7 +836,7 @@ Lo que falta no está en el repositorio:
    la ficha del Portal de la Ciencia de la UVa (campo *Web personal*, que hoy
    apunta al GIB), en la del Portal de la Junta, en la página del GIB, en
    LinkedIn y en la firma del correo.
-3. **La dirección**. `jgompil.github.io/Javier-Gomez-Pilar/` es un sitio de
+3. **La dirección**. `jgompil.github.io/` es un sitio de
    proyecto: cuelga de un subdirectorio y comparte dominio con todo GitHub
    Pages. Un dominio propio, o renombrar el repositorio a `jgompil.github.io`
    para que sea página de usuario, da una dirección raíz, robots.txt propio y

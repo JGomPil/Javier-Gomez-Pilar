@@ -25,7 +25,7 @@
   const VERSION = "0.2.12";
   const BASE = `https://cdnjs.cloudflare.com/ajax/libs/pdfmake/${VERSION}`;
 
-  const URL_SITIO = "jgompil.github.io/Javier-Gomez-Pilar";
+  const URL_SITIO = "jgompil.github.io";
   const RUTA_FOTO = "assets/img/javier.webp";
   const RUTA_ATENEA = "assets/img/logos/atenea.png";
 

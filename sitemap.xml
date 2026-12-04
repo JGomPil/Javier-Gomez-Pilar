@@ -6,15 +6,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://jgompil.github.io/Javier-Gomez-Pilar/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jgompil.github.io/Javier-Gomez-Pilar/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jgompil.github.io/Javier-Gomez-Pilar/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jgompil.github.io/Javier-Gomez-Pilar/"/>
+    <loc>https://jgompil.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jgompil.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jgompil.github.io/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jgompil.github.io/"/>
   </url>
   <url>
-    <loc>https://jgompil.github.io/Javier-Gomez-Pilar/?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jgompil.github.io/Javier-Gomez-Pilar/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jgompil.github.io/Javier-Gomez-Pilar/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jgompil.github.io/Javier-Gomez-Pilar/"/>
+    <loc>https://jgompil.github.io/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jgompil.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jgompil.github.io/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jgompil.github.io/"/>
   </url>
 </urlset>

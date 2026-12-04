@@ -450,7 +450,10 @@ tiene un bloque `es` y un bloque `en`; si añades uno, añade los dos.
   La cifra anterior venía de un certificado de Web of Science de 2022 y se
   había quedado treinta revisiones corta; así no vuelve a pasar.  Se actualiza con todo lo demás, en
   el cron de los lunes, y si ORCID o Crossref no contestan ese día se conserva
-  lo publicado en vez de vaciarlo: una revisión hecha no se deshace.
+  lo publicado en vez de vaciarlo: una revisión hecha no se deshace.  A Crossref solo se
+  le pregunta por los ISSN que no se conozcan ya: el nombre de una revista no
+  cambia de una semana a otra, y gastar ahí la cuota costaba caro, porque es la
+  misma API que dice qué publicación declara qué ayuda, que sí cambia.
 - **`teaching_events`** — las jornadas y talleres para estudiantes que ha
   coordinado o impartido. Van debajo de los PID porque es de donde salen casi
   todos: el PID es el proyecto, esto es lo que el proyecto produjo.

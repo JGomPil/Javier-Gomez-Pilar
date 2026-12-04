@@ -1170,7 +1170,25 @@ def orcid_latest() -> dict:
     return latest
 
 
-def orcid_revisiones() -> dict:
+def revistas_sabidas(anterior: dict | None) -> dict[str, str]:
+    """Los ISSN que ya se resolvieron alguna vez, con su nombre.
+
+    Preguntar cada lunes por los treinta y cinco era gastar la cuota de
+    Crossref en algo que no cambia: el nombre de una revista es el
+    mismo esta semana que la pasada. Y gastarla ahi tenia un precio
+    caro, porque la misma API dice luego que publicacion declara que
+    ayuda, que es un dato que si cambia. Los que Crossref no reconoce
+    —actas de congreso— se guardan con nombre vacio, para no volver a
+    preguntar por ellos tampoco.
+    """
+    previas = ((anterior or {}).get("metrics") or {}).get("reviews") or {}
+    sabidas = {x["issn"]: x["title"]
+               for x in previas.get("named", []) if x.get("issn")}
+    sabidas.update({issn: "" for issn in previas.get("unnamed", [])})
+    return sabidas
+
+
+def orcid_revisiones(sabidas: dict[str, str] | None = None) -> dict:
     """Las revisiones para revistas, contadas en ORCID.
 
     Esta cifra envejecia a ojo: la anterior venia de un certificado de
@@ -1204,11 +1222,22 @@ def orcid_revisiones() -> dict:
                     pass
 
     anos = [a for a in anos if a > 1990]
-    nombres = []
+    sabidas = dict(sabidas or {})
+    nombres, sin_nombre, preguntas = [], [], 0
     for issn, veces in sorted(revistas.items(), key=lambda kv: -kv[1]):
-        titulo = crossref_revista(issn)
+        if issn in sabidas:
+            titulo = sabidas[issn]
+        else:
+            titulo = crossref_revista(issn)
+            preguntas += 1
+            time.sleep(0.5)          # buena vecindad con Crossref
         if titulo:
-            nombres.append({"title": titulo, "n": veces})
+            nombres.append({"issn": issn, "title": titulo, "n": veces})
+        else:
+            sin_nombre.append(issn)
+    if preguntas:
+        print(f"  {preguntas} ISSN nuevos preguntados a Crossref",
+              flush=True)
 
     return {
         "count": sum(revistas.values()),
@@ -1221,6 +1250,7 @@ def orcid_revisiones() -> dict:
         "from": min(anos) if anos else 0,
         "to": max(anos) if anos else 0,
         "named": nombres,
+        "unnamed": sin_nombre,
     }
 
 
@@ -1322,6 +1352,16 @@ def desplomes(antes: dict, ahora: dict) -> list[str]:
 
 
 def main() -> int:
+    # Lo ya publicado se lee lo primero: sirve de red cuando una fuente
+    # no contesta y, en el caso de Crossref, evita volver a preguntarle
+    # lo que ya se sabe.
+    anterior = None
+    if OUT.exists():
+        try:
+            anterior = json.loads(OUT.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            anterior = None
+
     print("Fetching GIB publication list ...", flush=True)
     publications: list[dict] = []
     by_kind: dict[str, int] = {}
@@ -1375,7 +1415,7 @@ def main() -> int:
     # no puede costar la actualizacion entera: se queda vacio y mas
     # abajo, cuando ya se ha leido lo publicado, se hereda.
     try:
-        revisiones = orcid_revisiones()
+        revisiones = orcid_revisiones(revistas_sabidas(anterior))
         print(f"  {revisiones['count']} revisiones para "
               f"{revisiones['journals']} revistas", flush=True)
     except Exception as fallo:                       # noqa: BLE001
@@ -1435,13 +1475,6 @@ def main() -> int:
     # Lo ultimo publicado, que hace de referencia dos veces: para
     # heredar lo que esta vuelta no haya podido averiguar y para
     # comparar al final.
-    anterior = None
-    if OUT.exists():
-        try:
-            anterior = json.loads(OUT.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
-            anterior = None
-
     # Si esta vuelta no trae cifras de Web of Science, se conservan las
     # que ya hubiera. Perderlas degradaria la web en silencio, y basta
     # una ejecucion a mano sin la clave —en el ordenador de casa, por

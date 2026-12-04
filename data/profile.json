@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T20:51:14Z",
+ "generated": "2026-12-04T20:59:35Z",
  "metrics": {
   "jcr_articles": 68,
   "by_kind": {
@@ -160,129 +160,166 @@
    "to": 2026,
    "named": [
     {
+     "issn": "2168-2208",
      "title": "IEEE Journal of Biomedical and Health Informatics",
      "n": 11
     },
     {
+     "issn": "1741-0444",
      "title": "Medical & Biological Engineering & Computing",
      "n": 11
     },
     {
+     "issn": "1099-4300",
      "title": "Entropy",
      "n": 6
     },
     {
+     "issn": "1558-2531",
      "title": "IEEE Transactions on Biomedical Engineering",
      "n": 5
     },
     {
+     "issn": "1558-0210",
      "title": "IEEE Transactions on Neural Systems and Rehabilitation Engineering",
      "n": 4
     },
     {
+     "issn": "1741-2552",
      "title": "Journal of Neural Engineering",
      "n": 3
     },
     {
+     "issn": "1662-453X",
      "title": "Frontiers in Neuroscience",
      "n": 3
     },
     {
+     "issn": "2045-2322",
      "title": "Scientific Reports",
      "n": 3
     },
     {
+     "issn": "1601-5215",
      "title": "Acta Neuropsychiatrica",
      "n": 3
     },
     {
+     "issn": "1866-9964",
      "title": "Cognitive Computation",
      "n": 3
     },
     {
+     "issn": "1365-2869",
      "title": "Journal of Sleep Research",
      "n": 2
     },
     {
+     "issn": "1424-8220",
      "title": "Sensors",
      "n": 2
     },
     {
+     "issn": "1420-3049",
      "title": "Molecules",
      "n": 2
     },
     {
+     "issn": "2076-3425",
      "title": "Brain Sciences",
      "n": 2
     },
     {
+     "issn": "2405-8440",
      "title": "Heliyon",
      "n": 2
     },
     {
+     "issn": "2169-5202",
      "title": "Clinical EEG and Neuroscience",
      "n": 2
     },
     {
+     "issn": "1932-6203",
      "title": "PLOS One",
      "n": 2
     },
     {
+     "issn": "1746-8094",
      "title": "Biomedical Signal Processing and Control",
      "n": 1
     },
     {
+     "issn": "2158-3188",
      "title": "Translational Psychiatry",
      "n": 1
     },
     {
+     "issn": "1364-6613",
      "title": "Trends in Cognitive Sciences",
      "n": 1
     },
     {
+     "issn": "1745-1701",
      "title": "Schizophrenia Bulletin",
      "n": 1
     },
     {
+     "issn": "0017-8748",
      "title": "Headache The Journal of Head and Face Pain",
      "n": 1
     },
     {
+     "issn": "1740-634X",
      "title": "Neuropsychopharmacology",
      "n": 1
     },
     {
+     "issn": "2379-8939",
      "title": "IEEE Transactions on Cognitive and Developmental Systems",
      "n": 1
     },
     {
+     "issn": "2334-265X",
      "title": "Schizophrenia",
      "n": 1
     },
     {
+     "issn": "2296-9144",
      "title": "Frontiers in Robotics and AI",
      "n": 1
     },
     {
+     "issn": "2169-3536",
      "title": "IEEE Access",
      "n": 1
     },
     {
+     "issn": "1180-4882",
      "title": "Journal of Psychiatry and Neuroscience",
      "n": 1
     },
     {
+     "issn": "2213-1582",
      "title": "NeuroImage Clinical",
      "n": 1
     },
     {
+     "issn": "1471-2377",
      "title": "BMC Neurology",
      "n": 1
     },
     {
+     "issn": "1573-2509",
      "title": "Schizophrenia Research",
      "n": 1
     }
+   ],
+   "unnamed": [
+    "2158-8481",
+    "1879-0534",
+    "1872-7565",
+    "1558-4615"
    ]
   },
   "wos": {

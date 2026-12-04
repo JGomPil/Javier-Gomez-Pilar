@@ -338,31 +338,11 @@
              quién es y qué ha producido. -->
         <div class="tabs" data-tabs="research">
           <div class="tablist" role="tablist" aria-label="Investigación">
-            <button role="tab" id="t-sum" aria-controls="p-sum" aria-selected="true" tabindex="0" data-i18n="research.tab.sum">Resumen</button>
+            <button role="tab" id="t-lines" aria-controls="p-lines" aria-selected="true" tabindex="0" data-i18n="research.tab.lines">Líneas</button>
+            <button role="tab" id="t-sum" aria-controls="p-sum" aria-selected="false" tabindex="-1" data-i18n="research.tab.sum">Resumen</button>
             <button role="tab" id="t-ind" aria-controls="p-ind" aria-selected="false" tabindex="-1" data-i18n="research.tab.ind">Indicadores</button>
-            <button role="tab" id="t-lines" aria-controls="p-lines" aria-selected="false" tabindex="-1" data-i18n="research.tab.lines">Líneas</button>
           </div>
-          <div role="tabpanel" id="p-sum" aria-labelledby="t-sum">
-            <h3 class="sub" data-i18n="sum.h">Resumen libre del currículum</h3>
-            <div id="cv-summary" class="sum"><!-- prerender:summary -->
-        <p class="sum-p">Soy Profesor Contratado Doctor en la Universidad de Valladolid y miembro ordinario del Grupo de Ingeniería Biomédica. Me titulé como Ingeniero de Telecomunicación en 2012 y como doctor en 2018, con mención internacional y por compendio de publicaciones; la tesis obtuvo el Premio Extraordinario de Doctorado de la UVa, el Premio Enrique Fuentes Quintana de FUNCAS y el premio del Comité Español de Automática en Bioingeniería.</p>
-        <p class="sum-p">Mi investigación trata la actividad cerebral como un sistema dinámico en red. La hipótesis que recorre todo lo que hago es que la enfermedad neurológica y psiquiátrica no se ve tanto en la topología promediada de la red funcional como en su variabilidad temporal: en cómo el grafo de conectividad se reconfigura mientras se registra. De ahí salen tres líneas —dinámica de redes funcionales, fenotipado de la apnea del sueño e interfaces cerebro-ordenador— que comparten método: medir cómo cambia una red, no cómo es en promedio.</p>
-        <p class="sum-p">Una estancia de cuatro meses en el Institute of Mental Health Research de la Universidad de Ottawa abrió la colaboración con Georg Northoff, de cuya unidad soy miembro desde 2017 y que sigue viva: es hoy una de las líneas estables del grupo. A esa red se han sumado colaboraciones clínicas nacionales —el ICICOR, bioCRITIC, SUCEDE y la Unidad de Cefaleas del Hospital Clínico de Valladolid— y la adscripción al CIBER-BBN. Mis publicaciones están firmadas con instituciones de 18 países y 226 coautores distintos.</p>
-        <p class="sum-p">De ese trabajo han salido 68 artículos en revistas JCR, 44 de ellos en el primer cuartil y 16 en el primer decil, además de 6 libros y capítulos y 74 comunicaciones a congresos. La transferencia ha tomado forma de una patente internacional, 3 registros de software y un contrato del artículo 83 de la LOU con una empresa del sector. Dirijo 3 tesis doctorales en curso.</p>
-        <p class="sum-p">A medio plazo quiero llevar las métricas dinámicas de red desde el laboratorio hasta la cabecera del paciente: convertirlas en marcadores reproducibles, medidos con el equipamiento que ya hay en los hospitales, validados en cohortes multicéntricas y acompañados de la interpretabilidad que hace falta para que un clínico pueda apoyarse en ellos. Esa es la condición para que una medida automática llegue a aceptarse como variable de resultado en un ensayo.</p>
-        <!-- /prerender:summary --></div>
-          </div>
-          <div role="tabpanel" id="p-ind" aria-labelledby="t-ind" hidden>
-            <h3 class="sub" data-i18n="ind.h">Indicadores generales de calidad de la producción científica</h3>
-            <div id="cv-indicators" class="ind"><!-- prerender:indicators -->
-        <p class="ind-p">Dos sexenios de investigación reconocidos por la CNEAI, correspondientes a los periodos 2014-2019 y 2020-2025.</p>
-        <p class="ind-p">68 artículos en revistas indexadas en el Journal Citation Reports. El 65% está en el primer cuartil (44 de 68) y el 24% en el primer decil (16 de 68). A ellos se suman 6 libros y capítulos de libro y 74 comunicaciones a congresos, 41 internacionales y 33 nacionales.</p>
-        <p class="ind-p">2039 citas e índice h de 28 según Web of Science, a fecha de 30 de noviembre de 2026. Las mismas publicaciones acumulan 3133 citas, índice h de 34 e índice i10 de 59 en OpenAlex, que indexa más fuentes. El 72% de los artículos con DOI está en acceso abierto.</p>
-        <p class="ind-p">3 tesis doctorales en dirección y 26 trabajos de fin de grado, de fin de máster y prácticas tuteladas. Participación en 23 proyectos de investigación de convocatoria competitiva: 4 internacionales —uno de ellos como co-IP—, 14 nacionales y 5 autonómicos.</p>
-        <p class="ind-p">86 revisiones para 31 revistas internacionales entre 2014 y 2026, registradas en ORCID, además de la edición de dos números especiales y la evaluación de proyectos y de profesorado para agencias de España, Suiza, Serbia y Canadá. 15 premios y distinciones, una patente internacional y 3 registros de propiedad intelectual.</p>
-        <!-- /prerender:indicators --></div>
-          </div>
-          <div role="tabpanel" id="p-lines" aria-labelledby="t-lines" hidden>
+          <div role="tabpanel" id="p-lines" aria-labelledby="t-lines">
         <!-- Lo de dentro lo escribe scripts/prerender.py para quien no
              ejecuta JS; site.js lo reemplaza al cargar. -->
         <div class="lines" id="lines"><!-- prerender:lines -->
@@ -384,6 +364,26 @@
           <p>Sistemas no invasivos que convierten actividad cerebral en control: un navegador web manejado con P300 para personas con discapacidad severa, y entrenamiento cognitivo por neurofeedback para atenuar los efectos del envejecimiento sobre la atención y la memoria.</p>
           <ul class="signals"><li>BCI</li><li>Neurofeedback</li><li>P300</li><li>c-VEP</li></ul>
         </article><!-- /prerender:lines --></div>
+          </div>
+          <div role="tabpanel" id="p-sum" aria-labelledby="t-sum" hidden>
+            <h3 class="sub" data-i18n="sum.h">Resumen libre del currículum</h3>
+            <div id="cv-summary" class="sum"><!-- prerender:summary -->
+        <p class="sum-p">Soy Profesor Contratado Doctor en la Universidad de Valladolid y miembro ordinario del Grupo de Ingeniería Biomédica. Me titulé como Ingeniero de Telecomunicación en 2012 y como doctor en 2018, con mención internacional y por compendio de publicaciones; la tesis obtuvo el Premio Extraordinario de Doctorado de la UVa, el Premio Enrique Fuentes Quintana de FUNCAS y el premio del Comité Español de Automática en Bioingeniería.</p>
+        <p class="sum-p">Mi investigación trata la actividad cerebral como un sistema dinámico en red. La hipótesis que recorre todo lo que hago es que la enfermedad neurológica y psiquiátrica no se ve tanto en la topología promediada de la red funcional como en su variabilidad temporal: en cómo el grafo de conectividad se reconfigura mientras se registra. De ahí salen tres líneas —dinámica de redes funcionales, fenotipado de la apnea del sueño e interfaces cerebro-ordenador— que comparten método: medir cómo cambia una red, no cómo es en promedio.</p>
+        <p class="sum-p">Una estancia de cuatro meses en el Institute of Mental Health Research de la Universidad de Ottawa abrió la colaboración con Georg Northoff, de cuya unidad soy miembro desde 2017 y que sigue viva: es hoy una de las líneas estables del grupo. A esa red se han sumado colaboraciones clínicas nacionales —el ICICOR, bioCRITIC, SUCEDE y la Unidad de Cefaleas del Hospital Clínico de Valladolid— y la adscripción al CIBER-BBN. Mis publicaciones están firmadas con instituciones de 18 países y 226 coautores distintos.</p>
+        <p class="sum-p">De ese trabajo han salido 68 artículos en revistas JCR, 44 de ellos en el primer cuartil y 16 en el primer decil, además de 6 libros y capítulos y 74 comunicaciones a congresos. La transferencia ha tomado forma de una patente internacional, 3 registros de software y un contrato del artículo 83 de la LOU con una empresa del sector. Dirijo 3 tesis doctorales en curso.</p>
+        <p class="sum-p">A medio plazo quiero llevar las métricas dinámicas de red desde el laboratorio hasta la cabecera del paciente: convertirlas en marcadores reproducibles, medidos con el equipamiento que ya hay en los hospitales, validados en cohortes multicéntricas y acompañados de la interpretabilidad que hace falta para que un clínico pueda apoyarse en ellos. Esa es la condición para que una medida automática llegue a aceptarse como variable de resultado en un ensayo.</p>
+        <!-- /prerender:summary --></div>
+          </div>
+          <div role="tabpanel" id="p-ind" aria-labelledby="t-ind" hidden>
+            <h3 class="sub" data-i18n="ind.h">Indicadores generales de calidad de la producción científica</h3>
+            <div id="cv-indicators" class="ind"><!-- prerender:indicators -->
+        <p class="ind-p">Dos sexenios de investigación reconocidos por la CNEAI, correspondientes a los periodos 2014-2019 y 2020-2025.</p>
+        <p class="ind-p">68 artículos en revistas indexadas en el Journal Citation Reports. El 65% está en el primer cuartil (44 de 68) y el 24% en el primer decil (16 de 68). A ellos se suman 6 libros y capítulos de libro y 74 comunicaciones a congresos, 41 internacionales y 33 nacionales.</p>
+        <p class="ind-p">2039 citas e índice h de 28 según Web of Science, a fecha de 30 de noviembre de 2026. Las mismas publicaciones acumulan 3133 citas, índice h de 34 e índice i10 de 59 en OpenAlex, que indexa más fuentes. El 72% de los artículos con DOI está en acceso abierto.</p>
+        <p class="ind-p">3 tesis doctorales en dirección y 26 trabajos de fin de grado, de fin de máster y prácticas tuteladas. Participación en 23 proyectos de investigación de convocatoria competitiva: 4 internacionales —uno de ellos como co-IP—, 14 nacionales y 5 autonómicos.</p>
+        <p class="ind-p">86 revisiones para 31 revistas internacionales entre 2014 y 2026, registradas en ORCID, además de la edición de dos números especiales y la evaluación de proyectos y de profesorado para agencias de España, Suiza, Serbia y Canadá. 15 premios y distinciones, una patente internacional y 3 registros de propiedad intelectual.</p>
+        <!-- /prerender:indicators --></div>
           </div>
         </div>
       </div>

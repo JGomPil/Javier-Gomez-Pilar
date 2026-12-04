@@ -529,8 +529,8 @@
   function investigacion() {
     const bloques = [cabecera(1, "sec-inv", t("research.h2"), null)];
     bloques.push({ text: t("research.lede"), style: "lede" });
-    bloques.push(...resumenLibre());
-    bloques.push(...indicadores());
+    // Mismo orden que la pagina: primero las lineas, que es lo que
+    // dice de que va esto, y detras el resumen y los indicadores.
     bloques.push(barra(t("research.h"), (ctx.content.lines || []).length));
 
     ctx.content.lines.forEach((linea, i) => {
@@ -546,6 +546,9 @@
           style: "senales", margin: [22, 0, 0, 0] },
       ], { banda: i % 2 ? NARANJA_CLARO : AZUL_CLARO }));
     });
+    bloques.push(...resumenLibre());
+    bloques.push(...indicadores());
+
     return bloques;
   }
 

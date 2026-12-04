@@ -1437,9 +1437,21 @@
       profile: state.profile,
       content: state.content,
       lang: state.lang,
-      onYearClick: (year) => {
-        // Pulsar el mismo año otra vez lo suelta.
-        state.year = state.year === year ? null : year;
+      onYearClick: (year, grupo) => {
+        const kinds = (grupo?.kinds || [])
+          .filter((k) => (state.profile.metrics.by_kind || {})[k]);
+        const mismos = kinds.length
+          && kinds.length === state.kinds.size
+          && kinds.every((k) => state.kinds.has(k));
+        // Pulsar el mismo segmento otra vez lo suelta: vuelve el año
+        // entero y los tipos de serie.
+        const suelta = state.year === year && mismos;
+        state.year = suelta ? null : year;
+        if (kinds.length) {
+          state.kinds = suelta ? new Set(["journal"]) : new Set(kinds);
+          renderKindChips();
+          syncQualityRow();
+        }
         state.expanded.pubs = false;
         renderPublications();
         // La lista vive ahora en su propia pestaña: filtrar desde el

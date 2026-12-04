@@ -242,8 +242,14 @@
       animationDuration: 700,
     }));
 
+    // Un segmento de la barra es un año y un tipo, no solo un año:
+    // quien pulsa "congresos 2014" quiere ver esos congresos, no
+    // todo lo de 2014.
     charts[charts.length - 1].chart.on("click", (ev) => {
-      if (ev.componentType === "series") ctx.onYearClick?.(years[ev.dataIndex]);
+      if (ev.componentType !== "series") return;
+      const grupo = GROUPS[ev.seriesIndex];
+      ctx.onYearClick?.(years[ev.dataIndex],
+                        grupo ? { key: grupo.key, kinds: grupo.kinds } : null);
     });
   }
 

@@ -2497,7 +2497,7 @@
   "teaching_hours": 49
  },
  "memberships": {
-  "_readme": "Pertenencia a centros, redes, academias y unidades de investigacion. No es lo mismo que el servicio: alli esta lo que hace para otros (asesorar, editar, revisar); aqui, a que pertenece. Fuentes: el CVA y el CVN en fuentes/, y para el Centro de IA el listado publico del pleno. Las dos que estaban en \"service\" —Ottawa y la Real Academia— se han traido aqui para no decirlas dos veces.",
+  "_readme": "Pertenencia a centros, redes, academias y unidades de investigacion. No es lo mismo que el servicio: alli esta lo que hace para otros (asesorar, editar, revisar); aqui, a que pertenece. Fuentes: el CVA y el CVN en fuentes/, y para el Centro de IA el listado publico del pleno. Las dos que estaban en \"service\" —Ottawa y la Real Academia— se han traido aqui para no decirlas dos veces. Las tres sociedades (IEEE, su EMBS y la SEIB) no constan ni en el CVN ni en el CVA: las confirmo el interesado en diciembre de 2026. Van sin año porque no se sabe desde cuando; \"since\": 0 significa eso, y entonces no se escribe ninguna fecha. En el IEEE es Member, no Senior Member: el grado importa.",
   "items": [
    {
     "since": 2025,
@@ -2583,6 +2583,42 @@
     "en": {
      "role": "Corresponding Fellow",
      "note": "Awarded with the Mutual Médica Bioengineering Prize"
+    }
+   },
+   {
+    "since": 0,
+    "org": "IEEE",
+    "es": {
+     "role": "Member",
+     "note": "Instituto de Ingenieros Eléctricos y Electrónicos"
+    },
+    "en": {
+     "role": "Member",
+     "note": "Institute of Electrical and Electronics Engineers"
+    }
+   },
+   {
+    "since": 0,
+    "org": "IEEE Engineering in Medicine and Biology Society (EMBS)",
+    "es": {
+     "role": "Miembro",
+     "note": "Sociedad de ingeniería biomédica del IEEE"
+    },
+    "en": {
+     "role": "Member",
+     "note": "The IEEE’s biomedical engineering society"
+    }
+   },
+   {
+    "since": 0,
+    "org": "Sociedad Española de Ingeniería Biomédica (SEIB)",
+    "es": {
+     "role": "Miembro",
+     "note": "Organizadora del CASEIB, en cuyos comités ha participado"
+    },
+    "en": {
+     "role": "Member",
+     "note": "Organiser of CASEIB, on whose committees he has served"
     }
    }
   ]

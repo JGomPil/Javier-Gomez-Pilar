@@ -436,11 +436,16 @@ tiene un bloque `es` y un bloque `en`; si añades uno, añade los dos.
   porque a la misma altura un sello cuadrado pesa mucho menos que un rotulo
   apaisado. Los originales en color estan en `fuentes/logos/`.
 - **`simulab`** y el campo del mismo nombre en cada asignatura — los
-  simuladores web que Javier escribe para sus clases, en JGomPil/simulab. Ojo:
-  el repositorio se llamaba `docencia` y, al renombrarlo, GitHub Pages dejó de
-  servir la dirección antigua; los documentos anteriores a noviembre de 2026
-  —el autoinforme entre ellos— enlazan a `jgompil.github.io/docencia/`, que da
-  404.
+  simuladores web que Javier escribe para sus clases, en JGomPil/simulab. El
+  repositorio se llamaba `docencia` y, al renombrarlo, GitHub Pages dejó de
+  servir la dirección antigua, que da 404. El autoinforme de calidad docente
+  la llevaba en cinco sitios y está corregido en
+  `fuentes/AnexoIII_Autoinforme_CalidadDocente (enlaces corregidos).docx`, con
+  control de cambios. Fuera de ese borrador la dirección vieja no aparece en
+  ninguna parte —ni en el repositorio, ni en los PDF de `fuentes/`, ni en
+  ninguna página pública—, así que no hace falta montar redirecciones.
+  En `labs` van los simuladores que ya funcionan, agrupados por laboratorio;
+  los que el sitio anuncia como próximos no se listan.
 - **`tfg_repo`** y el campo `uvadoc` de cada TFG/TFM — el titulo de cada
   trabajo defendido enlaza a su ficha en UVaDOC. Se guarda solo el handle
   (`10324/NNNNN`), que es la parte estable: la URL se arma con el patron. Los

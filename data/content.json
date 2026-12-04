@@ -103,7 +103,7 @@
    "g.tab.net": "Coautoría",
    "g.tab.countries": "Países",
    "g.countries": "Colaboración internacional",
-   "g.countries.sub": "Países de las instituciones coautoras. España queda fuera por ser la propia.",
+   "g.countries.sub": "Países de las instituciones de sus coautores, España incluida.",
    "g.countries.works": "trabajos en coautoría",
    "proj.tab.timeline": "Cronología",
    "proj.tab.list": "Lista",
@@ -215,7 +215,9 @@
    "out.fair": "Feria o jornada",
    "out.video": "Vídeo",
    "f.oa": "Acceso abierto",
-   "foot.ev": "Evidencias por bloques"
+   "foot.ev": "Evidencias por bloques",
+   "stay.paper": "Artículo de la estancia",
+   "g.tab.list": "Lista"
   },
   "en": {
    "skip": "Skip to content",
@@ -313,7 +315,7 @@
    "g.tab.net": "Co-authorship",
    "g.tab.countries": "Countries",
    "g.countries": "International collaboration",
-   "g.countries.sub": "Countries of co-authoring institutions. Spain is left out as the home country.",
+   "g.countries.sub": "Countries of the co-authors’ institutions, Spain included.",
    "g.countries.works": "co-authored works",
    "proj.tab.timeline": "Timeline",
    "proj.tab.list": "List",
@@ -425,7 +427,9 @@
    "out.fair": "Fair or open day",
    "out.video": "Video",
    "f.oa": "Open access",
-   "foot.ev": "Evidence by block"
+   "foot.ev": "Evidence by block",
+   "stay.paper": "Paper from the stay",
+   "g.tab.list": "List"
   }
  },
  "epigraph": {
@@ -2007,20 +2011,26 @@
      "purpose": "Estancia predoctoral",
      "funder": "Universidad de Valladolid · Erasmus+",
      "what": "Procesado conjunto de EEG y resonancia magnética funcional, y detección y análisis de husos de sueño, en la unidad que dirige Georg Northoff.",
-     "legacy": "De aquellos cuatro meses salió un artículo en el primer cuartil, y la colaboración no se cerró con la estancia: sigue abierta y es hoy una de las líneas estables del grupo."
+     "legacy": "De aquellos cuatro meses salió el artículo que abrió la línea, en Schizophrenia Research, y la colaboración no se cerró con la estancia: sigue abierta y es hoy una de las líneas estables del grupo."
     },
     "en": {
      "country": "Canada",
      "purpose": "Predoctoral research stay",
      "funder": "Universidad de Valladolid · Erasmus+",
      "what": "Joint processing of EEG and functional MRI, and detection and analysis of sleep spindles, in the unit led by Georg Northoff.",
-     "legacy": "Those four months produced a first-quartile paper, and the collaboration did not end with the stay: it is still open and is now one of the group’s standing research lines."
+     "legacy": "Those four months produced the paper that opened the line, in Schizophrenia Research, and the collaboration did not end with the stay: it is still open and is now one of the group’s standing research lines."
+    },
+    "paper": {
+     "title": "Altered predictive capability of the brain network EEG model in schizophrenia during cognition",
+     "journal": "Schizophrenia Research",
+     "year": 2018,
+     "doi": "10.1016/j.schres.2018.04.043"
     }
    }
   ]
  },
  "outreach": {
-  "_readme": "Actividades de divulgacion del CVN, de la mas reciente a la mas antigua. \"kind\" es talk (conferencia invitada), media (entrevista), fair (feria o jornada de puertas abiertas) o video. Los enlaces a las piezas de prensa estan por encontrar: cuando aparezcan, van en \"url\".",
+  "_readme": "Actividades de divulgacion del CVN, de la mas reciente a la mas antigua. 'kind' es talk (conferencia invitada), media (entrevista), fair (feria o jornada de puertas abiertas) o video. En 'url' va el enlace a la pieza cuando se encuentra; los recortes de El Mundo y El Confidencial estan en el archivo de prensa del GIB (gib.uva.es/intranet/noticias/pdf_noticias/), que es intranet y no sirve para enlazar desde fuera.",
   "items": [
    {
     "kind": "talk",
@@ -2065,7 +2075,7 @@
    {
     "kind": "media",
     "date": "2019-11-19",
-    "org": "El Mundo",
+    "org": "Diario de Valladolid · Innovadores",
     "scope": "autonómica",
     "es": {
      "title": "Una mirada a la atención del autismo",
@@ -2074,7 +2084,8 @@
     "en": {
      "title": "A look at autism care",
      "venue": ""
-    }
+    },
+    "url": "https://www.diariodevalladolid.es/innovadores/191119/34942/mirada-atencion-autismo.html"
    },
    {
     "kind": "media",
@@ -2107,7 +2118,7 @@
    {
     "kind": "media",
     "date": "2019-09-07",
-    "org": "El País · Tecnología",
+    "org": "El País · Agencia SINC",
     "scope": "nacional",
     "es": {
      "title": "Cómo tomarán decisiones morales los vehículos autónomos",
@@ -2116,7 +2127,8 @@
     "en": {
      "title": "How autonomous vehicles will make moral decisions",
      "venue": ""
-    }
+    },
+    "url": "https://www.agenciasinc.es/Noticias/Como-tomaran-decisiones-morales-los-vehiculos-autonomos"
    },
    {
     "kind": "fair",

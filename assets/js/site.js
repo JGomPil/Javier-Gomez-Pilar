@@ -1312,6 +1312,10 @@
         state.year = state.year === year ? null : year;
         state.expanded.pubs = false;
         renderPublications();
+        // La lista vive ahora en su propia pestaña: filtrar desde el
+        // grafico sin abrirla dejaria el filtro puesto en un sitio que
+        // no se ve.
+        $("#t-list")?.click();
         $("#pub-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
       },
     });
@@ -1521,6 +1525,11 @@
           <p class="meta">${esc(L.purpose)}${L.funder ? ` · ${esc(L.funder)}` : ""}</p>
           <p class="about">${esc(L.what)}</p>
           ${L.legacy ? `<p class="mine"><b>${esc(t("stay.legacy"))}</b> ${esc(L.legacy)}</p>` : ""}
+          ${e.paper ? `<p class="stay-paper"><b>${esc(t("stay.paper"))}.</b> `
+            + `<span class="w-title">${esc(e.paper.title)}</span>. `
+            + `<i>${esc(e.paper.journal)}</i>, ${esc(e.paper.year)}. `
+            + `<a href="https://doi.org/${esc(e.paper.doi)}" target="_blank"`
+            + ` rel="noopener">${esc(e.paper.doi)}</a></p>` : ""}
           ${juntas.length ? `<details class="proj-card">`
             + `<summary>${esc(t("stay.joint").replace("{n}", juntas.length)
                               .replace("{span}", anos))}</summary>`

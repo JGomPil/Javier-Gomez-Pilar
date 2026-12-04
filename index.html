@@ -355,6 +355,7 @@
             <button type="button" role="tab" id="t-quart" aria-controls="p-quart" aria-selected="false" tabindex="-1" data-i18n="g.tab.quart">Cuartiles</button>
             <button type="button" role="tab" id="t-net" aria-controls="p-net" aria-selected="false" tabindex="-1" data-i18n="g.tab.net">Coautoría</button>
             <button type="button" role="tab" id="t-countries" aria-controls="p-countries" aria-selected="false" tabindex="-1" data-i18n="g.tab.countries">Países</button>
+            <button type="button" role="tab" id="t-list" aria-controls="p-list" aria-selected="false" tabindex="-1" data-i18n="g.tab.list">Lista</button>
           </div>
           <div role="tabpanel" id="p-output" aria-labelledby="t-output">
             <p class="tab-note" data-i18n="g.output.sub">Pulsa una barra para filtrar la lista</p>
@@ -371,14 +372,14 @@
             <div id="chart-network" data-chart class="chart-box huge"></div>
           </div>
           <div role="tabpanel" id="p-countries" aria-labelledby="t-countries" hidden>
-            <p class="tab-note" data-i18n="g.countries.sub">Países de las instituciones coautoras. España queda fuera por ser la propia.</p>
+            <p class="tab-note" data-i18n="g.countries.sub">Países de las instituciones de sus coautores, España incluida.</p>
             <div class="country-split">
               <div id="chart-map" data-chart class="chart-box huge"></div>
               <aside id="country-panel" class="ranking"></aside>
             </div>
           </div>
-        </div>
 
+          <div role="tabpanel" id="p-list" aria-labelledby="t-list" hidden>
         <div class="controls">
           <div class="filter-row">
             <p class="filter-label" data-i18n="f.kind">Tipo</p>
@@ -409,6 +410,8 @@
         <p class="year-note" id="year-note" hidden></p>
         <p class="count" id="pub-count" aria-live="polite"></p>
         <div id="pub-list" class="pubs"></div>
+          </div>
+        </div>
         <noscript><div class="static"><!-- prerender:d1 -->
           <p>68 artículos en revistas JCR, 44 de ellos en el primer cuartil; 2039 citas e índice h 28 en Web of Science.</p>
           <h3>Artículos en revistas del primer decil (16)</h3>

@@ -1652,13 +1652,26 @@ h2[data-icon] {
 .project .meta {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;      /* el importe va en un recuadro mas alto */
   gap: .25rem .95rem;
   margin-top: .45rem;
   font: 400 .74rem/1.5 var(--data);
   color: var(--muted);
 }
 
-.project .meta .amount { color: var(--ink-soft); }
+/* El dinero es la primera cifra que se busca en una lista de
+   proyectos, y suelto entre la referencia y el enlace se perdia. Va
+   enmarcado y con el acento de la pagina: no es un color nuevo, es el
+   que ya llevan los enlaces y los graficos. */
+.project .meta .amount {
+  display: inline-flex; align-items: baseline; gap: .35rem;
+  padding: .22rem .5rem;
+  font-size: .82rem; font-weight: 600;
+  color: var(--ink);
+  background: color-mix(in oklab, var(--accent) 9%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent) 28%, transparent);
+  border-radius: 2px;
+}
 
 .project .meta .ref { letter-spacing: .02em; }
 
@@ -1857,20 +1870,19 @@ h2[data-icon] {
   border-left: 1px solid var(--rule-soft);
 }
 
-.project .proj-card__body p { margin: .5rem 0 0; }
-.project .proj-card__body .about {
-  font-size: .875rem; line-height: 1.62; color: var(--ink-soft);
-  margin-top: .2rem;
-}
-.project .proj-card__body .mine { font-size: .875rem; line-height: 1.62; }
-.project .proj-card__body .span,
-.project .proj-card__body .team {
-  font: 400 .79rem/1.6 var(--data);
+/* Fechas exactas y equipo: datos de ficha, a la vista bajo el
+   importe. Van en la tipografia de datos, como el resto de las
+   cifras, para que se distingan de la prosa de un vistazo. */
+.project .proj-facts { grid-column: 1; margin-top: .5rem; }
+
+.project .proj-facts p {
+  margin: .42rem 0 0;
+  font: 400 .79rem/1.62 var(--data);
   color: var(--muted);
+  max-width: var(--measure);
 }
 
-/* El mismo rotulo en versalitas que en «IP / co-IP»: lo que se lee es
-   el contenido, no la etiqueta. */
+.project .proj-facts b,
 .project .proj-card__body b {
   display: block;
   font: 600 .68rem/1.5 var(--data);
@@ -1878,10 +1890,32 @@ h2[data-icon] {
   color: var(--muted);
 }
 
-.project .proj-card__body .me { font-weight: 600; color: var(--ink); }
+.project .proj-card__body p { margin: .5rem 0 0; }
+.project .proj-card__body .about {
+  font-size: .875rem; line-height: 1.62; color: var(--ink-soft);
+  margin-top: .2rem;
+}
+.project .proj-card__body .mine { font-size: .875rem; line-height: 1.62; }
+/* Su nombre, alla donde salga: en el equipo, que son listas de hasta
+   treinta personas, y en la linea de quien dirige. Marcado como con
+   rotulador, que senala sin cambiar el color de la letra. */
+.project .me {
+  font-weight: 600;
+  color: var(--ink);
+  box-shadow: inset 0 -.42em 0
+              color-mix(in oklab, var(--accent) 20%, transparent);
+}
+
+/* Y si el que dirige es el, la etiqueta IP / co-IP tambien se tine:
+   es el merito que primero mira quien evalua. */
+.project .people .who--me b { color: var(--accent-ink); }
+.project .people .who--me .me {
+  box-shadow: inset 0 -.46em 0
+              color-mix(in oklab, var(--accent) 28%, transparent);
+}
 
 /* Un nombre partido en dos renglones se lee como dos personas. */
-.project .proj-card__body .team .nm { white-space: nowrap; }
+.project .team .nm { white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
   .project .proj-card > summary::before { transition: none; }

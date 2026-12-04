@@ -134,7 +134,7 @@
    "pr.coip": "Co-IP",
    "pr.uva": "aportación UVa",
    "proj.director": "Director del trabajo de investigación",
-   "pr.portal": "ficha",
+   "pr.portal": "ficha UVa",
    "g.role.director": "Director del trabajo",
    "sup.tfg.n": "Trabajos de Fin de Grado dirigidos",
    "sup.role.director": "Director",
@@ -320,7 +320,7 @@
    "pr.coip": "Co-PI",
    "pr.uva": "UVa share",
    "proj.director": "Research supervisor",
-   "pr.portal": "record",
+   "pr.portal": "UVa record",
    "g.role.director": "Research supervisor",
    "sup.tfg.n": "supervised final-year projects",
    "sup.role.director": "Supervisor",
@@ -461,14 +461,14 @@
    "es": {
     "title": "Identificación de las huellas neuropatológicas de la demencia mediante análisis dinámico de redes cerebrales",
     "note": "Contrato predoctoral asociado a la línea de M/EEG.",
-    "summary": "Contrato predoctoral para seguir la pista de la demencia en la dinámica de las redes cerebrales: cómo se reconfigura la red funcional M/EEG a lo largo del tiempo y qué parte de esa reconfiguración se pierde antes de que haya síntomas.",
-    "mine": "Escribí la propuesta y dirijo el trabajo de investigación: el diseño metodológico, la supervisión diaria y la tesis doctoral asociada."
+    "summary": "Contrato predoctoral de la Junta de Castilla y León orientado a la caracterización de la demencia mediante el análisis dinámico de redes cerebrales. La hipótesis de partida es que el deterioro no se manifiesta únicamente en la topología promediada de la red funcional, sino en su variabilidad temporal: en el modo en que el grafo de conectividad se reconfigura a lo largo del registro. Se trabaja con señales de electroencefalografía y magnetoencefalografía en reposo y durante tarea cognitiva, sobre cohortes de deterioro cognitivo leve y enfermedad de Alzheimer, y se evalúa la capacidad discriminativa de las métricas dinámicas frente a sus equivalentes estáticas.",
+    "mine": "Propuse la línea, redacté la solicitud y dirijo el trabajo de investigación: formulación de las hipótesis, diseño del marco metodológico de grafos dinámicos, elección de las medidas de reconfiguración y supervisión del análisis estadístico. Asumo también la dirección de la tesis doctoral asociada y la formación del doctorando en procesado de M/EEG y teoría de redes complejas."
    },
    "en": {
     "title": "Identifying the neuropathological signatures of dementia through dynamic brain-network analysis",
     "note": "Predoctoral contract attached to the M/EEG line.",
-    "summary": "A pre-doctoral contract to track dementia in the dynamics of brain networks: how the M/EEG functional network reconfigures over time, and which part of that reconfiguration is lost before any symptom shows.",
-    "mine": "I wrote the proposal and direct the research: the methodological design, the day-to-day supervision and the doctoral thesis attached to it."
+    "summary": "A pre-doctoral contract funded by the Regional Government of Castile and León, aimed at characterising dementia through dynamic brain-network analysis. The working hypothesis is that impairment shows not only in the averaged topology of the functional network but in its temporal variability: in how the connectivity graph reconfigures over the course of a recording. The work draws on electroencephalographic and magnetoencephalographic signals at rest and during cognitive tasks, in mild cognitive impairment and Alzheimer's disease cohorts, and assesses the discriminative power of dynamic metrics against their static counterparts.",
+    "mine": "I proposed the line, wrote the application and direct the research: formulating the hypotheses, designing the dynamic-graph methodological framework, choosing the reconfiguration measures and supervising the statistical analysis. I also supervise the doctoral thesis attached to the contract and the training of the PhD student in M/EEG processing and complex-network theory."
    },
    "label": "Demencia JCyL",
    "scope": "autonomico",
@@ -487,14 +487,14 @@
    "es": {
     "title": "Medicina de precisión y diagnóstico avanzado en la enfermedad de Stargardt en España",
     "note": "",
-    "summary": "Medicina de precisión en la enfermedad de Stargardt, una distrofia hereditaria de la retina: reunir datos genéticos y de imagen de pacientes de todo el país para afinar el diagnóstico y medir la progresión.",
-    "mine": "Aporto la parte de procesado de imagen y aprendizaje automático: modelos que cuantifican la progresión en la retina y que explican en qué se apoyan para decidirlo."
+    "summary": "Proyecto de medicina de precisión sobre la enfermedad de Stargardt, distrofia macular hereditaria de inicio juvenil y principal causa monogénica de pérdida de visión central. Integra la caracterización genética, el fenotipado por imagen multimodal —autofluorescencia de fondo de ojo y tomografía de coherencia óptica— y datos clínicos longitudinales de pacientes procedentes de varios centros españoles. El objetivo es establecer correlaciones genotipo-fenotipo y definir métricas objetivas de progresión que puedan emplearse como variables de resultado en los ensayos de terapia génica y celular en curso.",
+    "mine": "Me ocupo del procesado de imagen y del modelado predictivo: segmentación automática de las áreas de atrofia, extracción de descriptores cuantitativos de la lesión y modelos de aprendizaje automático para estimar la tasa de progresión a partir de exploraciones sucesivas. Trabajo asimismo la interpretabilidad de esos modelos, condición necesaria para que una medida automática llegue a aceptarse como variable de resultado en un ensayo clínico."
    },
    "en": {
     "title": "Precision medicine and advanced diagnosis of Stargardt disease in Spain",
     "note": "",
-    "summary": "Precision medicine for Stargardt disease, an inherited retinal dystrophy: pooling genetic and imaging data from patients across Spain to sharpen diagnosis and measure progression.",
-    "mine": "I contribute the image-processing and machine-learning side: models that quantify retinal progression and explain what they base that decision on."
+    "summary": "A precision-medicine project on Stargardt disease, a juvenile-onset inherited macular dystrophy and the leading monogenic cause of central vision loss. It integrates genetic characterisation, multimodal imaging phenotyping — fundus autofluorescence and optical coherence tomography — and longitudinal clinical data from patients across several Spanish centres. The aim is to establish genotype-phenotype correlations and to define objective progression metrics usable as outcome measures in the gene and cell therapy trials now under way.",
+    "mine": "I handle the image processing and the predictive modelling: automatic segmentation of atrophic areas, extraction of quantitative lesion descriptors and machine-learning models that estimate the rate of progression from successive examinations. I also work on the interpretability of those models, a precondition for an automatic measure to be accepted as a clinical trial endpoint."
    },
    "label": "Stargardt",
    "scope": "nacional",
@@ -515,13 +515,13 @@
    "amount": "51379",
    "es": {
     "title": "CALLIOPE: formación en rehabilitación de la discapacidad visual desde un enfoque de competencias",
-    "summary": "Proyecto Erasmus+ que rehace la formación en rehabilitación de la discapacidad visual en torno a competencias, con un currículo común a las universidades socias.",
-    "mine": "Participo en los módulos de tecnología: qué debe saber un rehabilitador sobre medida objetiva, instrumentación y análisis de datos."
+    "summary": "Asociación estratégica Erasmus+ en educación superior que rediseña la formación en rehabilitación de la discapacidad visual bajo un enfoque basado en competencias. El proyecto define un marco competencial común a las universidades socias, elabora los materiales docentes correspondientes y establece un sistema de evaluación armonizado, con el fin de homogeneizar la cualificación de los profesionales de baja visión en el Espacio Europeo de Educación Superior y de acercar la formación a la práctica asistencial.",
+    "mine": "Participo en los módulos de base tecnológica: contenidos sobre instrumentación y medida objetiva de la función visual, procesado de las señales e imágenes empleadas en su valoración y tratamiento cuantitativo de los datos resultantes. Aporto además la experiencia docente en titulaciones de ingeniería biomédica al diseño de las actividades formativas y de sus criterios de evaluación."
    },
    "en": {
     "title": "CALLIOPE: training in visual disabilities rehabilitation based on a skills-first approach",
-    "summary": "An Erasmus+ project that rebuilds training in visual-disability rehabilitation around competencies, with a shared curriculum across the partner universities.",
-    "mine": "I take part in the technology modules: what a rehabilitation professional needs to know about objective measurement, instrumentation and data analysis."
+    "summary": "An Erasmus+ cooperation partnership in higher education that redesigns training in visual-disability rehabilitation around a competency-based approach. The project defines a competency framework shared by the partner universities, produces the corresponding teaching materials and sets up a harmonised assessment system, so as to make the qualification of low-vision professionals consistent across the European Higher Education Area and to bring training closer to clinical practice.",
+    "mine": "I take part in the technology-based modules: content on instrumentation and the objective measurement of visual function, processing of the signals and images used in its assessment, and quantitative treatment of the resulting data. I also bring teaching experience from biomedical engineering degrees to the design of the learning activities and their assessment criteria."
    },
    "scope": "europeo",
    "ip": "María Begoña Coco Martín",
@@ -539,14 +539,14 @@
    "es": {
     "title": "Definición de fenotipos en la apnea del sueño mediante aprendizaje profundo multitarea e inteligencia artificial explicable",
     "note": "",
-    "summary": "La apnea del sueño no es una sola enfermedad. El proyecto separa sus fenotipos con aprendizaje profundo multitarea e inteligencia artificial explicable, para que el modelo diga también en qué se basa.",
-    "mine": "Llevo el enfoque de redes: fenotipos definidos como redes de correlación entre sujetos a partir de oximetría y variabilidad cardíaca, y su relación con la recuperación tras el tratamiento."
+    "summary": "La apnea obstructiva del sueño es una entidad heterogénea cuya gravedad se resume habitualmente en un único número, el índice de apnea-hipopnea, insuficiente para explicar la variabilidad observada en la respuesta al tratamiento y en el riesgo cardiovascular y neurocognitivo asociado. El proyecto define fenotipos a partir de las señales de la polisomnografía —saturación de oxígeno, variabilidad del ritmo cardiaco, flujo aéreo y actividad electroencefalográfica— mediante arquitecturas de aprendizaje profundo multitarea, e incorpora técnicas de inteligencia artificial explicable para que las agrupaciones obtenidas admitan interpretación fisiológica y no solo valor predictivo.",
+    "mine": "Dirijo la aproximación basada en redes: la construcción de redes de asociación entre sujetos a partir de descriptores de oximetría y variabilidad cardiaca, que permiten delimitar fenotipos sin fijar de antemano el número de grupos, y su validación frente al desenlace tras el tratamiento. Intervengo en el diseño experimental, en la validación estadística y en la dirección del personal investigador adscrito a esta tarea."
    },
    "en": {
     "title": "Defining sleep apnoea phenotypes through multitask deep learning and explainable AI",
     "note": "",
-    "summary": "Sleep apnoea is not one disease. The project separates its phenotypes with multitask deep learning and explainable AI, so that the model also says what it is basing its answer on.",
-    "mine": "I lead the network approach: phenotypes defined as subject-based correlation networks from oximetry and heart-rate variability, and how they relate to recovery after treatment."
+    "summary": "Obstructive sleep apnoea is a heterogeneous condition whose severity is usually reduced to a single number, the apnoea-hypopnoea index, which cannot account for the observed variability in treatment response or in associated cardiovascular and neurocognitive risk. The project defines phenotypes from polysomnography signals — oxygen saturation, heart-rate variability, airflow and electroencephalographic activity — using multitask deep-learning architectures, and brings in explainable AI so that the resulting groupings admit a physiological reading and not merely predictive value.",
+    "mine": "I lead the network-based approach: building subject-based association networks from oximetry and heart-rate variability descriptors, which delimit phenotypes without fixing the number of groups beforehand, and validating them against outcome after treatment. I contribute to the experimental design, the statistical validation and the supervision of the research staff assigned to this task."
    },
    "ref": "PID2023-148895OB-I00",
    "amount": 202500,
@@ -566,14 +566,14 @@
    "es": {
     "title": "El cerebro cronectómico: identificando las huellas neuropatológicas de la demencia",
     "note": "",
-    "summary": "El cerebro como cronnectoma: la hipótesis es que la demencia deja su huella en cómo cambia la red funcional con el tiempo, y no solo en su forma promediada.",
-    "mine": "Aporto las escalas temporales intrínsecas y las métricas de reconfiguración dinámica de la red M/EEG, que es la línea que vengo desarrollando desde la tesis."
+    "summary": "El proyecto aborda la demencia desde la noción de cronectoma: la actividad cerebral entendida como una sucesión de estados de conectividad y no como un patrón estacionario. Combina registros de electroencefalografía y magnetoencefalografía en cohortes con deterioro cognitivo leve y enfermedad de Alzheimer, análisis de conectividad funcional en el dominio tiempo-frecuencia y métricas de reconfiguración dinámica de la red, con el objetivo de identificar marcadores neurofisiológicos sensibles en fases preclínicas y de ponerlos en relación con variables genéticas y de neuroimagen estructural.",
+    "mine": "Aporto el bloque metodológico de dinámica temporal: escalas temporales intrínsecas, correlaciones temporales de largo alcance y medidas de variabilidad de la topología del grafo funcional, junto con el marco de grafos ponderados desarrollado en mi tesis doctoral y la herramienta GABA con la que se calcula. Participo igualmente en la interpretación de los resultados y en la redacción de los artículos derivados."
    },
    "en": {
     "title": "The chronnectomic brain: identifying the neuropathological signatures of dementia",
     "note": "",
-    "summary": "The brain as a chronnectome: the hypothesis is that dementia leaves its mark on how the functional network changes over time, not only on its averaged shape.",
-    "mine": "I contribute the intrinsic neural timescales and the metrics of dynamic M/EEG network reconfiguration, the line I have been developing since my thesis."
+    "summary": "The project approaches dementia through the notion of the chronnectome: brain activity understood as a succession of connectivity states rather than a stationary pattern. It combines electroencephalographic and magnetoencephalographic recordings in mild cognitive impairment and Alzheimer's disease cohorts, functional connectivity analysis in the time-frequency domain and metrics of dynamic network reconfiguration, in order to identify neurophysiological markers that are sensitive at preclinical stages and to relate them to genetic and structural neuroimaging variables.",
+    "mine": "I contribute the temporal-dynamics methodology: intrinsic neural timescales, long-range temporal correlations and measures of variability in the topology of the functional graph, together with the weighted-graph framework developed in my doctoral thesis and the GABA tool that computes it. I also take part in interpreting the results and in writing the resulting papers."
    },
    "ref": "PID2022-138286NB-I00",
    "amount": 198375,
@@ -593,14 +593,14 @@
    "es": {
     "title": "Dinamización de una red I+D+i colaborativa transfronteriza para el fenotipado integral de la apnea del sueño",
     "note": "Coordinación científica y económica de una red de 9 investigadores, con un presupuesto medio anual de 70.000 €.",
-    "summary": "Red transfronteriza España-Portugal para el fenotipado integral de la apnea del sueño: poner en común cohortes, señales y métodos entre nueve investigadores de los dos países.",
-    "mine": "Co-IP y coordinador: dirijo la red junto al IP y me ocupo de la coordinación científica y económica, con un presupuesto medio de 70.000 € al año, además del trabajo metodológico de fenotipado."
+    "summary": "Red de cooperación transfronteriza España-Portugal, financiada por el programa Interreg POCTEP, dedicada al fenotipado integral de la apnea del sueño. Articula a nueve investigadores de centros universitarios y hospitalarios de ambos países para compartir cohortes, protocolos de registro y métodos de análisis, con el fin de construir una caracterización común que integre las dimensiones respiratoria, cardiovascular, neurocognitiva y metabólica de la enfermedad, y de transferir los resultados a la práctica clínica del espacio transfronterizo.",
+    "mine": "Investigador principal junto al IP y coordinador de la red. Asumo la dirección científica compartida, la planificación y el seguimiento de las actividades, la gestión económica de un presupuesto medio anual de 70.000 € y la justificación ante el programa, además de la coordinación de los grupos participantes. En el plano científico contribuyo con la metodología de fenotipado basada en redes de asociación entre sujetos."
    },
    "en": {
     "title": "A cross-border collaborative R&D network for comprehensive sleep apnoea phenotyping",
     "note": "Scientific and financial coordination of a 9-researcher network, averaging €70,000 a year.",
-    "summary": "A cross-border Spain-Portugal network for comprehensive sleep apnoea phenotyping: pooling cohorts, signals and methods across nine researchers in both countries.",
-    "mine": "Co-PI and coordinator: I run the network alongside the PI and handle its scientific and financial coordination, on an average budget of €70,000 a year, besides the phenotyping methodology."
+    "summary": "A cross-border Spain-Portugal cooperation network, funded by the Interreg POCTEP programme, devoted to comprehensive sleep apnoea phenotyping. It brings together nine researchers from university and hospital centres in both countries to share cohorts, recording protocols and analysis methods, with the aim of building a common characterisation that spans the respiratory, cardiovascular, neurocognitive and metabolic dimensions of the disease, and of transferring the results into clinical practice across the border region.",
+    "mine": "Principal investigator alongside the PI and coordinator of the network. I share the scientific direction and take on the planning and monitoring of activities, the financial management of an average annual budget of €70,000 and the reporting to the programme, as well as the coordination of the participating groups. Scientifically, I contribute the phenotyping methodology based on subject-based association networks."
    },
    "amount": 693211,
    "scope": "europeo",
@@ -619,14 +619,14 @@
    "es": {
     "title": "Red internacional de investigación, innovación y transferencia de tecnologías para la promoción del envejecimiento activo",
     "note": "",
-    "summary": "Red internacional de investigación, innovación y transferencia en envejecimiento activo, entre la Universidad de Valladolid y socios portugueses.",
-    "mine": "Participo en la parte de interfaces cerebro-ordenador y entrenamiento cognitivo: qué cambia en el EEG cuando el entrenamiento funciona."
+    "summary": "Red internacional de investigación, innovación y transferencia tecnológica para la promoción del envejecimiento activo, financiada por Interreg POCTEP. Reúne a grupos universitarios, centros tecnológicos y entidades asistenciales de España y Portugal en torno al desarrollo y la validación de tecnologías de apoyo a la autonomía personal: interfaces cerebro-ordenador, entrenamiento cognitivo digital y sistemas de monitorización, con validación en población mayor y en entornos residenciales reales.",
+    "mine": "Participo en la línea de interfaces cerebro-ordenador y entrenamiento cognitivo: definición de los marcadores electroencefalográficos con los que se cuantifica el efecto de la intervención —potencia espectral por bandas, medidas de complejidad y parámetros de la red funcional— y análisis de su evolución a lo largo de las sesiones, de modo que la eficacia no dependa únicamente de las escalas neuropsicológicas."
    },
    "en": {
     "title": "International network for research, innovation and technology transfer in active ageing",
     "note": "",
-    "summary": "An international research, innovation and technology-transfer network on active ageing, between the University of Valladolid and Portuguese partners.",
-    "mine": "I work on the brain-computer interface and cognitive-training side: what changes in the EEG when the training actually works."
+    "summary": "An international research, innovation and technology-transfer network for the promotion of active ageing, funded by Interreg POCTEP. It brings together university groups, technology centres and care providers from Spain and Portugal around the development and validation of technologies supporting personal autonomy: brain-computer interfaces, digital cognitive training and monitoring systems, validated in older adults and in real residential settings.",
+    "mine": "I work on the brain-computer interface and cognitive-training line: defining the electroencephalographic markers used to quantify the effect of the intervention — band power, complexity measures and functional-network parameters — and analysing how they evolve across sessions, so that efficacy does not rest on neuropsychological scales alone."
    },
    "amount": 346272,
    "scope": "europeo",
@@ -645,14 +645,14 @@
    "es": {
     "title": "Electrodos cutáneos tipo tatuaje para la monitorización de trastornos del sueño",
     "note": "Proyecto intramural en colaboración con el IMB-CNM (CSIC).",
-    "summary": "Proyecto intramural del CIBER-BBN con el IMB-CNM (CSIC): electrodos cutáneos tipo tatuaje, cómodos de llevar toda la noche, para monitorizar los trastornos del sueño.",
-    "mine": "Participé en la validación de la señal: comparar el EEG registrado con estos electrodos frente a la polisomnografía convencional y comprobar si la microestructura del sueño sobrevive al cambio de sensor."
+    "summary": "Proyecto intramural del CIBER-BBN desarrollado con el Instituto de Microelectrónica de Barcelona (IMB-CNM, CSIC). Evalúa electrodos cutáneos de tipo tatuaje, de espesor micrométrico y conformables a la piel, como alternativa a los electrodos convencionales en el registro nocturno de señales neurofisiológicas. Se trata de verificar que su impedancia de contacto y su estabilidad a lo largo de una noche completa permiten una monitorización del sueño de calidad diagnóstica con una carga para el paciente sensiblemente menor que la de la instrumentación habitual.",
+    "mine": "Participé en la validación de la señal: comparación de los registros obtenidos con los electrodos de tatuaje frente a la polisomnografía convencional en términos de relación señal-ruido, contenido espectral y estabilidad temporal, y comprobación de que los elementos de la microestructura del sueño —husos, complejos K y transiciones entre fases— se conservan al sustituir el sensor."
    },
    "en": {
     "title": "Comfortable tattoo skin electrodes for sleep disorder monitoring",
     "note": "Intramural project with IMB-CNM (CSIC).",
-    "summary": "A CIBER-BBN intramural project with IMB-CNM (CSIC): tattoo-like skin electrodes, comfortable enough to wear all night, for monitoring sleep disorders.",
-    "mine": "I took part in validating the signal: comparing the EEG from these electrodes against conventional polysomnography and checking whether sleep microstructure survives the change of sensor."
+    "summary": "A CIBER-BBN intramural project carried out with the Barcelona Institute of Microelectronics (IMB-CNM, CSIC). It assesses tattoo-like skin electrodes, micrometre-thick and conformable to the skin, as an alternative to conventional electrodes for overnight neurophysiological recording. The point is to verify that their contact impedance and their stability over a full night allow sleep monitoring of diagnostic quality with a markedly lower burden on the patient than standard instrumentation.",
+    "mine": "I took part in validating the signal: comparing recordings from the tattoo electrodes against conventional polysomnography in terms of signal-to-noise ratio, spectral content and temporal stability, and checking that the elements of sleep microstructure — spindles, K-complexes and stage transitions — are preserved when the sensor is replaced."
    },
    "ip": "Gonzalo C. Gutiérrez Tobal",
    "coip": "Xavier Illa Vila; Yolanda Castillo",
@@ -671,14 +671,14 @@
    "es": {
     "title": "Técnicas de deep learning e interpretación de inteligencia artificial en el cribado de la degeneración macular asociada a la edad",
     "note": "",
-    "summary": "Cribado de la degeneración macular asociada a la edad con aprendizaje profundo, y con el acento puesto en interpretar lo que el modelo ve en la retinografía.",
-    "mine": "Formo parte del equipo de trabajo en la parte de interpretabilidad: métodos que explican la decisión del modelo para que pueda discutirse en consulta."
+    "summary": "La degeneración macular asociada a la edad es la primera causa de ceguera legal en mayores de 65 años en los países desarrollados, y su cribado exige leer un volumen de imágenes que crece con el envejecimiento de la población. El proyecto desarrolla métodos de aprendizaje profundo sobre retinografía y tomografía de coherencia óptica con especial énfasis en la interpretabilidad: no basta con que el modelo clasifique correctamente, es necesario que señale las estructuras en que apoya su decisión para que el resultado pueda integrarse en un programa de cribado poblacional y sea revisable por el oftalmólogo.",
+    "mine": "Formo parte del equipo de trabajo en la línea de interpretabilidad de modelos: aplicación de métodos de atribución —mapas de activación y valores de Shapley— para explicar la decisión de las redes convolucionales, y análisis de la coherencia entre las regiones que el modelo destaca y los hallazgos descritos por el especialista, que es la comprobación que decide si una explicación es útil o meramente plausible."
    },
    "en": {
     "title": "Deep learning and AI interpretability for age-related macular degeneration screening",
     "note": "",
-    "summary": "Screening for age-related macular degeneration with deep learning, with the emphasis on interpreting what the model sees in the retinal image.",
-    "mine": "I am part of the work team on interpretability: methods that explain the model's decision so that it can be discussed in the clinic."
+    "summary": "Age-related macular degeneration is the leading cause of legal blindness in people over 65 in developed countries, and screening for it means reading a volume of images that grows as the population ages. The project develops deep-learning methods on fundus photography and optical coherence tomography with particular emphasis on interpretability: it is not enough for the model to classify correctly, it must point to the structures its decision rests on, so that the output can be built into a population screening programme and reviewed by the ophthalmologist.",
+    "mine": "I am part of the work team on model interpretability: applying attribution methods — activation maps and Shapley values — to explain the decisions of convolutional networks, and analysing the agreement between the regions the model highlights and the findings described by the specialist, which is the check that decides whether an explanation is useful or merely plausible."
    },
    "ref": "TED2021-131913B-I00",
    "amount": 238510,
@@ -697,14 +697,14 @@
    "es": {
     "title": "Hacia la digitalización del entrenamiento cognitivo mediante sistemas brain-computer interface, ejercicio físico y autoevaluación neuropsicológica",
     "note": "",
-    "summary": "Digitalizar el entrenamiento cognitivo combinando interfaces cerebro-ordenador, ejercicio físico y autoevaluación neuropsicológica.",
-    "mine": "Aporto los marcadores EEG con los que se mide el efecto del entrenamiento, más allá de los test de lápiz y papel."
+    "summary": "El proyecto integra tres componentes en una misma plataforma de entrenamiento cognitivo: una interfaz cerebro-ordenador que guía la sesión con la actividad cerebral del propio usuario, un programa de ejercicio físico y un sistema de autoevaluación neuropsicológica. Desarrolla la plataforma, define los protocolos de intervención y los valida en población mayor, con el objetivo de que el entrenamiento pueda administrarse fuera del entorno clínico sin perder el control objetivo sobre su eficacia.",
+    "mine": "Aporto la caracterización electroencefalográfica del efecto de la intervención: selección de los marcadores sensibles al entrenamiento —carga cognitiva, acoplamiento entre bandas y parámetros de la red funcional—, diseño del análisis pre-post y evaluación de su correspondencia con el rendimiento conductual, de manera que el sistema disponga de una medida objetiva del progreso del usuario."
    },
    "en": {
     "title": "Digitalising cognitive training through brain-computer interfaces, physical exercise and neuropsychological self-assessment",
     "note": "",
-    "summary": "Digitalising cognitive training by combining brain-computer interfaces, physical exercise and neuropsychological self-assessment.",
-    "mine": "I contribute the EEG markers used to measure the effect of the training, beyond pencil-and-paper tests."
+    "summary": "The project brings three components together in a single cognitive-training platform: a brain-computer interface that guides the session with the user's own brain activity, a physical exercise programme and a neuropsychological self-assessment system. It develops the platform, defines the intervention protocols and validates them in older adults, so that training can be delivered outside the clinical setting without losing objective control over its efficacy.",
+    "mine": "I contribute the electroencephalographic characterisation of the intervention's effect: selecting markers sensitive to training — cognitive load, cross-frequency coupling and functional-network parameters — designing the pre-post analysis and assessing how well they match behavioural performance, so that the system has an objective measure of the user's progress."
    },
    "ref": "TED2021-129915B-I00",
    "amount": 251735,
@@ -723,14 +723,14 @@
    "es": {
     "title": "Diseño de modelos predictivos automáticos interpretables en la apnea del sueño pediátrica",
     "note": "",
-    "summary": "Modelos predictivos interpretables para la apnea del sueño pediátrica a partir de las señales de la noche, con técnicas de aprendizaje profundo.",
-    "mine": "Trabajé el electroencefalograma nocturno como biomarcador fenotípico: la apnea infantil deja huella en la actividad cerebral del sueño, y esa huella distingue a quienes se recuperan."
+    "summary": "Diseño de modelos predictivos automáticos e interpretables para la apnea obstructiva del sueño pediátrica, cuya prueba de referencia —la polisomnografía nocturna supervisada— es costosa y de disponibilidad limitada. El proyecto desarrolla arquitecturas de aprendizaje profundo sobre señales simplificadas, principalmente flujo aéreo y oximetría, complementadas con métodos de inteligencia artificial explicable, y estudia las consecuencias neurocognitivas y cardiovasculares de la enfermedad sobre una cohorte pediátrica multicéntrica con seguimiento tras el tratamiento.",
+    "mine": "Trabajé el electroencefalograma nocturno como biomarcador fenotípico: cuantificación de la alteración de la actividad cerebral durante el sueño mediante medidas espectrales, de complejidad y de conectividad funcional, y estudio de su relación con la gravedad de la enfermedad y con la recuperación tras la adenoamigdalectomía. Participé en la validación de los modelos y en la supervisión del personal predoctoral adscrito a esta tarea."
    },
    "en": {
     "title": "Interpretable automatic predictive models for paediatric sleep apnoea",
     "note": "",
-    "summary": "Interpretable predictive models for paediatric sleep apnoea built from the night's signals, using deep-learning techniques.",
-    "mine": "I worked on the overnight electroencephalogram as a phenotypic biomarker: childhood apnoea leaves a mark on sleep brain activity, and that mark tells apart those who recover."
+    "summary": "Design of automatic, interpretable predictive models for paediatric obstructive sleep apnoea, whose reference test — attended overnight polysomnography — is costly and of limited availability. The project develops deep-learning architectures on simplified signals, mainly airflow and oximetry, complemented with explainable AI methods, and studies the neurocognitive and cardiovascular consequences of the disease in a multicentre paediatric cohort followed up after treatment.",
+    "mine": "I worked on the overnight electroencephalogram as a phenotypic biomarker: quantifying the alteration of brain activity during sleep through spectral, complexity and functional-connectivity measures, and studying how it relates to disease severity and to recovery after adenotonsillectomy. I took part in validating the models and in supervising the pre-doctoral staff assigned to this task."
    },
    "ref": "PID2020-115468RB-I00",
    "amount": "302016",
@@ -751,13 +751,13 @@
    "amount": "115000",
    "es": {
     "title": "Diagnóstico automático de la apnea del sueño infantil: prueba de concepto en un entorno clínico",
-    "summary": "Prueba de concepto: llevar el diagnóstico automático de la apnea infantil de la mesa de laboratorio a un entorno clínico real, con el Hospital Universitario Río Hortega.",
-    "mine": "Participé en la validación clínica de los algoritmos y en el análisis de los registros adquiridos en el domicilio."
+    "summary": "Prueba de concepto destinada a trasladar a un entorno clínico real los algoritmos de diagnóstico automático de la apnea del sueño infantil desarrollados previamente por el grupo. Se ejecutó con el Hospital Universitario Río Hortega e incluyó la implementación del sistema sobre registros domiciliarios simplificados, su validación prospectiva frente a la polisomnografía y el análisis de su encaje en el circuito asistencial, incluidas las condiciones de uso y las garantías exigibles a un producto sanitario.",
+    "mine": "Participé en la validación clínica: diseño del protocolo de comparación frente a la prueba de referencia, análisis de la concordancia diagnóstica y estudio del comportamiento de los algoritmos sobre registros adquiridos en el domicilio, de menor calidad y con artefactos distintos de los del laboratorio de sueño, que es donde se decide si un método validado en laboratorio resulta utilizable."
    },
    "en": {
     "title": "Automatic diagnosis of paediatric sleep apnoea: proof of concept in a clinical setting",
-    "summary": "A proof of concept: taking automatic diagnosis of childhood apnoea from the laboratory bench into a real clinical setting, with Río Hortega University Hospital.",
-    "mine": "I took part in the clinical validation of the algorithms and in the analysis of the recordings acquired at home."
+    "summary": "A proof of concept intended to move the group's automatic diagnosis algorithms for childhood sleep apnoea into a real clinical setting. Carried out with Río Hortega University Hospital, it covered implementing the system on simplified home recordings, validating it prospectively against polysomnography and analysing how it fits the care pathway, including conditions of use and the assurances required of a medical device.",
+    "mine": "I took part in the clinical validation: designing the comparison protocol against the reference test, analysing diagnostic agreement and studying how the algorithms behave on recordings acquired at home, of lower quality and with artefacts unlike those of the sleep laboratory — which is where it is decided whether a method validated in the laboratory is actually usable."
    },
    "scope": "nacional",
    "ip": "Roberto Hornero Sánchez",
@@ -776,13 +776,13 @@
    "amount": 110000,
    "es": {
     "title": "Modelo predictivo basado en inteligencia artificial para predecir la evolución de la COVID-19",
-    "summary": "Fondo COVID-19: un modelo predictivo de la evolución del paciente a partir de los datos disponibles en el momento del ingreso hospitalario.",
-    "mine": "Participé en el diseño y la validación de los modelos, y en el análisis de qué variables anticipaban de verdad el deterioro."
+    "summary": "Proyecto del Fondo COVID-19 dirigido a construir un modelo de predicción de la evolución clínica del paciente a partir de la información disponible en el momento del ingreso hospitalario. Se trabajó con variables demográficas, analíticas, de comorbilidad y de constantes vitales de una cohorte del Hospital Clínico Universitario de Valladolid, con el objetivo de estimar el riesgo de deterioro grave y de apoyar la priorización de recursos en una situación de saturación asistencial.",
+    "mine": "Participé en el diseño y la validación de los modelos: depuración y preparación de la base de datos clínica, selección de variables, entrenamiento y validación cruzada de los clasificadores y análisis de la contribución de cada predictor, con atención particular a la calibración del modelo, determinante cuando su salida se emplea para decidir sobre la asistencia a un paciente."
    },
    "en": {
     "title": "Artificial-intelligence predictive model for the course of COVID-19",
-    "summary": "COVID-19 Fund: a predictive model of a patient's course built from the data available at the moment of hospital admission.",
-    "mine": "I took part in designing and validating the models, and in working out which variables really did anticipate deterioration."
+    "summary": "A COVID-19 Fund project aimed at building a model to predict a patient's clinical course from the information available at the moment of hospital admission. It drew on demographic, laboratory, comorbidity and vital-sign variables from a cohort at Valladolid University Clinical Hospital, with the aim of estimating the risk of severe deterioration and supporting the prioritisation of resources under conditions of overwhelmed care.",
+    "mine": "I took part in designing and validating the models: cleaning and preparing the clinical database, selecting variables, training and cross-validating the classifiers and analysing the contribution of each predictor, with particular attention to model calibration, which is decisive when the output is used to make decisions about a patient's care."
    },
    "label": "COVID-19",
    "ip": "Roberto Hornero Sánchez",
@@ -801,13 +801,13 @@
    "amount": "97474",
    "es": {
     "title": "Estimación automática de la capacidad cognitiva en niños con apnea del sueño",
-    "summary": "Retos-Colaboración con Oxigen Salud: un test de deterioro cognitivo en niños con apnea del sueño construido sobre el electroencefalograma registrado en casa.",
-    "mine": "Aporté el análisis de la red funcional del EEG nocturno y su relación con el rendimiento cognitivo."
+    "summary": "Proyecto Retos-Colaboración desarrollado con Oxigen Salud y el Hospital Universitario Río Hortega para estimar de forma automática la capacidad cognitiva de niños con apnea del sueño. Parte de la evidencia de que la enfermedad se asocia a alteraciones de la atención y la memoria, y propone un test de deterioro cognitivo basado en el análisis del electroencefalograma nocturno adquirido en el domicilio, que evitaría la exploración neuropsicológica presencial y permitiría un seguimiento más frecuente.",
+    "mine": "Aporté el análisis de la red funcional del electroencefalograma de sueño: construcción de los grafos de conectividad por bandas de frecuencia, cálculo de las métricas de integración y segregación y estudio de su asociación con las puntuaciones neuropsicológicas, que constituye el vínculo sobre el que se sostiene la estimación automática propuesta."
    },
    "en": {
     "title": "Automatic estimation of cognitive ability in children with sleep apnoea",
-    "summary": "A Retos-Colaboración project with Oxigen Salud: a cognitive-impairment test for children with sleep apnoea, built on the electroencephalogram recorded at home.",
-    "mine": "I contributed the functional-network analysis of the overnight EEG and how it relates to cognitive performance."
+    "summary": "A Retos-Colaboración project carried out with Oxigen Salud and Río Hortega University Hospital to estimate automatically the cognitive ability of children with sleep apnoea. It starts from the evidence that the disease is associated with attention and memory deficits, and proposes a cognitive-impairment test based on analysis of the overnight electroencephalogram recorded at home, which would avoid in-person neuropsychological assessment and allow more frequent follow-up.",
+    "mine": "I contributed the functional-network analysis of the sleep electroencephalogram: building connectivity graphs by frequency band, computing integration and segregation metrics and studying their association with neuropsychological scores, which is the link the proposed automatic estimate rests on."
    },
    "scope": "nacional",
    "ip": "Ana Mayoral Aguilera",
@@ -824,14 +824,14 @@
    "es": {
     "title": "Simplificación del diagnóstico de la apnea del sueño infantil mediante nuevas técnicas de procesado de señales cardiorrespiratorias",
     "note": "",
-    "summary": "Simplificar el diagnóstico de la apnea infantil: sustituir la polisomnografía completa por unas pocas señales cardiorrespiratorias bien analizadas.",
-    "mine": "Trabajé en la caracterización no lineal de la variabilidad cardíaca y la oximetría, con medidas de entropía como marcador de los eventos respiratorios."
+    "summary": "La polisomnografía nocturna supervisada es la prueba de referencia en la apnea infantil, pero su coste y su disponibilidad limitada generan listas de espera de meses. El proyecto estudia hasta qué punto un subconjunto reducido de señales —flujo aéreo, oximetría y variabilidad del ritmo cardiaco— permite estimar el índice de apnea-hipopnea con exactitud suficiente para decidir el manejo del paciente, de modo que la polisomnografía completa quede reservada a los casos que realmente la requieran y se reduzcan las listas de espera.",
+    "mine": "Trabajé en la caracterización no lineal de las señales: medidas de entropía en los dominios temporal y frecuencial aplicadas a la variabilidad del ritmo cardiaco y a la oximetría, evaluación de su capacidad discriminativa frente a la gravedad de la enfermedad y combinación con descriptores espectrales en los modelos de estimación del índice de apnea-hipopnea."
    },
    "en": {
     "title": "Simplifying paediatric sleep apnoea diagnosis through cardiorespiratory signal processing",
     "note": "",
-    "summary": "Simplifying the diagnosis of childhood apnoea: replacing full polysomnography with a handful of well-analysed cardiorespiratory signals.",
-    "mine": "I worked on the nonlinear characterisation of heart-rate variability and oximetry, using entropy measures as a marker of respiratory events."
+    "summary": "Attended overnight polysomnography is the reference test for childhood apnoea, but its cost and limited availability produce waiting lists months long. The project examines how far a reduced subset of signals — airflow, oximetry and heart-rate variability — allows the apnoea-hypopnoea index to be estimated accurately enough to decide on patient management, so that full polysomnography is reserved for the cases that genuinely require it and waiting lists are shortened.",
+    "mine": "I worked on the nonlinear characterisation of the signals: entropy measures in the time and frequency domains applied to heart-rate variability and oximetry, assessment of their discriminative power against disease severity, and their combination with spectral descriptors in the models that estimate the apnoea-hypopnoea index."
    },
    "ref": "DPI2017-84280-R",
    "amount": 187550,
@@ -851,14 +851,14 @@
    "es": {
     "title": "Análisis y correlación entre la epigenética y la actividad cerebral para evaluar el riesgo de migraña crónica y episódica en mujeres",
     "note": "",
-    "summary": "Proyecto Interreg que cruza epigenética y actividad cerebral para estimar el riesgo de migraña crónica y episódica en mujeres, con cohortes de España y Portugal.",
-    "mine": "Me ocupé del análisis EEG: patrones espectrales en el estado interictal y circuitos de alta frecuencia como posibles marcadores de cronificación."
+    "summary": "Proyecto Interreg POCTEP que estudia la relación entre marcadores epigenéticos y actividad cerebral para evaluar el riesgo de migraña episódica y crónica en mujeres, población en la que la prevalencia de la enfermedad es sensiblemente mayor. Combina análisis de metilación del ADN, registros electroencefalográficos en estado interictal y evaluación clínica en cohortes de España y Portugal, con el objetivo de identificar los factores asociados a la cronificación del cuadro.",
+    "mine": "Me ocupé del análisis electroencefalográfico: caracterización espectral del estado interictal, estudio de las diferencias entre migraña episódica y crónica y evaluación de los parámetros de la red funcional y de la actividad de alta frecuencia como posibles marcadores de riesgo. De este trabajo derivaron la caracterización EEG de la migraña publicada por el grupo y una revisión de los circuitos implicados."
    },
    "en": {
     "title": "Epigenetics and brain activity in chronic and episodic migraine risk in women",
     "note": "",
-    "summary": "An Interreg project crossing epigenetics with brain activity to estimate the risk of chronic and episodic migraine in women, with cohorts from Spain and Portugal.",
-    "mine": "I handled the EEG analysis: spectral patterns in the interictal state and high-frequency circuits as possible markers of chronification."
+    "summary": "An Interreg POCTEP project studying the relationship between epigenetic markers and brain activity in order to assess the risk of episodic and chronic migraine in women, the population in which prevalence is markedly higher. It combines DNA methylation analysis, interictal electroencephalographic recordings and clinical assessment in Spanish and Portuguese cohorts, with the aim of identifying the factors associated with chronification.",
+    "mine": "I handled the electroencephalographic analysis: spectral characterisation of the interictal state, study of the differences between episodic and chronic migraine, and assessment of functional-network parameters and high-frequency activity as candidate risk markers. This work gave rise to the group's published EEG characterisation of migraine and to a review of the circuits involved."
    },
    "amount": 564373,
    "scope": "europeo",
@@ -878,13 +878,13 @@
    "amount": 162745,
    "es": {
     "title": "Caracterización de la actividad neuronal en la enfermedad de Alzheimer mediante la teoría de redes complejas",
-    "summary": "Caracterizar la actividad neuronal del alzhéimer con teoría de redes complejas, buscando marcadores que aparezcan antes que el diagnóstico clínico.",
-    "mine": "Es el proyecto en el que se enmarcó mi tesis: desarrollé las métricas de grafo sobre EEG y MEG —entre ellas el balance de la distribución de pesos— y la herramienta GABA con la que se calculan."
+    "summary": "El proyecto modela la actividad electroencefalográfica y magnetoencefalográfica como un grafo ponderado de conectividad funcional y estudia la alteración de sus propiedades de integración, segregación y jerarquía a lo largo del continuo que va del envejecimiento sano al deterioro cognitivo leve y a la demencia. El objetivo es disponer de marcadores sensibles en fases en que la exploración clínica todavía no resulta concluyente, y determinar cuáles de esas propiedades se alteran antes.",
+    "mine": "Es el proyecto en el que se desarrolló mi tesis doctoral. Propuse medidas de grafo propias —entre ellas la cuantificación de la complejidad a partir del equilibrio de la distribución de pesos de las conexiones— y el análisis de la modulación de la red entre reposo y tarea cognitiva, y desarrollé las herramientas de cálculo GABA y Nonlinear C-Tool, ambas registradas, sobre las que se apoyaron los análisis del grupo."
    },
    "en": {
     "title": "Characterising neuronal activity in Alzheimer’s disease through complex-network theory",
-    "summary": "Characterising the neuronal activity of Alzheimer's disease with complex-network theory, looking for markers that appear before the clinical diagnosis.",
-    "mine": "The project my thesis sat in: I developed the graph metrics on EEG and MEG — among them the balance of the edge-weight distribution — and GABA, the tool that computes them."
+    "summary": "The project models electroencephalographic and magnetoencephalographic activity as a weighted functional-connectivity graph and studies how its integration, segregation and hierarchy properties are altered along the continuum running from healthy ageing through mild cognitive impairment to dementia. The aim is to obtain markers that are sensitive at stages where clinical examination is not yet conclusive, and to establish which of those properties are altered first.",
+    "mine": "This is the project my doctoral thesis was developed within. I proposed graph measures of my own — among them the quantification of complexity from the balance of the edge-weight distribution — and the analysis of network modulation between rest and cognitive task, and I developed the GABA and Nonlinear C-Tool software, both registered, on which the group's analyses relied."
    },
    "label": "Alzhéimer",
    "scope": "nacional",
@@ -901,13 +901,13 @@
    "funder": "Biomedicina, Gestión Sanitaria y Atención Sociosanitaria · Junta de Castilla y León",
    "es": {
     "title": "Evaluación de la eficacia de nuevas terapias no farmacológicas para la enfermedad de Alzheimer",
-    "summary": "Medir si las terapias no farmacológicas para el alzhéimer dejan un rastro medible, y no solo una mejoría percibida.",
-    "mine": "Analicé los registros EEG antes y después de la intervención para ver qué cambiaba en la actividad cerebral."
+    "summary": "Estudio financiado por la Consejería de Sanidad de la Junta de Castilla y León y realizado con la Asociación de Familiares y Amigos de Enfermos de Alzheimer de Zamora y el Hospital Universitario Río Hortega. Contrasta la mejoría que recogen las escalas clínicas tras una terapia no farmacológica con los cambios objetivos en la actividad cerebral de los participantes, cuestión poco abordada en la evaluación de este tipo de intervenciones.",
+    "mine": "Realicé el análisis de los registros electroencefalográficos antes y después de la intervención: parámetros espectrales y medidas de complejidad, contraste estadístico intrasujeto y estudio de su correspondencia con la evolución de las puntuaciones cognitivas."
    },
    "en": {
     "title": "Evaluating the efficacy of new non-pharmacological therapies for Alzheimer’s disease",
-    "summary": "Measuring whether non-pharmacological therapies for Alzheimer's disease leave a measurable trace, and not just a perceived improvement.",
-    "mine": "I analysed the EEG recordings before and after the intervention to see what changed in brain activity."
+    "summary": "A study funded by the Regional Ministry of Health of Castile and León and carried out with the Zamora association of Alzheimer's patients' families and Río Hortega University Hospital. It contrasts the improvement captured by clinical scales after a non-pharmacological therapy with objective changes in the participants' brain activity, a question rarely addressed in the evaluation of such interventions.",
+    "mine": "I carried out the analysis of the electroencephalographic recordings before and after the intervention: spectral parameters and complexity measures, within-subject statistical testing and study of how they correspond to the evolution of cognitive scores."
    },
    "label": "Alzhéimer terapias",
    "scope": "autonomico",
@@ -927,14 +927,14 @@
    "es": {
     "title": "STR - Tratamiento de Señales Biomédicas",
     "note": "Contrato del artículo 60 que agrupa la financiación de varias entidades: ISCIII, SEPAR, Hospital Clínico Universitario de Valladolid, ASPACE Salamanca y el clúster SIVI.",
-    "summary": "Contrato del artículo 60 que agrupó durante casi nueve años el trabajo de tratamiento de señales biomédicas encargado por hospitales, sociedades científicas y el clúster SIVI.",
-    "mine": "Participé en los análisis de señal de los distintos encargos, sobre todo en los de EEG y sueño."
+    "summary": "Contrato del artículo 60 que agrupó durante casi nueve años la actividad de tratamiento de señales biomédicas encargada al grupo por el Instituto de Salud Carlos III, la SEPAR, el Hospital Clínico Universitario de Valladolid, ASPACE Salamanca y el clúster SIVI. Cubrió desarrollos de análisis de señal para distintos escenarios clínicos, desde el estudio de los trastornos respiratorios del sueño hasta la evaluación de la actividad cerebral en población con discapacidad.",
+    "mine": "Participé en los análisis de señal de varios de los encargos, principalmente los relacionados con electroencefalografía y sueño: preparación y depuración de los registros, extracción de parámetros espectrales y no lineales y elaboración de los informes técnicos entregados a las entidades financiadoras."
    },
    "en": {
     "title": "STR - Biomedical Signal Processing",
     "note": "Article 60 contract pooling funding from several bodies: ISCIII, SEPAR, Valladolid University Hospital, ASPACE Salamanca and the SIVI cluster.",
-    "summary": "An Article 60 contract that pooled, for nearly nine years, the biomedical signal-processing work commissioned by hospitals, scientific societies and the SIVI cluster.",
-    "mine": "I took part in the signal analyses across those commissions, mostly the EEG and sleep ones."
+    "summary": "An Article 60 contract that pooled, over nearly nine years, the biomedical signal-processing work commissioned from the group by the Carlos III Health Institute, SEPAR, Valladolid University Clinical Hospital, ASPACE Salamanca and the SIVI cluster. It covered signal-analysis developments for a range of clinical settings, from sleep-disordered breathing to the assessment of brain activity in people with disabilities.",
+    "mine": "I took part in the signal analyses for several of these commissions, mainly those involving electroencephalography and sleep: preparing and cleaning the recordings, extracting spectral and nonlinear parameters and writing the technical reports delivered to the funding bodies."
    },
    "label": "STR",
    "scope": "nacional",
@@ -952,13 +952,13 @@
    "funder": "Biomedicina, Gestión Sanitaria y Atención Sociosanitaria · Junta de Castilla y León",
    "es": {
     "title": "Análisis de retinografías de alta resolución para la localización automática de lesiones asociadas a la retinopatía diabética y la detección de las formas de riesgo de la enfermedad",
-    "summary": "Localización automática de lesiones en retinografías de alta resolución y detección de las formas de retinopatía diabética con riesgo de pérdida de visión.",
-    "mine": "Colaboré en la validación de los algoritmos de detección sobre las imágenes del IOBA."
+    "summary": "Los programas poblacionales de cribado de retinopatía diabética generan un volumen de imágenes cuya lectura manual resulta difícil de sostener. El proyecto, desarrollado con el Instituto Universitario de Oftalmobiología Aplicada sobre imágenes de los programas de cribado de la Comunidad, aborda la localización automática de las lesiones asociadas a la enfermedad —microaneurismas, exudados y hemorragias— en retinografías de alta resolución, y la detección de las formas con riesgo de pérdida de visión.",
+    "mine": "Colaboré en la validación de los algoritmos de detección sobre las imágenes del IOBA: definición del protocolo de evaluación frente al etiquetado del especialista y análisis del compromiso entre sensibilidad y tasa de falsos positivos, que es el que determina la utilidad real de un sistema de cribado automático."
    },
    "en": {
     "title": "High-resolution retinography analysis for the automatic location of diabetic-retinopathy lesions and the detection of high-risk forms of the disease",
-    "summary": "Automatic location of lesions in high-resolution retinal images, and detection of the forms of diabetic retinopathy that risk sight loss.",
-    "mine": "I collaborated on validating the detection algorithms against the IOBA's images."
+    "summary": "Population screening programmes for diabetic retinopathy generate a volume of images whose manual reading is hard to sustain. Carried out with the Institute of Applied Ophthalmobiology on images from the region's screening programmes, the project addresses the automatic location of the lesions associated with the disease — microaneurysms, exudates and haemorrhages — in high-resolution fundus images, and the detection of its sight-threatening forms.",
+    "mine": "I collaborated on validating the detection algorithms against the IOBA's images: defining the evaluation protocol with respect to the specialist's labelling and analysing the trade-off between sensitivity and false-positive rate, which is what determines whether an automatic screening system is of any real use."
    },
    "label": "Retinopatía diabética",
    "scope": "autonomico",
@@ -977,13 +977,13 @@
    "funder": "Biomedicina, Gestión Sanitaria y Atención Sociosanitaria · Junta de Castilla y León",
    "es": {
     "title": "Evaluación de una intervención no farmacológica de carácter lúdico para enfermos de Alzheimer",
-    "summary": "Evaluación de una intervención no farmacológica de carácter lúdico en personas con alzhéimer, junto a la asociación de familiares AFA Zamora.",
-    "mine": "Me encargué del análisis de la actividad EEG de los participantes antes y después del programa."
+    "summary": "Estudio realizado con la Asociación de Familiares y Amigos de Enfermos de Alzheimer de Zamora sobre una intervención de carácter lúdico dirigida a personas con la enfermedad. Midió el efecto del programa sobre el estado cognitivo y sobre la actividad cerebral de los participantes, con el fin de aportar evidencia objetiva a un tipo de intervención que habitualmente se evalúa solo mediante escalas administradas por el personal del centro.",
+    "mine": "Me encargué del análisis de la actividad electroencefalográfica de los participantes antes y después del programa: cálculo de parámetros espectrales y de complejidad, contraste estadístico de los cambios y comparación con la evolución de las escalas cognitivas."
    },
    "en": {
     "title": "Evaluation of a playful non-pharmacological intervention for Alzheimer’s patients",
-    "summary": "Evaluation of a playful non-pharmacological intervention for people with Alzheimer's disease, with the AFA Zamora family association.",
-    "mine": "I was in charge of analysing the participants' EEG activity before and after the programme."
+    "summary": "A study carried out with the Zamora association of Alzheimer's patients' families on a playful intervention for people with the disease. It measured the effect of the programme on the participants' cognitive status and on their brain activity, in order to bring objective evidence to a type of intervention usually assessed only through scales administered by the centre's own staff.",
+    "mine": "I was responsible for analysing the participants' electroencephalographic activity before and after the programme: computing spectral and complexity parameters, statistical testing of the changes and comparison with the evolution of the cognitive scales."
    },
    "label": "Alzhéimer lúdico",
    "scope": "autonomico",
@@ -1004,13 +1004,13 @@
    "amount": 130075,
    "es": {
     "title": "Extracción, selección y clasificación de características de la señal de magnetoencefalograma",
-    "summary": "Extracción, selección y clasificación de características del magnetoencefalograma, aplicadas a sujetos de control y a varias patologías.",
-    "mine": "Fue mi primer proyecto: aquí aprendí a tratar el MEG y empecé a modelar la actividad cerebral como una red funcional, que es la línea que sigo."
+    "summary": "Aplicado a sujetos de control y a pacientes con distintas patologías neurológicas y psiquiátricas, el proyecto abordó el tratamiento de los registros MEG de alta densidad —preprocesado, reducción de dimensionalidad y selección de características— y el desarrollo de clasificadores capaces de operar con un número de muestras reducido frente al número de variables, situación habitual en neuroimagen funcional.",
+    "mine": "Fue mi primer proyecto de investigación y el marco en el que me incorporé al grupo. Trabajé en el preprocesado y el análisis de los registros MEG, en la extracción de medidas espectrales y de complejidad y en el arranque de la línea de conectividad funcional y teoría de grafos que después constituiría el núcleo de mi tesis doctoral."
    },
    "en": {
     "title": "Extraction, selection and classification of features from the magnetoencephalogram",
-    "summary": "Extraction, selection and classification of magnetoencephalogram features, applied to control subjects and to several conditions.",
-    "mine": "My first project: this is where I learnt to work with MEG and began modelling brain activity as a functional network, the line I still follow."
+    "summary": "Applied to control subjects and to patients with a range of neurological and psychiatric conditions, the project addressed the treatment of high-density MEG recordings — preprocessing, dimensionality reduction and feature selection — and the development of classifiers able to work with a small number of samples relative to the number of variables, the usual situation in functional neuroimaging.",
+    "mine": "This was my first research project and the setting in which I joined the group. I worked on the preprocessing and analysis of the MEG recordings, on the extraction of spectral and complexity measures, and on the start of the functional-connectivity and graph-theory line that would later form the core of my doctoral thesis."
    },
    "scope": "nacional",
    "ip": "Roberto Hornero Sánchez",
@@ -1028,13 +1028,13 @@
    "amount": 248274,
    "es": {
     "title": "Interfaz cerebro-ordenador para entrenamiento cognitivo y asistencia domótica frente a los efectos del envejecimiento",
-    "summary": "Convenio con la Fundación General CSIC y la Obra Social la Caixa: una interfaz cerebro-ordenador para entrenamiento cognitivo y control del hogar frente a los efectos del envejecimiento.",
-    "mine": "Desarrollé parte del sistema —el control domótico DOMO-BCI está registrado a mi nombre— y el entrenamiento por neurofeedback con imaginación motora."
+    "summary": "Convenio con la Fundación General CSIC y la Obra Social la Caixa para el desarrollo de una interfaz cerebro-ordenador con dos usos complementarios en población mayor: el entrenamiento cognitivo mediante neurofeedback y el control domótico del entorno como apoyo a la autonomía personal. El sistema se construyó sobre paradigmas de potenciales evocados P300 e imaginación motora, y se validó con usuarios del Centro de Referencia Estatal de Discapacidad y Dependencia de San Andrés del Rabanedo.",
+    "mine": "Desarrollé parte del sistema de control del entorno —la aplicación DOMO-BCI, registrada como propiedad intelectual con mi participación— y trabajé en el entrenamiento por neurofeedback basado en imaginación motora: métodos de clasificación adaptativa para reducir la no estacionariedad entre sesiones y análisis de los cambios electroencefalográficos y neurocognitivos asociados al entrenamiento."
    },
    "en": {
     "title": "Brain-computer interface for cognitive training and home assistance against the effects of ageing",
-    "summary": "An agreement with Fundación General CSIC and Obra Social la Caixa: a brain-computer interface for cognitive training and home control against the effects of ageing.",
-    "mine": "I developed part of the system — the DOMO-BCI home-control software is registered in my name — and the neurofeedback training based on motor imagery."
+    "summary": "An agreement with Fundación General CSIC and Obra Social la Caixa to develop a brain-computer interface with two complementary uses in older adults: cognitive training through neurofeedback and home automation control in support of personal autonomy. The system was built on P300 evoked-potential and motor-imagery paradigms, and validated with users at the State Reference Centre for Disability and Dependency in San Andrés del Rabanedo.",
+    "mine": "I developed part of the environmental control system — the DOMO-BCI application, registered as intellectual property with my participation — and worked on motor-imagery neurofeedback training: adaptive classification methods to reduce between-session non-stationarity, and analysis of the electroencephalographic and neurocognitive changes associated with training."
    },
    "label": "BCI domótica",
    "scope": "nacional",

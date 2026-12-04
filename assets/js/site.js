@@ -630,6 +630,11 @@
   /* En su propia web, su nombre dentro del equipo se marca igual que
      en la lista de coautores: es lo primero que se busca al abrir la
      ficha de un proyecto que dirige otra persona. */
+  const esMio = (nombre) => {
+    YO.lastIndex = 0;      // el patron es global: hay que rebobinarlo
+    return YO.test(String(nombre || ""));
+  };
+
   const equipo = (gente) => gente
     .map((quien) => `<span class="nm">${highlightName(quien)}</span>`)
     .join(" \u00b7 ");
@@ -712,9 +717,17 @@
       const pi = roleLabel[p.role]
         ? `<span class="pi">${esc(roleLabel[p.role])}</span>`
         : "";
+      // Dirigir un proyecto es el merito que primero se mira, asi que
+      // cuando el IP o el co-IP es el, el nombre va marcado y la
+      // etiqueta tambien: no basta con que figure.
+      const quienDirige = (clave, nombre) => {
+        const mio = esMio(nombre);
+        return `<span class="who${mio ? " who--me" : ""}">`
+          + `<b>${esc(t(clave))}</b> ${highlightName(nombre)}</span>`;
+      };
       const gente = [
-        p.ip ? `<span class="who"><b>${esc(t("pr.ip"))}</b> ${esc(p.ip)}</span>` : "",
-        p.coip ? `<span class="who"><b>${esc(t("pr.coip"))}</b> ${esc(p.coip)}</span>` : "",
+        p.ip ? quienDirige("pr.ip", p.ip) : "",
+        p.coip ? quienDirige("pr.coip", p.coip) : "",
       ].filter(Boolean).join("");
       const datos = [
         p.amount
@@ -728,16 +741,12 @@
           + ` rel="noopener">${esc(t("pr.portal"))}</a>` : "",
       ].filter(Boolean).join("");
 
-      // Lo que se mira con calma —de que iba el proyecto, que hice
-      // yo, las fechas exactas y quien estaba— va plegado: la lista
-      // se lee de un golpe y la ficha se abre solo si interesa.
+      // Fechas exactas y equipo son datos de ficha, no lectura: van a
+      // la vista, debajo del importe, porque es lo que se comprueba de
+      // un proyecto sin tener que abrir nada.
       const periodo = [fechaLarga(p.start), fechaLarga(p.end)]
         .filter(Boolean).join(" \u2013 ");
       const ficha = [
-        P.summary ? `<p class="about">${esc(P.summary)}</p>` : "",
-        P.mine
-          ? `<p class="mine"><b>${esc(t("pr.mine"))}</b> ${esc(P.mine)}</p>`
-          : "",
         periodo
           ? `<p class="span"><b>${esc(t("pr.period"))}</b> ${esc(periodo)}</p>`
           : "",
@@ -747,6 +756,16 @@
         p.team_work?.length
           ? `<p class="team"><b>${esc(t("pr.team.work"))}</b>`
             + ` ${equipo(p.team_work)}</p>`
+          : "",
+      ].filter(Boolean).join("");
+
+      // Lo que se lee con calma —el planteamiento del proyecto y que
+      // hizo el en concreto— sigue plegado: son parrafos, y veintitres
+      // seguidos no se pueden recorrer de un vistazo.
+      const texto = [
+        P.summary ? `<p class="about">${esc(P.summary)}</p>` : "",
+        P.mine
+          ? `<p class="mine"><b>${esc(t("pr.mine"))}</b> ${esc(P.mine)}</p>`
           : "",
       ].filter(Boolean).join("");
 
@@ -760,9 +779,10 @@
           <p class="funder">${esc(p.funder)}${P.note ? ` \u2014 ${esc(P.note)}` : ""}</p>
           ${gente ? `<p class="people">${gente}</p>` : ""}
           ${datos ? `<p class="meta">${datos}</p>` : ""}
-          ${ficha ? `<details class="proj-card">`
+          ${ficha ? `<div class="proj-facts">${ficha}</div>` : ""}
+          ${texto ? `<details class="proj-card">`
             + `<summary>${esc(t("pr.about"))}</summary>`
-            + `<div class="proj-card__body">${ficha}</div></details>` : ""}
+            + `<div class="proj-card__body">${texto}</div></details>` : ""}
         </article>`;
     }).join("");
 

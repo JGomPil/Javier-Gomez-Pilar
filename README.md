@@ -207,12 +207,17 @@ tiene un bloque `es` y un bloque `en`; si añades uno, añade los dos.
   los proyectos de CIBER-BBN, GRS y cualquier otro que el Portal de la Ciencia
   de la UVa no recoja.
 
-  Cada proyecto lleva, dentro de `es` y `en`, un `summary` —de qué va, en dos
-  frases— y un `mine` —qué hizo él en concreto—. Es lo que piden las
-  acreditaciones y lo que no se deduce de un título y un importe. Van plegados
-  en la web, en un `<details>`, junto a las fechas exactas (`start` y `end`, en
-  ISO) y el equipo: la lista se lee de un vistazo y la ficha se abre solo si
-  interesa. Los años de `from` y `to` tienen que coincidir con los de `start` y
+  Cada proyecto lleva, dentro de `es` y `en`, un `summary` —el planteamiento
+  del proyecto— y un `mine` —qué hizo él en concreto—. Es lo que lee una
+  comisión de acreditación y lo que no se deduce de un título y un importe,
+  así que van en registro técnico y no divulgativo, de unas ochenta palabras
+  el primero y unas sesenta el segundo. Y no repiten el título, que está
+  justo encima. Son los dos únicos campos que van plegados, en un `<details>`:
+  veintitrés párrafos seguidos no se recorren de un vistazo.
+
+  Las fechas exactas (`start` y `end`, en ISO) y el equipo van a la vista,
+  debajo del importe, porque son datos que se comprueban y no texto que se
+  lee. Los años de `from` y `to` tienen que coincidir con los de `start` y
   `end`; son los que ordenan la lista y los que usa la cronología.
 
   El equipo lo pone el Portal. Un proyecto que él no recoja —Tattoo4Sleep es

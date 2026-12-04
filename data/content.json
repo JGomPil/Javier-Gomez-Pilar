@@ -222,7 +222,9 @@
    "pid.team": "{n} participantes",
    "teach.abroad": "Docencia impartida en el extranjero",
    "teach.hours": "{n} h",
-   "rec.ip.contracts": "Contratos de transferencia"
+   "rec.ip.contracts": "Contratos de transferencia",
+   "teach.events": "Jornadas y talleres para estudiantes",
+   "teach.online": "en línea"
   },
   "en": {
    "skip": "Skip to content",
@@ -439,7 +441,9 @@
    "pid.team": "{n} participants",
    "teach.abroad": "Teaching abroad",
    "teach.hours": "{n} h",
-   "rec.ip.contracts": "Knowledge-transfer contracts"
+   "rec.ip.contracts": "Knowledge-transfer contracts",
+   "teach.events": "Workshops for students",
+   "teach.online": "online"
   }
  },
  "epigraph": {
@@ -1967,7 +1971,8 @@
      "Javier Gómez Pilar",
      "Clara García Vicente",
      "Fernando Vaquerizo Villar"
-    ]
+    ],
+    "rating": "Excelente"
    },
    {
     "course": "2025/26",
@@ -1997,7 +2002,8 @@
     "ips": [
      "Javier Gómez Pilar",
      "Clara García Vicente"
-    ]
+    ],
+    "rating": "Destacado"
    },
    {
     "course": "2020/21",
@@ -2093,7 +2099,7 @@
   ]
  },
  "outreach": {
-  "_readme": "Actividades de divulgacion del CVN, de la mas reciente a la mas antigua. 'kind' es talk (conferencia invitada), media (entrevista), fair (feria o jornada de puertas abiertas) o video. En 'url' va el enlace a la pieza cuando se encuentra; los recortes de El Mundo y El Confidencial estan en el archivo de prensa del GIB (gib.uva.es/intranet/noticias/pdf_noticias/), que es intranet y no sirve para enlazar desde fuera.",
+  "_readme": "Actividades de divulgacion del CVN, de la mas reciente a la mas antigua. 'kind' es talk (conferencia invitada), media (entrevista), fair (feria o jornada de puertas abiertas) o video. En 'url' va el enlace a la pieza cuando se encuentra; los recortes de El Mundo y El Confidencial estan en el archivo de prensa del GIB (gib.uva.es/intranet/noticias/pdf_noticias/), que es intranet y no sirve para enlazar desde fuera. Las tres entrevistas que el CVN atribuye a El Mundo son en realidad del Diario de Valladolid, suplemento Innovadores, y asi constan aqui. La Noche Europea de l@s Investigador@s de 2020 fue el 27 de noviembre, no en febrero como dice el CVN: lo fija el certificado del Vicerrectorado de Investigacion.",
   "items": [
    {
     "kind": "talk",
@@ -2124,7 +2130,7 @@
    },
    {
     "kind": "video",
-    "date": "2020-02-27",
+    "date": "2020-11-27",
     "org": "Universidad de Valladolid",
     "es": {
      "title": "¿Qué se investiga en los proyectos europeos? El proyecto MIGRAINEE",
@@ -2167,7 +2173,7 @@
    {
     "kind": "media",
     "date": "2019-09-17",
-    "org": "El Mundo",
+    "org": "Diario de Valladolid · Innovadores",
     "scope": "autonómica",
     "es": {
      "title": "El conductor de las decisiones más éticas",
@@ -2176,7 +2182,8 @@
     "en": {
      "title": "The driver of the most ethical decisions",
      "venue": ""
-    }
+    },
+    "url": "https://www.diariodevalladolid.es/innovadores/190917/51221/conductor-decisiones-eticas.html"
    },
    {
     "kind": "media",
@@ -2223,7 +2230,7 @@
    {
     "kind": "media",
     "date": "2019-03-12",
-    "org": "El Mundo",
+    "org": "Diario de Valladolid · Innovadores",
     "scope": "autonómica",
     "es": {
      "title": "Ondas cerebrales que envían tuits",
@@ -2232,7 +2239,8 @@
     "en": {
      "title": "Brain waves that send tweets",
      "venue": ""
-    }
+    },
+    "url": "https://www.diariodevalladolid.es/innovadores/190312/4645/ondas-cerebrales-envian-tuits.html"
    },
    {
     "kind": "talk",
@@ -2336,5 +2344,74 @@
     }
    }
   ]
+ },
+ "teaching_events": {
+  "_readme": "Jornadas y talleres para estudiantes que ha coordinado o impartido, casi todos nacidos de un PID. Certificados del Vicerrectorado de Ordenacion Academica, en fuentes/AcreditacionMeritos_JavierGomezPilar.pdf, paginas 259 a 262. \"hours\" son las horas de la actividad; cuando coordina y ademas imparte, se dice en el rotulo.",
+  "items": [
+   {
+    "date": "2020-04-30",
+    "hours": 2.5,
+    "online": true,
+    "es": {
+     "name": "II Jornada para alumnos de Trabajo Fin de Grado y Trabajo Fin de Máster",
+     "role": "Coordinador",
+     "from": ""
+    },
+    "en": {
+     "name": "2nd Workshop for final-year and master’s project students",
+     "role": "Coordinator",
+     "from": ""
+    }
+   },
+   {
+    "date": "2019-11-27",
+    "hours": 1,
+    "es": {
+     "name": "Taller de trabajo en equipo",
+     "role": "Formador",
+     "from": "PID «Programa Orienta en el Grado en Ingeniería Biomédica»"
+    },
+    "en": {
+     "name": "Teamwork workshop",
+     "role": "Trainer",
+     "from": "From the “Orienta programme” teaching innovation project"
+    }
+   },
+   {
+    "date": "2019-03-21",
+    "hours": 8,
+    "es": {
+     "name": "I Jornada para alumnos de Trabajo Fin de Grado y Trabajo Fin de Máster: uso efectivo de herramientas TIC",
+     "role": "Coordinador y formador",
+     "from": "PID «Nuevas propuestas en la tutorización de TFG y TFM»"
+    },
+    "en": {
+     "name": "1st Workshop for final-year and master’s project students: making effective use of ICT tools",
+     "role": "Coordinator and trainer",
+     "from": "From the “New approaches to supervising final-year projects” teaching innovation project"
+    }
+   },
+   {
+    "date": "2016-04-28",
+    "hours": 25,
+    "es": {
+     "name": "II Jornada de Investigación en Tecnologías de la Información y las Comunicaciones, para estudiantes de posgrado",
+     "role": "Comité organizador",
+     "from": "Escuela de Doctorado · Programas de Doctorado en TIT y en Informática"
+    },
+    "en": {
+     "name": "2nd Research Workshop in Information and Communication Technologies, for postgraduate students",
+     "role": "Organising committee",
+     "from": "Doctoral School · PhD programmes in ICT and Computer Science"
+    }
+   }
+  ]
+ },
+ "training": {
+  "_readme": "Formacion recibida. No se publica el detalle en la web: una lista de asistencias a seminarios no dice nada de nadie. La cifra se deja aqui para la pagina de evidencias, que si la necesita. Recuento propio sobre los certificados de fuentes/AcreditacionMeritos_JavierGomezPilar.pdf, paginas 263 a 291; \"hours\" es la suma de las horas que los propios certificados declaran, y puede solapar con las horas de formacion docente del autoinforme.",
+  "hours": 200,
+  "from": 2009,
+  "to": 2021,
+  "teaching_hours": 49
  }
 }

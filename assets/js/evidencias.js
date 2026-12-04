@@ -142,6 +142,9 @@
     const dirigidos = pids.filter((p) => p.ips);
     const valorados = pids.filter((p) => p.rating);
     const notas = valorados.reduce((a, p) => (a[p.rating] = (a[p.rating] || 0) + 1, a), {});
+    const jorn = ((content.teaching_events || {}).items || []);
+    const horasJorn = jorn.reduce((a, x) => a + (x.hours || 0), 0);
+    const form = content.training || {};
     const fuera = ((content.teaching_abroad || {}).items || []);
     const horasFuera = fuera.reduce((a, x) => a + (x.hours || 0), 0);
 
@@ -166,8 +169,17 @@
           ? fila("Con valoración oficial de la UVa", n(valorados.length),
                  Object.entries(notas).map(([k, v]) => `${v} ${k.toLowerCase()}`).join(" · "))
           : null,
+        jorn.length
+          ? fila("Jornadas y talleres para estudiantes", n(jorn.length),
+                 `${n(horasJorn)} h, coordinadas o impartidas`)
+          : null,
         fila("Simuladores propios publicados", n(sims),
              `en ${n(((content.simulab || {}).labs || []).length)} laboratorios`),
+        form.hours
+          ? fila("Formación docente recibida", `${n(form.teaching_hours)} h`,
+                 `de unas ${n(form.hours)} h de formación certificada entre `
+                 + `${form.from} y ${form.to}`)
+          : null,
       ], "#teaching"),
 
       apartado("2.3", "Tutorización y dirección", "0–15 puntos", [

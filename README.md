@@ -444,6 +444,13 @@ tiene un bloque `es` y un bloque `en`; si añades uno, añade los dos.
 - **`teaching_abroad`** — las horas impartidas en la Universidad de Ottawa, que
   no son docencia reglada y por eso no están en la tabla de asignaturas, pero
   en una acreditación cuentan y además cuentan como internacionales.
+- **`teaching_events`** — las jornadas y talleres para estudiantes que ha
+  coordinado o impartido. Van debajo de los PID porque es de donde salen casi
+  todos: el PID es el proyecto, esto es lo que el proyecto produjo.
+- **`training`** — la formación recibida. Solo la cifra: el detalle, veintitantos
+  certificados de asistencia a cursos y seminarios, no se publica, porque una
+  lista de asistencias no dice nada de nadie. La página de evidencias sí la
+  usa, que para eso está.
 - **`contracts`** — los contratos del artículo 83 de la LOU. No son
   convocatorias competitivas, así que no van con los proyectos: van en la
   pestaña de propiedad intelectual, que es donde la acreditación busca la

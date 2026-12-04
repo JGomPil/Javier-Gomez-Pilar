@@ -1086,6 +1086,31 @@
       + `</ul>`;
   }
 
+  /* Jornadas y talleres para estudiantes: no son docencia reglada ni
+     son el PID, son lo que el PID produjo. Van debajo de los PID,
+     porque es de donde salen. */
+  function renderTeachingEvents() {
+    const host = $("#teaching-events");
+    const cfg = state.content.teaching_events;
+    if (!host || !cfg) return;
+    host.innerHTML = `<h4 class="pids-h">${esc(t("teach.events"))}</h4>`
+      + (cfg.items || []).map((x) => {
+        const L = x[state.lang] || {};
+        const pie = [
+          L.role,
+          String(x.date).slice(0, 4),
+          t("teach.hours").replace("{n}", String(x.hours).replace(".", ",")),
+          x.online ? t("teach.online") : "",
+          L.from,
+        ].filter(Boolean).join(" · ");
+        return `
+          <div class="course">
+            <b>${esc(L.name)}</b>
+            <span>${esc(pie)}</span>
+          </div>`;
+      }).join("");
+  }
+
   function renderTeaching() {
     const host = $("#teaching-list");
     if (host) {
@@ -1673,6 +1698,7 @@
     renderTeachingFigures();
     renderPids();
     renderTeaching();
+    renderTeachingEvents();
     renderTeachingAbroad();
     renderRecognition();
     renderStays();

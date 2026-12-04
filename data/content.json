@@ -214,7 +214,8 @@
    "out.media": "Entrevista",
    "out.fair": "Feria o jornada",
    "out.video": "Vídeo",
-   "f.oa": "Acceso abierto"
+   "f.oa": "Acceso abierto",
+   "foot.ev": "Evidencias por bloques"
   },
   "en": {
    "skip": "Skip to content",
@@ -423,7 +424,8 @@
    "out.media": "Interview",
    "out.fair": "Fair or open day",
    "out.video": "Video",
-   "f.oa": "Open access"
+   "f.oa": "Open access",
+   "foot.ev": "Evidence by block"
   }
  },
  "epigraph": {

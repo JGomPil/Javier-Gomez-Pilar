@@ -804,3 +804,39 @@ por error. El CVN contiene DNI y fecha de nacimiento, así que esto no es
 celo excesivo.
 
 Si alguna vez ves un PDF o un Word en `git status`, para y revísalo.
+
+
+## Que la encuentren
+
+Buscar «Javier Gómez Pilar» en Google devolvía los portales
+institucionales y ni rastro de esta página. Lo que depende del código ya
+está hecho:
+
+- `<title>` con el nombre y el cargo, para distinguirlo de los homónimos.
+- `meta robots` con `max-snippet:-1` y `max-image-preview:large`, para que
+  el resultado salga con resumen largo y foto grande.
+- Dos bloques JSON-LD: `ProfilePage`, que dice que la página **es** la ficha
+  de una persona, y `Person` con las variantes del nombre
+  (`Gómez-Pilar` con guion, sin tildes, abreviado) y `sameAs` a ORCID,
+  Scholar, Scopus, Web of Science, el GIB, los portales de la UVa y de la
+  Junta, el CVN y el IBioVall.
+- El nombre en texto visible desde el primer párrafo del resumen.
+- `sitemap.xml` y `robots.txt` (este último sin efecto mientras la página
+  cuelgue de un subdirectorio de github.io: los buscadores leen el de la
+  raíz del dominio).
+
+Lo que falta no está en el repositorio:
+
+1. **Search Console** (`search.google.com/search-console`): dar de alta la
+   propiedad por prefijo de URL, verificarla con la etiqueta `meta` y enviar
+   el sitemap. Es lo que hace que Google rastree en días en vez de en meses.
+2. **Enlaces entrantes**, que es lo que de verdad pesa. Poner la dirección en
+   ORCID (sección *Websites*), en el perfil de Google Scholar (*Homepage*), en
+   la ficha del Portal de la Ciencia de la UVa (campo *Web personal*, que hoy
+   apunta al GIB), en la del Portal de la Junta, en la página del GIB, en
+   LinkedIn y en la firma del correo.
+3. **La dirección**. `jgompil.github.io/Javier-Gomez-Pilar/` es un sitio de
+   proyecto: cuelga de un subdirectorio y comparte dominio con todo GitHub
+   Pages. Un dominio propio, o renombrar el repositorio a `jgompil.github.io`
+   para que sea página de usuario, da una dirección raíz, robots.txt propio y
+   bastante mejor señal.

@@ -1,0 +1,12 @@
+# Todo abierto: esta pagina existe para que la encuentren.
+#
+# Ojo: un sitio de proyecto de GitHub Pages cuelga de
+# jgompil.github.io/Javier-Gomez-Pilar/, y los buscadores leen el
+# robots.txt de la raiz del dominio, que es de GitHub. Este fichero
+# solo tendra efecto el dia que la pagina viva en su propio dominio o
+# como pagina de usuario. Mientras tanto no estorba, y el sitemap se
+# declara igualmente en Search Console.
+User-agent: *
+Allow: /
+
+Sitemap: https://jgompil.github.io/Javier-Gomez-Pilar/sitemap.xml

@@ -437,6 +437,10 @@
     if (state.filter === "q1" && pub.quartile !== "Q1") return false;
     if (state.filter === "d1" && !pub.top_decile) return false;
     if (state.filter === "first" && !isFirstAuthor(pub)) return false;
+    // El acceso abierto lo dice OpenAlex y solo de lo que tiene DOI:
+    // filtrar por el deja fuera lo que no ha podido comprobarse, que es
+    // lo honesto, porque "sin dato" no es "cerrado".
+    if (state.filter === "oa" && !pub.oa) return false;
     if (state.query) {
       const hay = `${pub.title} ${pub.journal} ${pub.authors}`.toLowerCase();
       if (!hay.includes(state.query)) return false;
@@ -533,10 +537,6 @@
     const cap = !state.expanded.pubs && !state.query && shown.length > limit;
     const visible = cap ? shown.slice(0, limit) : shown;
 
-    const pool = all.filter((pub) => (!state.kinds.size
-      || state.kinds.has(pub.kind || "journal"))
-      && (!state.year || pub.year === state.year)).length;
-
     const note = $("#year-note");
     if (note) {
       note.hidden = !state.year;
@@ -551,7 +551,10 @@
     }
     counter.textContent = t("pub.count")
       .replace("{n}", nf().format(visible.length))
-      .replace("{total}", nf().format(pool));
+      // El total es el de lo que queda tras filtrar, no el de la
+      // categoria entera: con "Q1" o "acceso abierto" puestos, "de 68"
+      // contaba articulos que la lista ya no estaba enseñando.
+      .replace("{total}", nf().format(shown.length));
 
     if (!shown.length) {
       host.innerHTML = `<p class="count">${esc(t("pub.none"))}</p>`;
@@ -681,6 +684,32 @@
     if (resto) partes.push(resto + (es ? (resto === 1 ? " mes" : " meses")
                                        : (resto === 1 ? " month" : " months")));
     return partes.join(es ? " y " : " and ");
+  };
+
+  /* Para una estancia los meses se cuentan con el dia, no por el mes
+     de entrada y el de salida: del 2 de agosto al 2 de diciembre son
+     cuatro meses, no cinco. */
+  const duracionDias = (desde, hasta) => {
+    const a = new Date(desde), b = new Date(hasta);
+    if (isNaN(a) || isNaN(b)) return "";
+    let m = (b.getFullYear() - a.getFullYear()) * 12
+          + (b.getMonth() - a.getMonth());
+    if (b.getDate() < a.getDate()) m -= 1;
+    if (m < 1) return "";
+    const es = state.lang === "es";
+    const anos = Math.floor(m / 12), resto = m % 12, partes = [];
+    if (anos) partes.push(anos + (es ? (anos === 1 ? " año" : " años")
+                                     : (anos === 1 ? " year" : " years")));
+    if (resto) partes.push(resto + (es ? (resto === 1 ? " mes" : " meses")
+                                       : (resto === 1 ? " month" : " months")));
+    return partes.join(es ? " y " : " and ");
+  };
+
+  const fechaCorta = (iso) => {
+    const d = new Date(iso);
+    if (isNaN(d)) return String(iso || "");
+    return d.toLocaleDateString(state.lang === "es" ? "es-ES" : "en-GB",
+                                { day: "numeric", month: "short", year: "numeric" });
   };
 
   /* En su propia web, su nombre dentro del equipo se marca igual que
@@ -1446,6 +1475,113 @@
 
   /* ── boot ────────────────────────────────────────────────── */
 
+  /* ── movilidad ───────────────────────────────────────────────
+     Una estancia no se mide en meses, se mide en lo que sigue
+     produciendo: la de Ottawa duro cuatro meses de 2017 y la
+     colaboracion con aquel grupo no ha parado desde entonces. La
+     cuenta de publicaciones conjuntas se saca de profile.json con el
+     apellido del anfitrion, de modo que se actualiza sola. */
+  function renderStays() {
+    const host = $("#stays-list");
+    if (!host) return;
+    const stays = (state.content.stays || {}).items || [];
+    const pubs = state.profile.publications || [];
+
+    host.innerHTML = stays.map((e) => {
+      const L = e[state.lang] || {};
+      const juntas = e.coauthor
+        ? pubs.filter((p) => String(p.authors || "").includes(e.coauthor))
+              .sort((a, b) => b.year - a.year || b.month - a.month)
+        : [];
+      const anos = juntas.length
+        ? `${juntas[juntas.length - 1].year}–${juntas[0].year}`
+        : "";
+
+      const lista = juntas.map((w) => `<li>`
+        + `<span class="w-title">${esc(w.title)}</span>`
+        + (/[.?!]$/.test(w.title) ? "" : ".")
+        + (w.journal ? ` <i>${esc(w.journal)}</i>` : "")
+        + (w.year ? `, ${esc(w.year)}` : "")
+        + (w.doi
+            ? `. <a href="https://doi.org/${esc(doiLimpio(w.doi))}" target="_blank"`
+              + ` rel="noopener">${esc(doiLimpio(w.doi))}</a>`
+            : "")
+        + `</li>`).join("");
+
+      const fechas = `${fechaCorta(e.start)} – ${fechaCorta(e.end)}`;
+      const plazo = duracionDias(e.start, e.end);
+
+      return `
+        <article class="project stay">
+          <p class="when"><span class="years">${esc(fechas)}</span>
+            ${plazo ? `<span class="nm">(${esc(plazo)})</span>` : ""}</p>
+          <h3>${esc(e.centre)}</h3>
+          <p class="funder">${esc(e.unit)} — ${esc(e.city)}, ${esc(L.country)}</p>
+          <p class="people"><b>${esc(t("stay.host"))}</b> <span class="nm">${esc(e.host)}</span></p>
+          <p class="meta">${esc(L.purpose)}${L.funder ? ` · ${esc(L.funder)}` : ""}</p>
+          <p class="about">${esc(L.what)}</p>
+          ${L.legacy ? `<p class="mine"><b>${esc(t("stay.legacy"))}</b> ${esc(L.legacy)}</p>` : ""}
+          ${juntas.length ? `<details class="proj-card">`
+            + `<summary>${esc(t("stay.joint").replace("{n}", juntas.length)
+                              .replace("{span}", anos))}</summary>`
+            + `<div class="proj-card__body"><div class="works"><ol>${lista}</ol></div></div>`
+            + `</details>` : ""}
+        </article>`;
+    }).join("");
+  }
+
+  /* ── simuladores ─────────────────────────────────────────────
+     Material docente propio, agrupado por el laboratorio al que
+     pertenece. Solo los que ya funcionan: los que el sitio anuncia
+     como proximos no se listan aqui, porque un enlace que no lleva a
+     ninguna parte vale menos que no estar. */
+  function renderSimulab() {
+    const host = $("#simulab-list");
+    if (!host) return;
+    const sim = state.content.simulab || {};
+    const base = (slug, file) => (sim.patron || "").replace("{sitio}", slug)
+      + `apps/${file}.html`;
+
+    host.innerHTML = (sim.labs || []).map((lab) => {
+      const L = lab[state.lang] || {};
+      return `
+        <section class="lab">
+          <h3><a href="${esc((sim.patron || "").replace("{sitio}", lab.slug))}"
+                 rel="noopener">${esc(L.name)}</a></h3>
+          <p class="lab-for">${esc(L.for)}</p>
+          <ul class="sims">
+            ${lab.apps.map((a) => {
+              const A = a[state.lang] || {};
+              return `<li>
+                <a href="${esc(base(lab.slug, a.file))}" rel="noopener">${esc(A.name)}</a>
+                <span>${esc(A.what)}</span>
+              </li>`;
+            }).join("")}
+          </ul>
+        </section>`;
+    }).join("");
+  }
+
+  /* ── divulgacion ─────────────────────────────────────────── */
+  function renderOutreach() {
+    const host = $("#outreach-list");
+    if (!host) return;
+    const items = (state.content.outreach || {}).items || [];
+    host.innerHTML = `<ul class="out-list">` + items.map((o) => {
+      const L = o[state.lang] || {};
+      const ano = String(o.date).slice(0, 4);
+      const tit = o.url
+        ? `<a href="${esc(o.url)}" rel="noopener">${esc(L.title)}</a>`
+        : esc(L.title);
+      return `<li>
+        <span class="out-year">${esc(ano)}</span>
+        <span class="out-kind">${esc(t("out." + o.kind))}</span>
+        <span class="out-body"><b>${tit}</b>
+          <span class="out-where">${esc([L.venue, o.org].filter(Boolean).join(" · "))}</span></span>
+      </li>`;
+    }).join("") + `</ul>`;
+  }
+
   function renderAll() {
     applyLang();
     renderEpigraph();
@@ -1461,6 +1597,9 @@
     renderPids();
     renderTeaching();
     renderRecognition();
+    renderStays();
+    renderSimulab();
+    renderOutreach();
   }
 
   async function boot() {

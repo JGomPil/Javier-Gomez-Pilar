@@ -203,7 +203,18 @@
    "pub.top10": "Entre el 10 % más citado de su campo y su año",
    "pub.top1": "Entre el 1 % más citado de su campo y su año",
    "m.oa": "En acceso abierto",
-   "m.sexenios": "Sexenios"
+   "m.sexenios": "Sexenios",
+   "proj.tab.stays": "Movilidad",
+   "stay.host": "Anfitrión",
+   "stay.legacy": "Lo que dejó.",
+   "stay.joint": "{n} publicaciones conjuntas con este grupo, {span}",
+   "teach.tab.res": "Simuladores",
+   "rec.tab.out": "Divulgación",
+   "out.talk": "Conferencia invitada",
+   "out.media": "Entrevista",
+   "out.fair": "Feria o jornada",
+   "out.video": "Vídeo",
+   "f.oa": "Acceso abierto"
   },
   "en": {
    "skip": "Skip to content",
@@ -401,7 +412,18 @@
    "pub.top10": "Among the 10% most cited in its field and year",
    "pub.top1": "Among the 1% most cited in its field and year",
    "m.oa": "Open access",
-   "m.sexenios": "Research periods"
+   "m.sexenios": "Research periods",
+   "proj.tab.stays": "Mobility",
+   "stay.host": "Host",
+   "stay.legacy": "What came of it.",
+   "stay.joint": "{n} joint publications with this group, {span}",
+   "teach.tab.res": "Simulators",
+   "rec.tab.out": "Outreach",
+   "out.talk": "Invited talk",
+   "out.media": "Interview",
+   "out.fair": "Fair or open day",
+   "out.video": "Video",
+   "f.oa": "Open access"
   }
  },
  "epigraph": {
@@ -1708,8 +1730,148 @@
   "patron": "https://uvadoc.uva.es/handle/{id}"
  },
  "simulab": {
-  "_readme": "Los simuladores web que Javier escribe para sus clases, en JGomPil/simulab. El repositorio se llamaba 'docencia' y al renombrarlo GitHub Pages dejo de servir la direccion vieja, asi que los enlaces de documentos anteriores a noviembre de 2026 estan rotos. Cada asignatura apunta a su apartado.",
-  "patron": "https://jgompil.github.io/simulab/{sitio}/"
+  "_readme": "Los simuladores web que Javier escribe para sus clases, en JGomPil/simulab. El repositorio se llamaba 'docencia' y al renombrarlo GitHub Pages dejo de servir la direccion vieja, asi que los enlaces de documentos anteriores a noviembre de 2026 estan rotos. Cada asignatura apunta a su apartado. En 'labs' van solo los simuladores que ya funcionan: los que el sitio marca como proximamente no se anuncian aqui.",
+  "patron": "https://jgompil.github.io/simulab/{sitio}/",
+  "labs": [
+   {
+    "slug": "radionav",
+    "es": {
+     "name": "RadioNav",
+     "for": "Radiodeterminación · Sistemas de Radionavegación"
+    },
+    "en": {
+     "name": "RadioNav",
+     "for": "Radiodetermination · Radionavigation Systems"
+    },
+    "apps": [
+     {
+      "file": "GNSSSim",
+      "es": {
+       "name": "GNSSSim",
+       "what": "Posicionamiento con GPS, GLONASS y Galileo: pseudodistancias, geometría de satélites y fuentes de error."
+      },
+      "en": {
+       "name": "GNSSSim",
+       "what": "Positioning with GPS, GLONASS and Galileo: pseudoranges, satellite geometry and error sources."
+      }
+     },
+     {
+      "file": "BeaconSim",
+      "es": {
+       "name": "BeaconSim",
+       "what": "Radiofaros VOR y DME: determinación del radial y la distancia a la estación, con la modulación y la demodulación de la señal."
+      },
+      "en": {
+       "name": "BeaconSim",
+       "what": "VOR and DME beacons: working out the radial and the distance to the station, with signal modulation and demodulation."
+      }
+     },
+     {
+      "file": "RadarSim",
+      "es": {
+       "name": "RadarSim",
+       "what": "Detección y localización de blancos: ecuación radar, alcance, resolución y efecto Doppler."
+      },
+      "en": {
+       "name": "RadarSim",
+       "what": "Target detection and location: the radar equation, range, resolution and the Doppler effect."
+      }
+     }
+    ]
+   },
+   {
+    "slug": "neurolab",
+    "es": {
+     "name": "NeuroLab",
+     "for": "Neurociencia Computacional · Neurociencia Avanzada"
+    },
+    "en": {
+     "name": "NeuroLab",
+     "for": "Computational Neuroscience · Advanced Neuroscience"
+    },
+    "apps": [
+     {
+      "file": "EEGSim",
+      "es": {
+       "name": "EEGSim",
+       "what": "Genera y explora señales EEG reales y sintéticas en distintos estados y condiciones experimentales."
+      },
+      "en": {
+       "name": "EEGSim",
+       "what": "Generates and explores real and synthetic EEG signals under different states and experimental conditions."
+      }
+     },
+     {
+      "file": "ERPSim",
+      "es": {
+       "name": "ERPSim",
+       "what": "Potenciales evocados: respuesta cerebral al estímulo y comparación de paradigmas."
+      },
+      "en": {
+       "name": "ERPSim",
+       "what": "Event-related potentials: the brain’s response to a stimulus and a comparison of paradigms."
+      }
+     },
+     {
+      "file": "GraphSim",
+      "es": {
+       "name": "GraphSim",
+       "what": "Organización funcional del cerebro vista como red compleja, con sus métricas de conectividad."
+      },
+      "en": {
+       "name": "GraphSim",
+       "what": "The brain’s functional organisation seen as a complex network, with its connectivity metrics."
+      }
+     },
+     {
+      "file": "SourceSim",
+      "es": {
+       "name": "SourceSim",
+       "what": "Localización de fuentes en EEG y MEG: del sensor al origen de la actividad."
+      },
+      "en": {
+       "name": "SourceSim",
+       "what": "Source localisation in EEG and MEG: from the sensor to the origin of the activity."
+      }
+     },
+     {
+      "file": "OptoGenSim",
+      "es": {
+       "name": "OptoGenSim",
+       "what": "Activación y modulación de circuitos neuronales mediante optogenética."
+      },
+      "en": {
+       "name": "OptoGenSim",
+       "what": "Activation and modulation of neural circuits through optogenetics."
+      }
+     }
+    ]
+   },
+   {
+    "slug": "datalab",
+    "es": {
+     "name": "DataLab",
+     "for": "Inteligencia Artificial y Datos Biomédicos · Inteligencia Artificial y Big Data"
+    },
+    "en": {
+     "name": "DataLab",
+     "for": "Artificial Intelligence and Biomedical Data · Artificial Intelligence and Big Data"
+    },
+    "apps": [
+     {
+      "file": "BioDataSim",
+      "es": {
+       "name": "BioDataSim",
+       "what": "Una matriz de expresión génica de verdad: distribuciones, comparación de grupos y estadística básica."
+      },
+      "en": {
+       "name": "BioDataSim",
+       "what": "A real gene-expression matrix: distributions, group comparison and basic statistics."
+      }
+     }
+    ]
+   }
+  ]
  },
  "degree_logos": {
   "_readme": "El logo del centro o la titulacion, en la cabecera de su grupo de asignaturas. Van como mascara, igual que los del hero: el PNG pone la silueta y el color lo pone el CSS, que es lo unico que funciona en los dos temas. La clave es el codigo de plan. La proporcion es ancho/alto, que la mascara no sabe deducir, y la escala corrige el tamano aparente: a la misma altura, un sello cuadrado pesa mucho menos que un rotulo apaisado.",
@@ -1825,6 +1987,203 @@
  "sexenios": {
   "_readme": "Sexenios de investigacion reconocidos por la CNEAI. No hay fuente automatica: se escriben a mano. \"span\" es el pie que sale debajo del numero; cuando se sepan los periodos exactos, ponerlos ahi (p. ej. \"2013-2018 y 2019-2024\").",
   "count": 2,
-  "span": ""
+  "span": "2014-2019 · 2020-2025"
+ },
+ "stays": {
+  "_readme": "Estancias de investigacion realizadas. Solo la de Ottawa: la ayuda de movilidad del CIBER-BBN de 2021 se concedio pero no llego a disfrutarse, asi que no figura. \"coauthor\" es el apellido del anfitrion y sirve para que la web cuente sola las publicaciones conjuntas en profile.json: la estancia no se mide en meses, se mide en lo que sigue produciendo.",
+  "items": [
+   {
+    "centre": "Institute of Mental Health Research, University of Ottawa",
+    "unit": "Mind, Brain Imaging and Neuroethics Research Unit",
+    "city": "Ottawa",
+    "host": "Georg Northoff",
+    "start": "2017-08-02",
+    "end": "2017-12-02",
+    "coauthor": "Northoff",
+    "es": {
+     "country": "Canadá",
+     "purpose": "Estancia predoctoral",
+     "funder": "Universidad de Valladolid · Erasmus+",
+     "what": "Procesado conjunto de EEG y resonancia magnética funcional, y detección y análisis de husos de sueño, en la unidad que dirige Georg Northoff.",
+     "legacy": "De aquellos cuatro meses salió un artículo en el primer cuartil, y la colaboración no se cerró con la estancia: sigue abierta y es hoy una de las líneas estables del grupo."
+    },
+    "en": {
+     "country": "Canada",
+     "purpose": "Predoctoral research stay",
+     "funder": "Universidad de Valladolid · Erasmus+",
+     "what": "Joint processing of EEG and functional MRI, and detection and analysis of sleep spindles, in the unit led by Georg Northoff.",
+     "legacy": "Those four months produced a first-quartile paper, and the collaboration did not end with the stay: it is still open and is now one of the group’s standing research lines."
+    }
+   }
+  ]
+ },
+ "outreach": {
+  "_readme": "Actividades de divulgacion del CVN, de la mas reciente a la mas antigua. \"kind\" es talk (conferencia invitada), media (entrevista), fair (feria o jornada de puertas abiertas) o video. Los enlaces a las piezas de prensa estan por encontrar: cuando aparezcan, van en \"url\".",
+  "items": [
+   {
+    "kind": "talk",
+    "date": "2022-10-01",
+    "org": "TEVA",
+    "scope": "nacional",
+    "es": {
+     "title": "El cerebro como red. Tecnología y Neurología",
+     "venue": "Reunión San Zoilo · MEET the Expert"
+    },
+    "en": {
+     "title": "The brain as a network: technology and neurology",
+     "venue": "San Zoilo Meeting · MEET the Expert"
+    }
+   },
+   {
+    "kind": "fair",
+    "date": "2021-02-10",
+    "org": "Universidad de Valladolid",
+    "es": {
+     "title": "Las ondas cerebrales, de la teoría a la práctica",
+     "venue": "Semana de la Ciencia 2021"
+    },
+    "en": {
+     "title": "Brain waves, from theory to practice",
+     "venue": "Science Week 2021"
+    }
+   },
+   {
+    "kind": "video",
+    "date": "2020-02-27",
+    "org": "Universidad de Valladolid",
+    "es": {
+     "title": "¿Qué se investiga en los proyectos europeos? El proyecto MIGRAINEE",
+     "venue": "Noche Europea de los Investigadores 2020"
+    },
+    "en": {
+     "title": "What is researched in European projects? The MIGRAINEE project",
+     "venue": "European Researchers’ Night 2020"
+    }
+   },
+   {
+    "kind": "media",
+    "date": "2019-11-19",
+    "org": "El Mundo",
+    "scope": "autonómica",
+    "es": {
+     "title": "Una mirada a la atención del autismo",
+     "venue": ""
+    },
+    "en": {
+     "title": "A look at autism care",
+     "venue": ""
+    }
+   },
+   {
+    "kind": "media",
+    "date": "2019-11-01",
+    "org": "El Confidencial · Tecnología",
+    "scope": "nacional",
+    "es": {
+     "title": "Por qué un coche autónomo preferirá atropellar antes a un pobre que a un rico",
+     "venue": ""
+    },
+    "en": {
+     "title": "Why a self-driving car would rather run over a poor person than a rich one",
+     "venue": ""
+    }
+   },
+   {
+    "kind": "media",
+    "date": "2019-09-17",
+    "org": "El Mundo",
+    "scope": "autonómica",
+    "es": {
+     "title": "El conductor de las decisiones más éticas",
+     "venue": ""
+    },
+    "en": {
+     "title": "The driver of the most ethical decisions",
+     "venue": ""
+    }
+   },
+   {
+    "kind": "media",
+    "date": "2019-09-07",
+    "org": "El País · Tecnología",
+    "scope": "nacional",
+    "es": {
+     "title": "Cómo tomarán decisiones morales los vehículos autónomos",
+     "venue": ""
+    },
+    "en": {
+     "title": "How autonomous vehicles will make moral decisions",
+     "venue": ""
+    }
+   },
+   {
+    "kind": "fair",
+    "date": "2019-05-24",
+    "org": "Museo de la Ciencia de Valladolid",
+    "es": {
+     "title": "Escribiendo con el cerebro",
+     "venue": "Jornada de puertas abiertas"
+    },
+    "en": {
+     "title": "Writing with the brain",
+     "venue": "Open day"
+    }
+   },
+   {
+    "kind": "talk",
+    "date": "2019-03-19",
+    "org": "Junta de Castilla y León",
+    "scope": "autonómica",
+    "es": {
+     "title": "El cerebro migrañoso, ¿también en red?",
+     "venue": "Semana sobre la Migraña"
+    },
+    "en": {
+     "title": "The migraine brain: a network too?",
+     "venue": "Migraine Week"
+    }
+   },
+   {
+    "kind": "media",
+    "date": "2019-03-12",
+    "org": "El Mundo",
+    "scope": "autonómica",
+    "es": {
+     "title": "Ondas cerebrales que envían tuits",
+     "venue": ""
+    },
+    "en": {
+     "title": "Brain waves that send tweets",
+     "venue": ""
+    }
+   },
+   {
+    "kind": "talk",
+    "date": "2018-09-19",
+    "org": "Instituto de Estudios de Ciencias de la Salud de Castilla y León",
+    "scope": "autonómica",
+    "es": {
+     "title": "El cerebro como red, ¿también el migrañoso?",
+     "venue": "10.º aniversario de la Unidad de Cefaleas"
+    },
+    "en": {
+     "title": "The brain as a network: the migraine brain too?",
+     "venue": "10th anniversary of the Headache Unit"
+    }
+   },
+   {
+    "kind": "fair",
+    "date": "2016-01-01",
+    "org": "Museo de la Ciencia de Valladolid",
+    "es": {
+     "title": "Manejo domótico con ondas cerebrales",
+     "venue": "Jornada de puertas abiertas"
+    },
+    "en": {
+     "title": "Home automation controlled by brain waves",
+     "venue": "Open day"
+    }
+   }
+  ]
  }
 }

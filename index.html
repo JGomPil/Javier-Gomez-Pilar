@@ -391,6 +391,7 @@
               <button type="button" data-filter="q1" aria-pressed="false" data-i18n="f.q1">Q1</button>
               <button type="button" data-filter="d1" aria-pressed="false" data-i18n="f.d1">Primer decil</button>
               <button type="button" data-filter="first" aria-pressed="false" data-i18n="f.first">Primer autor</button>
+              <button type="button" data-filter="oa" aria-pressed="false" data-i18n="f.oa">Acceso abierto</button>
             </div>
           </div>
           <div class="filter-row filter-row-end">
@@ -444,6 +445,7 @@
           <div class="tablist" role="tablist">
             <button type="button" role="tab" id="t-timeline" aria-controls="p-timeline" aria-selected="true" tabindex="0" data-i18n="proj.tab.timeline">Cronología</button>
             <button type="button" role="tab" id="t-plist" aria-controls="p-plist" aria-selected="false" tabindex="-1" data-i18n="proj.tab.list">Lista</button>
+            <button type="button" role="tab" id="t-stays" aria-controls="p-stays" aria-selected="false" tabindex="-1" data-i18n="proj.tab.stays">Movilidad</button>
           </div>
           <div role="tabpanel" id="p-timeline" aria-labelledby="t-timeline">
             <div id="chart-projects" data-chart class="chart-box huge"></div>
@@ -466,6 +468,9 @@
               </div>
             </div>
             <div id="projects-list" class="projects"></div>
+          </div>
+          <div role="tabpanel" id="p-stays" aria-labelledby="t-stays" hidden>
+            <div id="stays-list" class="projects stays"></div>
           </div>
         </div>
         <noscript><div class="static"><!-- prerender:projects -->
@@ -514,6 +519,7 @@
             <button type="button" role="tab" id="t-mentoring" aria-controls="p-mentoring" aria-selected="true" tabindex="0" data-i18n="teach.tab.mentoring">Mentorización</button>
             <button type="button" role="tab" id="t-courses" aria-controls="p-courses" aria-selected="false" tabindex="-1" data-i18n="teach.tab.courses">Asignaturas</button>
             <button type="button" role="tab" id="t-sup" aria-controls="p-sup" aria-selected="false" tabindex="-1" data-i18n="teach.tab.sup">Supervisión</button>
+            <button type="button" role="tab" id="t-res" aria-controls="p-res" aria-selected="false" tabindex="-1" data-i18n="teach.tab.res">Simuladores</button>
           </div>
           <div role="tabpanel" id="p-mentoring" aria-labelledby="t-mentoring">
             <article class="feature" id="atenea"></article>
@@ -525,6 +531,9 @@
           <div role="tabpanel" id="p-sup" aria-labelledby="t-sup" hidden>
             <div id="supervision" class="sup"></div>
             <div id="tfg-list" class="tfgs"></div>
+          </div>
+          <div role="tabpanel" id="p-res" aria-labelledby="t-res" hidden>
+            <div id="simulab-list" class="labs"></div>
           </div>
         </div>
       </div>
@@ -543,6 +552,7 @@
             <button type="button" role="tab" id="t-awards" aria-controls="p-awards" aria-selected="true" tabindex="0" data-i18n="rec.tab.awards">Premios</button>
             <button type="button" role="tab" id="t-service" aria-controls="p-service" aria-selected="false" tabindex="-1" data-i18n="rec.tab.service">Servicio y evaluación</button>
             <button type="button" role="tab" id="t-ip" aria-controls="p-ip" aria-selected="false" tabindex="-1" data-i18n="rec.tab.ip">Propiedad intelectual</button>
+            <button type="button" role="tab" id="t-out" aria-controls="p-out" aria-selected="false" tabindex="-1" data-i18n="rec.tab.out">Divulgación</button>
           </div>
           <div role="tabpanel" id="p-awards" aria-labelledby="t-awards">
             <ol id="awards-list" class="awards"></ol>
@@ -554,6 +564,9 @@
             <div id="patents"></div>
             <h3 class="sub" data-i18n="rec.ip.soft">Registros de software</h3>
             <ul id="ip-list" class="service"></ul>
+          </div>
+          <div role="tabpanel" id="p-out" aria-labelledby="t-out" hidden>
+            <div id="outreach-list" class="outreach"></div>
           </div>
         </div>
       </div>

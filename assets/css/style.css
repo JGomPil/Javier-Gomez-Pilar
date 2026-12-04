@@ -2188,3 +2188,55 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
     gap: 1.35rem 1rem;
   }
 }
+
+/* ── movilidad, simuladores y divulgación ─────────────────────── */
+
+/* La estancia usa la ficha de proyecto: mismo peso visual, porque en
+   la acreditación pertenecen al mismo bloque. Solo cambia la marca. */
+.project.stay { border-left-color: var(--accent); }
+
+/* Los simuladores van por laboratorio, que es como los encuentra el
+   alumno y como los cita el autoinforme. */
+.labs { display: flex; flex-direction: column; gap: 1.8rem; }
+.lab h3 { font-size: 1rem; margin: 0; letter-spacing: .01em; }
+.lab h3 a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.lab h3 a:hover { border-bottom-color: currentColor; }
+.lab-for {
+  margin: .2rem 0 .7rem; font: 500 .72rem/1.4 var(--data);
+  letter-spacing: .04em; color: var(--muted); text-transform: uppercase;
+}
+.sims { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.sims li {
+  display: grid; grid-template-columns: 9.5rem 1fr; gap: .2rem .9rem;
+  padding: .55rem 0; border-top: 1px solid var(--rule);
+  font-size: .855rem; color: var(--ink-soft); max-width: var(--measure);
+}
+.sims li a {
+  font: 500 .8rem/1.4 var(--data); color: var(--accent-ink);
+  text-decoration: none; border-bottom: 0;
+  /* En la celda de la rejilla el enlace se estiraba de lado a lado
+     y el subrayado quedaba colgando lejos del nombre. */
+  justify-self: start;
+}
+.sims li a:hover { text-decoration: underline; }
+
+.out-list { list-style: none; margin: 0; padding: 0; }
+.out-list li {
+  display: grid; grid-template-columns: 3.2rem 9.5rem 1fr; gap: .2rem .9rem;
+  padding: .7rem 0; border-top: 1px solid var(--rule);
+  font-size: .855rem; color: var(--ink-soft);
+}
+.out-year { font: 500 .78rem/1.6 var(--data); color: var(--muted); font-variant-numeric: tabular-nums; }
+.out-kind {
+  font: 500 .66rem/1.7 var(--data); letter-spacing: .07em;
+  text-transform: uppercase; color: var(--muted);
+}
+.out-body b { font-weight: 600; color: var(--ink); }
+.out-where { display: block; color: var(--muted); font-size: .8rem; margin-top: .15rem; }
+
+@media (max-width: 640px) {
+  .sims li { grid-template-columns: 1fr; }
+  .out-list li { grid-template-columns: 3.2rem 1fr; }
+  .out-kind { grid-column: 2; }
+  .out-body { grid-column: 2; }
+}

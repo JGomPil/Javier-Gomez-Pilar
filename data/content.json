@@ -462,21 +462,20 @@
     "title": "Identificación de las huellas neuropatológicas de la demencia mediante análisis dinámico de redes cerebrales",
     "note": "Contrato predoctoral asociado a la línea de M/EEG.",
     "summary": "Contrato predoctoral de la Junta de Castilla y León orientado a la caracterización de la demencia mediante el análisis dinámico de redes cerebrales. La hipótesis de partida es que el deterioro no se manifiesta únicamente en la topología promediada de la red funcional, sino en su variabilidad temporal: en el modo en que el grafo de conectividad se reconfigura a lo largo del registro. Se trabaja con señales de electroencefalografía y magnetoencefalografía en reposo y durante tarea cognitiva, sobre cohortes de deterioro cognitivo leve y enfermedad de Alzheimer, y se evalúa la capacidad discriminativa de las métricas dinámicas frente a sus equivalentes estáticas.",
-    "mine": "Propuse la línea, redacté la solicitud y dirijo el trabajo de investigación: formulación de las hipótesis, diseño del marco metodológico de grafos dinámicos, elección de las medidas de reconfiguración y supervisión del análisis estadístico. Asumo también la dirección de la tesis doctoral asociada y la formación del doctorando en procesado de M/EEG y teoría de redes complejas."
+    "mine": "Dirijo el trabajo de investigación. Propuse la línea y redacté la solicitud, y me ocupo de la formulación de las hipótesis, del diseño del marco metodológico de grafos dinámicos, de la elección de las medidas de reconfiguración y de la validación de los resultados, además de la supervisión diaria del trabajo experimental y de la difusión de los resultados en revistas y congresos."
    },
    "en": {
     "title": "Identifying the neuropathological signatures of dementia through dynamic brain-network analysis",
     "note": "Predoctoral contract attached to the M/EEG line.",
     "summary": "A pre-doctoral contract funded by the Regional Government of Castile and León, aimed at characterising dementia through dynamic brain-network analysis. The working hypothesis is that impairment shows not only in the averaged topology of the functional network but in its temporal variability: in how the connectivity graph reconfigures over the course of a recording. The work draws on electroencephalographic and magnetoencephalographic signals at rest and during cognitive tasks, in mild cognitive impairment and Alzheimer's disease cohorts, and assesses the discriminative power of dynamic metrics against their static counterparts.",
-    "mine": "I proposed the line, wrote the application and direct the research: formulating the hypotheses, designing the dynamic-graph methodological framework, choosing the reconfiguration measures and supervising the statistical analysis. I also supervise the doctoral thesis attached to the contract and the training of the PhD student in M/EEG processing and complex-network theory."
+    "mine": "I direct the research. I proposed the line and wrote the application, and I am responsible for formulating the hypotheses, designing the dynamic-graph methodological framework, choosing the reconfiguration measures and validating the results, as well as for the day-to-day supervision of the experimental work and the dissemination of its findings in journals and conferences."
    },
    "label": "Demencia JCyL",
    "scope": "autonomico",
    "amount": 113700,
    "amount_basis": "uva",
    "start": "2026-02-16",
-   "end": "2030-01-27",
-   "ip": "Javier Gómez Pilar"
+   "end": "2030-01-27"
   },
   {
    "acronym": "",

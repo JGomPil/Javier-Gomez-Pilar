@@ -1897,22 +1897,19 @@ h2[data-icon] {
 }
 .project .proj-card__body .mine { font-size: .875rem; line-height: 1.62; }
 /* Su nombre, alla donde salga: en el equipo, que son listas de hasta
-   treinta personas, y en la linea de quien dirige. Marcado como con
-   rotulador, que senala sin cambiar el color de la letra. */
+   treinta personas, y en la linea de quien dirige. Se marca como en la
+   lista de coautores —tinta plena sobre un parrafo gris, y negrita—,
+   sin recuadro ni subrayado: en una pagina que ya tiene etiquetas,
+   filetes y recuadros, una marca mas seria ruido. */
 .project .me {
   font-weight: 600;
   color: var(--ink);
-  box-shadow: inset 0 -.42em 0
-              color-mix(in oklab, var(--accent) 20%, transparent);
 }
 
-/* Y si el que dirige es el, la etiqueta IP / co-IP tambien se tine:
-   es el merito que primero mira quien evalua. */
+/* Y si quien dirige es el, la etiqueta IP / co-IP se tine del acento:
+   es el merito que primero mira quien evalua, y el color va en el
+   rotulo y no en el nombre, que en azul pareceria un enlace. */
 .project .people .who--me b { color: var(--accent-ink); }
-.project .people .who--me .me {
-  box-shadow: inset 0 -.46em 0
-              color-mix(in oklab, var(--accent) 28%, transparent);
-}
 
 /* Un nombre partido en dos renglones se lee como dos personas. */
 .project .team .nm { white-space: nowrap; }

@@ -5,7 +5,9 @@ Regenerate data/profile.json from public sources.
 Sources, all free and keyless:
   * GIB-UVa publication list  -> JCR article list + JIF quartile per article
   * OpenAlex                  -> citations, h-index, i10, citations per year
-  * ORCID                     -> cross-check of the most recent indexed work
+  * ORCID                     -> cross-check of the most recent indexed work,
+                                 and the peer reviews (count, journals, span)
+  * Crossref /journals/{issn} -> the name of each journal reviewed for
 
 Run locally with:  python3 scripts/update_data.py
 Runs weekly in CI: .github/workflows/update-data.yml
@@ -1222,6 +1224,32 @@ def orcid_revisiones() -> dict:
     }
 
 
+def revisiones_heredadas(revisiones: dict, anterior: dict | None) -> dict:
+    """Lo publicado manda cuando la vuelta de hoy no trae nada.
+
+    Dos averias distintas: que ORCID no conteste —y entonces no hay
+    revisiones— y que conteste pero Crossref no resuelva los ISSN, con
+    lo que habria revisiones pero ninguna revista con nombre. En los dos
+    casos se conserva lo que ya estaba, que no envejece: una revision
+    hecha no se deshace.
+    """
+    previas = ((anterior or {}).get("metrics") or {}).get("reviews") or {}
+    if not previas:
+        return revisiones
+    if not revisiones.get("count"):
+        print(f"  se conservan las {previas.get('count', '?')} revisiones "
+              f"ya publicadas.", flush=True)
+        return dict(previas)
+    if not revisiones.get("named"):
+        print("  Crossref no ha resuelto los ISSN; se conservan los "
+              "nombres de revista ya publicados.", flush=True)
+        revisiones = dict(revisiones)
+        revisiones["journals"] = previas.get("journals",
+                                             revisiones.get("venues", 0))
+        revisiones["named"] = previas.get("named", [])
+    return revisiones
+
+
 def crossref_revista(issn: str) -> str:
     """El nombre de una revista a partir de su ISSN. Sin nombre no hay
     entrada: los cuatro ISSN que Crossref no conoce son actas de congreso,
@@ -1343,9 +1371,17 @@ def main() -> int:
 
     print("Cross-checking ORCID ...", flush=True)
     orcid = orcid_latest()
-    revisiones = orcid_revisiones()
-    print(f"  {revisiones['count']} revisiones para "
-          f"{revisiones['journals']} revistas", flush=True)
+    # ORCID es una API ajena y el lunes puede no contestar. Que se caiga
+    # no puede costar la actualizacion entera: se queda vacio y mas
+    # abajo, cuando ya se ha leido lo publicado, se hereda.
+    try:
+        revisiones = orcid_revisiones()
+        print(f"  {revisiones['count']} revisiones para "
+              f"{revisiones['journals']} revistas", flush=True)
+    except Exception as fallo:                       # noqa: BLE001
+        revisiones = {}
+        print(f"  ORCID no ha dado las revisiones ({fallo}); "
+              f"se vera si hay algo que conservar.", flush=True)
     print(f"  {orcid['works']} works, latest {orcid['year']}", flush=True)
 
     print("Querying Web of Science (if a key is configured) ...", flush=True)
@@ -1418,6 +1454,8 @@ def main() -> int:
             wos = dict(heredado)
             print(f"  se conservan las cifras de WoS ya publicadas "
                   f"({heredado.get('as_of', 'sin fecha')}).", flush=True)
+
+    revisiones = revisiones_heredadas(revisiones, anterior)
 
     print("Reading funded projects from the UVa Portal ...", flush=True)
     portal = portal_projects()

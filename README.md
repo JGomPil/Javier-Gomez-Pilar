@@ -448,7 +448,9 @@ tiene un bloque `es` y un bloque `en`; si añades uno, añade los dos.
   revisiones no lleva texto con cifras: lleva `auto: "reviews"`, y la frase se
   escribe sola con lo que ORCID publica (`metrics.reviews` de `profile.json`).
   La cifra anterior venía de un certificado de Web of Science de 2022 y se
-  había quedado treinta revisiones corta; así no vuelve a pasar.
+  había quedado treinta revisiones corta; así no vuelve a pasar.  Se actualiza con todo lo demás, en
+  el cron de los lunes, y si ORCID o Crossref no contestan ese día se conserva
+  lo publicado en vez de vaciarlo: una revisión hecha no se deshace.
 - **`teaching_events`** — las jornadas y talleres para estudiantes que ha
   coordinado o impartido. Van debajo de los PID porque es de donde salen casi
   todos: el PID es el proyecto, esto es lo que el proyecto produjo.

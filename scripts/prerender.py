@@ -143,6 +143,86 @@ def proyectos(content: dict) -> str:
     )
 
 
+def texto_cv(content: dict, profile: dict, clave: str, clase: str) -> str:
+    """El resumen libre y los indicadores, con sus cifras puestas.
+
+    Son dos textos largos y es lo primero que se lee de la pagina: sin
+    esto, quien llegue sin JavaScript —o un robot de indexacion— se
+    encuentra dos pestañas vacias. Los marcadores entre llaves se
+    resuelven igual que en site.js; si alguno no se conoce, se deja tal
+    cual, que se vea.
+    """
+    parrafos = (content.get(clave) or {}).get("es") or []
+    if not parrafos:
+        return ""
+    datos = marcadores(content, profile)
+    salida = []
+    for p in parrafos:
+        texto = re.sub(r"\{(\w+)\}",
+                       lambda mt: datos.get(mt.group(1), mt.group(0)), p)
+        salida.append(f'<p class="{clase}">{esc(texto)}</p>')
+    return "\n        " + "\n        ".join(salida) + "\n        "
+
+
+def marcadores(content: dict, profile: dict) -> dict:
+    """Los mismos nombres que cifrasTexto() en site.js."""
+    m = profile["metrics"]
+    oa = m.get("openalex") or {}
+    wos = m.get("wos") or content.get("wos") or {}
+    rev = m.get("reviews") or {}
+    q = m.get("quartiles") or {}
+    kind = m.get("by_kind") or {}
+    jcr = m.get("jcr_articles") or 0
+    pct = lambda x: str(round(x / jcr * 100)) if jcr else "0"   # noqa: E731
+    con_oa = [p for p in profile["publications"] if p.get("oa") is not None]
+    proy = content.get("projects") or []
+    ambito = lambda e: sum(1 for x in proy if x.get("scope") == e)  # noqa: E731
+    meses = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+             "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+    fecha = "—"
+    if wos.get("as_of"):
+        a, me, d = wos["as_of"].split("-")
+        fecha = f"{int(d)} de {meses[int(me) - 1]} de {a}"
+    return {
+        "jcr": num_es(jcr),
+        "q1": num_es(q.get("Q1", 0)), "q1pct": pct(q.get("Q1", 0)),
+        "d1": num_es(q.get("D1", 0)), "d1pct": pct(q.get("D1", 0)),
+        "libros": num_es(kind.get("book", 0)),
+        "congint": num_es(kind.get("conf_int", 0)),
+        "congnac": num_es(kind.get("conf_nat", 0) + kind.get("conf_teach", 0)),
+        "congresos": num_es(kind.get("conf_int", 0) + kind.get("conf_nat", 0)
+                            + kind.get("conf_teach", 0)),
+        "woscitas": num_es(wos.get("citations", 0)),
+        "wosh": num_es(wos.get("h_index", 0)),
+        "wosfecha": fecha,
+        "oacitas": num_es(oa.get("citations", 0)),
+        "oah": num_es(oa.get("h_index", 0)),
+        "oai10": num_es(oa.get("i10_index", 0)),
+        "oapct": (str(round(sum(1 for p in con_oa if p.get("oa"))
+                            / len(con_oa) * 100)) if con_oa else "0"),
+        "paises": num_es(len(profile.get("countries") or [])),
+        "coautores": num_es((profile.get("collaboration") or {})
+                            .get("total_coauthors", 0)),
+        "tesis": num_es(len(content.get("theses") or [])),
+        "tfg": num_es(len(content.get("tfgs") or [])),
+        "proyectos": num_es(len(proy)),
+        "europeos": num_es(ambito("europeo")),
+        "nacionales": num_es(ambito("nacional")),
+        "autonomicos": num_es(ambito("autonomico")),
+        "sexenios": num_es((content.get("sexenios") or {}).get("count", 0)),
+        "sexeniospan": ((content.get("sexenios") or {}).get("span", "")
+                        .replace(" · ", " y ")),
+        "revisiones": num_es(rev.get("count", 0)),
+        "revistas": num_es(rev.get("journals", 0)),
+        "revdesde": str(rev.get("from", "")),
+        "revhasta": str(rev.get("to", "")),
+        "premios": num_es(len(profile.get("awards") or [])
+                          + len(content.get("awards_extra") or [])),
+        "software": num_es(len(content.get("ip") or [])),
+        "patentes": num_es(len(content.get("patents") or [])),
+    }
+
+
 def cifras(content: dict, profile: dict) -> dict:
     m = profile["metrics"]
     wos = m.get("wos") or content.get("wos") or {}
@@ -203,7 +283,11 @@ def main() -> int:
     profile = json.loads(PROFILE.read_text(encoding="utf-8"))
     antes = INDEX.read_text(encoding="utf-8")
 
-    texto = sustituye(antes, "lines", lineas(content))
+    texto = sustituye(antes, "summary",
+                      texto_cv(content, profile, "cv_summary", "sum-p"))
+    texto = sustituye(texto, "indicators",
+                      texto_cv(content, profile, "cv_indicators", "ind-p"))
+    texto = sustituye(texto, "lines", lineas(content))
     texto = sustituye(texto, "d1", primer_decil(content, profile))
     texto = sustituye(texto, "projects", proyectos(content))
     texto = textos_ui(texto, content["ui"]["es"])

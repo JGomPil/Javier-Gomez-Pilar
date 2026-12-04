@@ -256,7 +256,15 @@
    "cv.pick.one": "Elegir uno a uno",
    "rec.memb": "Pertenencia a centros y academias",
    "memb.since": "desde {y}",
-   "cv.pick.memb": "Pertenencia a centros y academias"
+   "cv.pick.memb": "Pertenencia a centros y academias",
+   "research.tab.sum": "Resumen",
+   "research.tab.ind": "Indicadores",
+   "research.tab.lines": "Líneas",
+   "research.h2": "Investigación",
+   "sum.h": "Resumen libre del currículum",
+   "ind.h": "Indicadores generales de calidad de la producción científica",
+   "cv.pick.summary": "Resumen del currículum",
+   "cv.pick.indic": "Indicadores de calidad"
   },
   "en": {
    "skip": "Skip to content",
@@ -507,7 +515,15 @@
    "cv.pick.one": "Pick them one by one",
    "rec.memb": "Memberships",
    "memb.since": "since {y}",
-   "cv.pick.memb": "Memberships"
+   "cv.pick.memb": "Memberships",
+   "research.tab.sum": "Summary",
+   "research.tab.ind": "Indicators",
+   "research.tab.lines": "Lines",
+   "research.h2": "Research",
+   "sum.h": "Free-form CV summary",
+   "ind.h": "General quality indicators of the research output",
+   "cv.pick.summary": "CV summary",
+   "cv.pick.indic": "Quality indicators"
   }
  },
  "epigraph": {
@@ -2561,6 +2577,19 @@
     }
    },
    {
+    "since": 0,
+    "org": "Instituto de Investigación Biomédica de Valladolid (IBioVall)",
+    "url": "https://www.ibiovall.es/nuestros-profesionales/bioingenieria-inteligencia-artificial/",
+    "es": {
+     "role": "Investigador",
+     "note": "Por el Grupo de Ingeniería Biomédica, grupo BIIA03 del área de Bioingeniería e Inteligencia Artificial"
+    },
+    "en": {
+     "role": "Researcher",
+     "note": "Through the Biomedical Engineering Group, group BIIA03 of the Bioengineering and Artificial Intelligence area"
+    }
+   },
+   {
     "since": 2013,
     "org": "Grupo de Ingeniería Biomédica (GIB), Universidad de Valladolid",
     "url": "https://gib.tel.uva.es/",
@@ -2621,6 +2650,39 @@
      "note": "Organiser of CASEIB, on whose committees he has served"
     }
    }
+  ]
+ },
+ "cv_summary": {
+  "_readme": "El \"Resumen libre del curriculum\" y los \"Indicadores generales de calidad de la produccion cientifica\" que piden el CVN y la acreditacion. Las cifras no se escriben: van entre llaves y las rellena site.js con los datos de profile.json y content.json, que es justo lo que al CVN le pasaba —decia 64 articulos y 1892 citas cuando ya eran otros—. Los marcadores estan listados en la funcion cifrasTexto() de assets/js/site.js.",
+  "es": [
+   "Soy Profesor Contratado Doctor en la Universidad de Valladolid y miembro ordinario del Grupo de Ingeniería Biomédica. Me titulé como Ingeniero de Telecomunicación en 2012 y como doctor en 2018, con mención internacional y por compendio de publicaciones; la tesis obtuvo el Premio Extraordinario de Doctorado de la UVa, el Premio Enrique Fuentes Quintana de FUNCAS y el premio del Comité Español de Automática en Bioingeniería.",
+   "Mi investigación trata la actividad cerebral como un sistema dinámico en red. La hipótesis que recorre todo lo que hago es que la enfermedad neurológica y psiquiátrica no se ve tanto en la topología promediada de la red funcional como en su variabilidad temporal: en cómo el grafo de conectividad se reconfigura mientras se registra. De ahí salen tres líneas —dinámica de redes funcionales, fenotipado de la apnea del sueño e interfaces cerebro-ordenador— que comparten método: medir cómo cambia una red, no cómo es en promedio.",
+   "Una estancia de cuatro meses en el Institute of Mental Health Research de la Universidad de Ottawa abrió la colaboración con Georg Northoff, de cuya unidad soy miembro desde 2017 y que sigue viva: es hoy una de las líneas estables del grupo. A esa red se han sumado colaboraciones clínicas nacionales —el ICICOR, bioCRITIC, SUCEDE y la Unidad de Cefaleas del Hospital Clínico de Valladolid— y la adscripción al CIBER-BBN. Mis publicaciones están firmadas con instituciones de {paises} países y {coautores} coautores distintos.",
+   "De ese trabajo han salido {jcr} artículos en revistas JCR, {q1} de ellos en el primer cuartil y {d1} en el primer decil, además de {libros} libros y capítulos y {congresos} comunicaciones a congresos. La transferencia ha tomado forma de una patente internacional, {software} registros de software y un contrato del artículo 83 de la LOU con una empresa del sector. Dirijo {tesis} tesis doctorales en curso.",
+   "A medio plazo quiero llevar las métricas dinámicas de red desde el laboratorio hasta la cabecera del paciente: convertirlas en marcadores reproducibles, medidos con el equipamiento que ya hay en los hospitales, validados en cohortes multicéntricas y acompañados de la interpretabilidad que hace falta para que un clínico pueda apoyarse en ellos. Esa es la condición para que una medida automática llegue a aceptarse como variable de resultado en un ensayo."
+  ],
+  "en": [
+   "I am a tenure-track Associate Professor (Profesor Contratado Doctor) at the University of Valladolid and a full member of its Biomedical Engineering Group. I qualified as a Telecommunications Engineer in 2012 and took my doctorate in 2018, with an international mention and as a compendium of publications; the thesis won the University's Extraordinary Doctorate Prize, the FUNCAS Enrique Fuentes Quintana Prize and the Spanish Automation Committee's prize in Bioengineering.",
+   "My research treats brain activity as a dynamic network. The hypothesis running through all of it is that neurological and psychiatric disease shows up less in the averaged topology of the functional network than in its temporal variability: in how the connectivity graph reconfigures itself over the course of a recording. Three lines follow from that —functional network dynamics, sleep apnoea phenotyping and brain-computer interfaces— and they share a method: measuring how a network changes rather than how it looks on average.",
+   "A four-month stay at the Institute of Mental Health Research of the University of Ottawa opened the collaboration with Georg Northoff, whose unit I have belonged to since 2017 and which is still alive: it is now one of the group's standing lines. Clinical collaborations in Spain have joined it —ICICOR, bioCRITIC, SUCEDE and the Headache Unit of the Hospital Clínico de Valladolid— along with affiliation to CIBER-BBN. My papers are signed with institutions from {paises} countries and {coautores} distinct co-authors.",
+   "That work has produced {jcr} papers in JCR-indexed journals, {q1} of them in the first quartile and {d1} in the first decile, besides {libros} books and book chapters and {congresos} conference contributions. Knowledge transfer has taken the form of an international patent, {software} software records and an Article 83 contract with a company in the field. I currently supervise {tesis} doctoral theses.",
+   "In the medium term I want to carry dynamic network metrics from the laboratory to the bedside: to turn them into reproducible markers, measured with the equipment hospitals already own, validated on multicentre cohorts and carrying the interpretability a clinician needs in order to rely on them. That is the condition for an automatic measure to be accepted as an outcome variable in a trial."
+  ]
+ },
+ "cv_indicators": {
+  "es": [
+   "Dos sexenios de investigación reconocidos por la CNEAI, correspondientes a los periodos {sexeniospan}.",
+   "{jcr} artículos en revistas indexadas en el Journal Citation Reports. El {q1pct}% está en el primer cuartil ({q1} de {jcr}) y el {d1pct}% en el primer decil ({d1} de {jcr}). A ellos se suman {libros} libros y capítulos de libro y {congresos} comunicaciones a congresos, {congint} internacionales y {congnac} nacionales.",
+   "{woscitas} citas e índice h de {wosh} según Web of Science, a fecha de {wosfecha}. Las mismas publicaciones acumulan {oacitas} citas, índice h de {oah} e índice i10 de {oai10} en OpenAlex, que indexa más fuentes. El {oapct}% de los artículos con DOI está en acceso abierto.",
+   "{tesis} tesis doctorales en dirección y {tfg} trabajos de fin de grado, de fin de máster y prácticas tuteladas. Participación en {proyectos} proyectos de investigación de convocatoria competitiva: {europeos} internacionales —uno de ellos como co-IP—, {nacionales} nacionales y {autonomicos} autonómicos.",
+   "{revisiones} revisiones para {revistas} revistas internacionales entre {revdesde} y {revhasta}, registradas en ORCID, además de la edición de dos números especiales y la evaluación de proyectos y de profesorado para agencias de España, Suiza, Serbia y Canadá. {premios} premios y distinciones, una patente internacional y {software} registros de propiedad intelectual."
+  ],
+  "en": [
+   "Two six-year research assessment periods (sexenios) recognised by CNEAI, covering {sexeniospan}.",
+   "{jcr} papers in journals indexed in the Journal Citation Reports. {q1pct}% are in the first quartile ({q1} of {jcr}) and {d1pct}% in the first decile ({d1} of {jcr}). Add to those {libros} books and book chapters and {congresos} conference contributions, {congint} international and {congnac} national.",
+   "{woscitas} citations and an h-index of {wosh} in Web of Science as of {wosfecha}. The same publications hold {oacitas} citations, an h-index of {oah} and an i10 index of {oai10} in OpenAlex, which indexes more sources. {oapct}% of the papers with a DOI are open access.",
+   "{tesis} doctoral theses under supervision and {tfg} final-year projects, master's theses and supervised placements. Participation in {proyectos} competitively funded research projects: {europeos} international —one as co-PI—, {nacionales} national and {autonomicos} regional.",
+   "{revisiones} reviews for {revistas} international journals between {revdesde} and {revhasta}, recorded in ORCID, plus two guest-edited special issues and the evaluation of projects and academic staff for agencies in Spain, Switzerland, Serbia and Canada. {premios} awards and distinctions, one international patent and {software} intellectual property records."
   ]
  }
 }

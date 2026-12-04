@@ -2487,3 +2487,24 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
 .cv-bar .go:hover { filter: brightness(1.08); }
 .cv-bar .go:disabled { opacity: .65; cursor: default; }
 .memb-note { display: block; font-style: normal; font-size: .8rem; color: var(--muted); margin-top: .12rem; }
+
+/* El resumen libre y los indicadores: texto corrido, en medida de
+   lectura, que es lo que piden estos dos apartados del CVN. */
+.sum-p { max-width: var(--measure); margin: 0 0 .9rem; }
+.ind { counter-reset: ind; display: grid; gap: .75rem; max-width: var(--measure); }
+.ind-p {
+  margin: 0;
+  padding-left: 2.1rem;
+  position: relative;
+}
+.ind-p::before {
+  counter-increment: ind;
+  content: counter(ind, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: .12rem;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: .78rem;
+  color: var(--accent);
+  font-weight: 600;
+}

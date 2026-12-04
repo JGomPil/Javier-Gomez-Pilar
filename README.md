@@ -467,6 +467,15 @@ tiene un bloque `es` y un bloque `en`; si añades uno, añade los dos.
   pedirlo se abre un checklist, y las secciones están declaradas una sola vez
   en `CV_PIEZAS`, que es con lo que se dibuja el diálogo y con lo que se compone
   el documento, de modo que no pueden descuadrarse.
+- **`cv_summary`** y **`cv_indicators`** — el «Resumen libre del currículum» y
+  los «Indicadores generales de calidad de la producción científica», los dos
+  apartados con los que abre un CVN. Abren también la sección de Investigación,
+  en sus pestañas, y el dosier. **Las cifras no se escriben**: van entre llaves
+  —`{jcr}`, `{q1}`, `{woscitas}`, `{revisiones}`…— y las rellenan `site.js`,
+  `pdf.js` y `prerender.py` con los datos de los dos JSON. Es la lección del
+  CVN, que seguía diciendo 64 artículos y 1892 citas cuando ya eran otros. Los
+  nombres están en `cifrasTexto()`; si un marcador no se conoce, se deja la
+  llave a la vista, que es mejor que un número inventado.
 - **`memberships`** — a qué pertenece: centros, redes, unidades y academias.
   No es lo mismo que `service`, donde está lo que hace para otros (asesorar,
   editar, revisar); aquí, a qué pertenece. Las dos entradas que vivían en

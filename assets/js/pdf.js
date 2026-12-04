@@ -444,9 +444,94 @@
 
   /* ── 01 investigación ────────────────────────────────────── */
 
+  /* Las mismas cifras que rellenan el resumen en la web. Se calculan
+     aqui tambien porque el PDF se compone sin pasar por la pagina. */
+  function cifrasTexto() {
+    const p = ctx.profile;
+    const c = ctx.content;
+    const m = p.metrics || {};
+    const oa = m.openalex || {};
+    const wos = m.wos || c.wos || {};
+    const rev = m.reviews || {};
+    const q = m.quartiles || {};
+    const kind = m.by_kind || {};
+    const jcr = m.jcr_articles || 0;
+    const pct = (x) => (jcr ? String(Math.round((x / jcr) * 100)) : "0");
+    const conOa = p.publications.filter((x) => x.oa !== undefined);
+    const proy = c.projects || [];
+    const ambito = (e) => proy.filter((x) => x.scope === e).length;
+    const n = (v) => nf().format(v);
+    return {
+      jcr: n(jcr), q1: n(q.Q1 || 0), q1pct: pct(q.Q1 || 0),
+      d1: n(q.D1 || 0), d1pct: pct(q.D1 || 0),
+      libros: n(kind.book || 0), congint: n(kind.conf_int || 0),
+      congnac: n((kind.conf_nat || 0) + (kind.conf_teach || 0)),
+      congresos: n((kind.conf_int || 0) + (kind.conf_nat || 0)
+                   + (kind.conf_teach || 0)),
+      woscitas: n(wos.citations || 0), wosh: n(wos.h_index || 0),
+      wosfecha: wos.as_of ? fechaLarga(wos.as_of) : "—",
+      oacitas: n(oa.citations || 0), oah: n(oa.h_index || 0),
+      oai10: n(oa.i10_index || 0),
+      oapct: conOa.length
+        ? String(Math.round((conOa.filter((x) => x.oa).length
+            / conOa.length) * 100))
+        : "0",
+      paises: n((p.countries || []).length),
+      coautores: n((p.collaboration || {}).total_coauthors || 0),
+      tesis: n((c.theses || []).length), tfg: n((c.tfgs || []).length),
+      proyectos: n(proy.length), europeos: n(ambito("europeo")),
+      nacionales: n(ambito("nacional")),
+      autonomicos: n(ambito("autonomico")),
+      sexenios: n((c.sexenios || {}).count || 0),
+      sexeniospan: ((c.sexenios || {}).span || "").replace(/\s*·\s*/, " y "),
+      revisiones: n(rev.count || 0), revistas: n(rev.journals || 0),
+      revdesde: String(rev.from || ""), revhasta: String(rev.to || ""),
+      premios: n((p.awards || []).length + (c.awards_extra || []).length),
+      software: n((c.ip || []).length), patentes: n((c.patents || []).length),
+    };
+  }
+
+  const conCifras = (texto, cifras) => String(texto)
+    .replace(/\{(\w+)\}/g, (todo, clave) => (clave in cifras
+      ? cifras[clave] : todo));
+
+  /* El resumen libre y los indicadores: los dos apartados con los que
+     abre un CV de acreditacion, y con los que abre el dosier. */
+  function resumenLibre() {
+    const parrafos = (ctx.content.cv_summary || {})[ctx.lang];
+    if (!parrafos || !parrafos.length) return [];
+    const cifras = cifrasTexto();
+    return [
+      barra(t("sum.h"), null, { color: AZUL, fondo: AZUL_BG }),
+      ...parrafos.map((x) => ({ text: conCifras(x, cifras), style: "cuerpo",
+                                margin: [0, 0, 0, 6] })),
+    ];
+  }
+
+  function indicadores() {
+    const parrafos = (ctx.content.cv_indicators || {})[ctx.lang];
+    if (!parrafos || !parrafos.length) return [];
+    const cifras = cifrasTexto();
+    return [
+      barra(t("ind.h"), null),
+      ...parrafos.map((x, i) => ({
+        unbreakable: true,
+        margin: [0, 0, 0, 5],
+        columns: [
+          { text: dos(i + 1), width: 22, color: NARANJA_CLARO, bold: true,
+            fontSize: 8.4 },
+          { text: conCifras(x, cifras), style: "cuerpo" },
+        ],
+      })),
+    ];
+  }
+
   function investigacion() {
-    const bloques = [cabecera(1, "sec-inv", t("research.h"), null)];
+    const bloques = [cabecera(1, "sec-inv", t("research.h2"), null)];
     bloques.push({ text: t("research.lede"), style: "lede" });
+    bloques.push(...resumenLibre());
+    bloques.push(...indicadores());
+    bloques.push(barra(t("research.h"), (ctx.content.lines || []).length));
 
     ctx.content.lines.forEach((linea, i) => {
       const L = linea[ctx.lang];
@@ -1157,6 +1242,8 @@
      otro. "on" es lo que viene marcado de serie: lo que un CV de dos
      paginas lleva siempre. */
   const CV_PIEZAS = [
+    ["summary", "cv.pick.summary", true],
+    ["indic", "cv.pick.indic", false],
     ["metrics", "cv.pick.metrics", true],
     ["lines", "cv.pick.lines", true],
     ["pubs", "cv.pick.pubs", true],
@@ -1355,7 +1442,9 @@
     // Sin seleccion, el curriculum de siempre.
     const sel = { ...cvPorDefecto(), ...(seleccion || {}) };
     const bloques = [identidad(img, t("pdf.kicker.cv"))];
-    if (sel.metrics) bloques.push(cifras());
+    if (hay(sel, "metrics")) bloques.push(cifras());
+    if (hay(sel, "summary")) bloques.push(...resumenLibre());
+    if (hay(sel, "indic")) bloques.push(...indicadores());
 
     // Las tres lineas de investigacion, en un renglon
     const lineas = sel.lines
@@ -1582,6 +1671,10 @@
     const divulga = ((ctx.content.outreach || {}).items || []);
 
     return [
+      { clave: "summary", titulo: t("cv.pick.summary"), suelto: true,
+        on: porDefecto.summary },
+      { clave: "indic", titulo: t("cv.pick.indic"), suelto: true,
+        on: porDefecto.indic },
       { clave: "metrics", titulo: t("cv.pick.metrics"), suelto: true,
         on: porDefecto.metrics },
       { clave: "lines", titulo: t("cv.pick.lines"), suelto: true,

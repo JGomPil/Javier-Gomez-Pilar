@@ -1630,6 +1630,81 @@
     });
   }
 
+  /* ── el resumen y los indicadores ────────────────────────── */
+
+  /* Las cifras de estos dos textos no se escriben a mano: en el JSON
+     van entre llaves y aqui se rellenan con lo que digan los datos.
+     Es la leccion del CVN, que seguia diciendo 64 articulos y 1892
+     citas cuando ya eran otros. Si un marcador no se conoce, se deja
+     como esta: mejor una llave a la vista que un numero inventado. */
+  function cifrasTexto() {
+    const p = state.profile;
+    const c = state.content;
+    const m = p.metrics || {};
+    const oa = m.openalex || {};
+    const wos = m.wos || c.wos || {};
+    const rev = m.reviews || {};
+    const q = m.quartiles || {};
+    const kind = m.by_kind || {};
+    const jcr = m.jcr_articles || 0;
+    const pct = (n) => (jcr ? Math.round((n / jcr) * 100) : 0);
+    const conOa = p.publications.filter((x) => x.oa !== undefined);
+    const proy = c.projects || [];
+    const ambito = (s) => proy.filter((x) => x.scope === s).length;
+    const n = (v) => nf().format(v);
+
+    return {
+      jcr: n(jcr),
+      q1: n(q.Q1 || 0), q1pct: String(pct(q.Q1 || 0)),
+      d1: n(q.D1 || 0), d1pct: String(pct(q.D1 || 0)),
+      libros: n(kind.book || 0),
+      congint: n(kind.conf_int || 0),
+      congnac: n((kind.conf_nat || 0) + (kind.conf_teach || 0)),
+      congresos: n((kind.conf_int || 0) + (kind.conf_nat || 0)
+                   + (kind.conf_teach || 0)),
+      woscitas: n(wos.citations || 0), wosh: n(wos.h_index || 0),
+      wosfecha: fechaLarga(wos.as_of) || "—",
+      oacitas: n(oa.citations || 0), oah: n(oa.h_index || 0),
+      oai10: n(oa.i10_index || 0),
+      oapct: String(conOa.length
+        ? Math.round((conOa.filter((x) => x.oa).length / conOa.length) * 100)
+        : 0),
+      paises: n((p.countries || []).length),
+      coautores: n((p.collaboration || {}).total_coauthors || 0),
+      tesis: n((c.theses || []).length),
+      tfg: n((c.tfgs || []).length),
+      proyectos: n(proy.length),
+      europeos: n(ambito("europeo")),
+      nacionales: n(ambito("nacional")),
+      autonomicos: n(ambito("autonomico")),
+      sexenios: n((c.sexenios || {}).count || 0),
+      sexeniospan: ((c.sexenios || {}).span || "").replace(/\s*·\s*/, " y "),
+      revisiones: n(rev.count || 0), revistas: n(rev.journals || 0),
+      revdesde: String(rev.from || ""), revhasta: String(rev.to || ""),
+      premios: n((p.awards || []).length + (c.awards_extra || []).length),
+      software: n((c.ip || []).length),
+      patentes: n((c.patents || []).length),
+    };
+  }
+
+  const conCifras = (texto, cifras) => String(texto)
+    .replace(/\{(\w+)\}/g, (todo, clave) => (clave in cifras
+      ? cifras[clave] : todo));
+
+  function renderResumen() {
+    const cifras = cifrasTexto();
+    const pon = (sel, parrafos, clase) => {
+      const host = $(sel);
+      if (!host || !parrafos) return;
+      host.innerHTML = parrafos
+        .map((x) => `<p class="${clase}">${esc(conCifras(x, cifras))}</p>`)
+        .join("");
+    };
+    pon("#cv-summary", (state.content.cv_summary || {})[state.lang], "sum-p");
+    pon("#cv-indicators", (state.content.cv_indicators || {})[state.lang],
+        "ind-p");
+  }
+
   /* ── la tarjeta de contacto ──────────────────────────────── */
 
   /* El .vcf es un fichero de verdad (tarjeta.vcf, en la raiz, que
@@ -1778,6 +1853,7 @@
     renderAtenea();
     renderTeachingFigures();
     renderPids();
+    renderResumen();
     renderTeaching();
     renderTeachingEvents();
     renderTeachingAbroad();

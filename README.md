@@ -186,6 +186,28 @@ Sobre los importes: los que vienen del CVN son el total del proyecto y los que
 solo conoce el Portal son la parte de la UVa. La web lo dice al lado de la
 cifra («aportación UVa»), porque mezclar ambos sin avisar engañaría.
 
+### Cómo se cuenta cada proyecto
+
+La ficha de proyecto sigue, adaptado a una web, el guion de la «explicación
+narrativa de la aportación» de los CV abreviados de la ANECA (CVA). Allí cada
+proyecto declara naturaleza y convocatoria, duración, figura de participación,
+carácter del consorcio, encaje con la línea propia, responsabilidad concreta y
+producción resultante con DOI. Aquí se reparte en dos planos:
+
+- **A la vista, los datos**: financiador, referencia, IP o co-IP, **figura de
+  participación**, importe, periodo **con su duración**, equipo y enlaces. Un
+  PDF repite esos datos dentro del texto; una web no tiene por qué.
+- **Plegado, el relato**: resumen (convocatoria, consorcio con nombres de las
+  instituciones y de los investigadores internacionales, y objeto científico),
+  aportación propia (figura y etapa, encaje con la línea, tareas de las que se
+  responsabilizó) y las publicaciones.
+
+La figura de participación no se escribe a mano: sale de en qué lista del
+Portal aparece él, equipo de investigación o equipo de trabajo. La duración se
+calcula de `start` y `end`. Y `site` enlaza la web del proyecto en el grupo
+cuando existe; solo están las verificadas, porque un enlace muerto en un CV
+cuesta caro.
+
 ### Las publicaciones de cada proyecto
 
 Una acreditación pregunta qué ha producido cada proyecto, así que cada uno
@@ -264,7 +286,14 @@ tiene un bloque `es` y un bloque `en`; si añades uno, añade los dos.
   entonces la línea de personas se rotula «Director» y no «IP».
 
   `grants` lista códigos de ayuda adicionales con los que buscar las
-  publicaciones del proyecto, cuando no basta con `ref`.
+  publicaciones del proyecto, cuando no basta con `ref`. `site` es la web del
+  proyecto en gib.uva.es, si la tiene.
+
+  `summary` y `mine` son los dos textos plegados, en registro técnico y de unas
+  110 y 95 palabras. No repiten el título ni los datos que ya están a la vista;
+  el resumen abre por la convocatoria y el consorcio, y la aportación por la
+  figura y la etapa. Nada de paquetes de trabajo numerados mientras no haya
+  memoria del proyecto a mano: lo que no consta, no se escribe.
 - **`teaching`** — asignaturas.
 - **`theses`** — tesis en dirección. No incluyas números de expediente.
 - **`tfgs`** — Trabajos de Fin de Grado y de Máster dirigidos, sacados de los

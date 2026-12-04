@@ -627,6 +627,26 @@
       { day: "numeric", month: "long", year: "numeric" }).format(d);
   };
 
+  /* Un CV de acreditacion da siempre la duracion junto a las fechas,
+     porque es lo que mide la implicacion en el proyecto. Aqui se
+     calcula: dos fechas exactas ya la contienen. */
+  const duracion = (desde, hasta) => {
+    const a = /^(\d{4})-(\d{2})/.exec(String(desde || ""));
+    const b = /^(\d{4})-(\d{2})/.exec(String(hasta || ""));
+    if (!a || !b) return "";
+    const meses = (Number(b[1]) - Number(a[1])) * 12
+                + (Number(b[2]) - Number(a[2])) + 1;
+    if (meses < 1) return "";
+    const es = state.lang === "es";
+    const partes = [];
+    const anos = Math.floor(meses / 12), resto = meses % 12;
+    if (anos) partes.push(anos + (es ? (anos === 1 ? " año" : " años")
+                                     : (anos === 1 ? " year" : " years")));
+    if (resto) partes.push(resto + (es ? (resto === 1 ? " mes" : " meses")
+                                       : (resto === 1 ? " month" : " months")));
+    return partes.join(es ? " y " : " and ");
+  };
+
   /* En su propia web, su nombre dentro del equipo se marca igual que
      en la lista de coautores: es lo primero que se busca al abrir la
      ficha de un proyecto que dirige otra persona. */
@@ -717,9 +737,13 @@
       const P = p[state.lang];
       // El Portal marca "Vigente"; si no ha hablado, se deduce del año.
       const vivo = p.live !== undefined ? p.live : Number(p.to) >= ahora;
-      const pi = roleLabel[p.role]
-        ? `<span class="pi">${esc(roleLabel[p.role])}</span>`
-        : "";
+      // Que figura tuvo en cada proyecto es dato de acreditacion. Para
+      // quien no lo dirige, la da el Portal: en que lista esta.
+      const figura = roleLabel[p.role]
+        || ((p.team || []).some(esMio) ? t("pr.role.team")
+          : (p.team_work || []).some(esMio) ? t("pr.role.work")
+          : "");
+      const pi = figura ? `<span class="pi">${esc(figura)}</span>` : "";
       // Dirigir un proyecto es el merito que primero se mira, asi que
       // cuando el IP o el co-IP es el, el nombre va marcado y la
       // etiqueta tambien: no basta con que figure.
@@ -745,16 +769,24 @@
         p.ref ? `<span class="ref">${esc(p.ref)}</span>` : "",
         p.url ? `<a class="ref-link" href="${esc(p.url)}" target="_blank"`
           + ` rel="noopener">${esc(t("pr.portal"))}</a>` : "",
+        // Los proyectos grandes tienen pagina propia en el grupo, y un
+        // CV de acreditacion la cita siempre que existe.
+        p.site ? `<a class="ref-link" href="${esc(p.site)}" target="_blank"`
+          + ` rel="noopener">${esc(t("pr.site"))}</a>` : "",
       ].filter(Boolean).join("");
 
       // Fechas exactas y equipo son datos de ficha, no lectura: van a
       // la vista, debajo del importe, porque es lo que se comprueba de
       // un proyecto sin tener que abrir nada.
+      const plazo = duracion(p.start, p.end);
       const periodo = [fechaLarga(p.start), fechaLarga(p.end)]
         .filter(Boolean).join(" \u2013 ");
       const ficha = [
         periodo
-          ? `<p class="span"><b>${esc(t("pr.period"))}</b> ${esc(periodo)}</p>`
+          ? `<p class="span"><b>${esc(t("pr.period"))}</b> ${esc(periodo)}`
+            // La duracion no se parte entre dos lineas.
+            + (plazo ? ` <span class="nm">(${esc(plazo)})</span>` : "")
+            + `</p>`
           : "",
         p.team?.length
           ? `<p class="team"><b>${esc(t("pr.team"))}</b> ${equipo(p.team)}</p>`
@@ -807,8 +839,9 @@
           ${datos ? `<p class="meta">${datos}</p>` : ""}
           ${ficha ? `<div class="proj-facts">${ficha}</div>` : ""}
           ${texto ? `<details class="proj-card">`
-            + `<summary>${esc(t(obras.length ? "pr.about.works"
-                                             : "pr.about"))}</summary>`
+            + `<summary>${esc(obras.length
+                  ? t("pr.about.works").replace("{n}", obras.length)
+                  : t("pr.about"))}</summary>`
             + `<div class="proj-card__body">${texto}</div></details>` : ""}
         </article>`;
     }).join("");

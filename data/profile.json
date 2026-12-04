@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T20:59:35Z",
+ "generated": "2026-12-04T21:47:40Z",
  "metrics": {
   "jcr_articles": 68,
   "by_kind": {
@@ -4461,21 +4461,6 @@
     "start": "2025-01-01",
     "end": "2026-12-31"
    },
-   "STR": {
-    "amount_uva": 116065,
-    "live": false,
-    "url": "https://portaldelaciencia.uva.es/proyectos/165424/detalle",
-    "team": [
-     "Javier Gómez Pilar",
-     "Gonzalo C. Gutiérrez Tobal",
-     "Jesús Poza Crespo",
-     "Víctor Rodríguez González",
-     "Eduardo Santamaría Vázquez"
-    ],
-    "team_work": [],
-    "start": "2014-03-01",
-    "end": "2022-12-31"
-   },
    "Demencia JCyL": {
     "amount_uva": 113700,
     "live": true,
@@ -5099,5 +5084,66 @@
     }
    ]
   }
- }
+ },
+ "contracts": [
+  {
+   "portal_id": "165822",
+   "title": "EEG signal processing for diagnosis and therapeutic treatment",
+   "company": "Northoff Mental Health Diagnostics",
+   "article": "60",
+   "scope": "internacional (no ue)",
+   "from": "2022",
+   "to": "2022",
+   "start": "2022-06-01",
+   "end": "2022-08-31",
+   "amount": 8336,
+   "ip": "Roberto Hornero Sánchez",
+   "coip": "",
+   "team": [
+    "Javier Gómez Pilar"
+   ],
+   "team_work": [],
+   "live": false,
+   "url": "https://portaldelaciencia.uva.es/proyectos/165822/detalle"
+  },
+  {
+   "portal_id": "1845332",
+   "title": "Evaluacion y consultoria de proyectos de ingenieria biomedica e inteligencia artificial",
+   "company": "EQA Certificados I+D+I SL",
+   "article": "60",
+   "scope": "nacional",
+   "from": "2026",
+   "to": "2027",
+   "start": "2026-06-19",
+   "end": "2027-06-18",
+   "amount": 2000,
+   "ip": "Javier Gómez Pilar",
+   "coip": "",
+   "team": [],
+   "team_work": [],
+   "live": true,
+   "url": "https://portaldelaciencia.uva.es/proyectos/1845332/detalle"
+  },
+  {
+   "portal_id": "276502",
+   "title": "Correlacion de datos biometricos con estados cognitivos y emocionales en escenarios de interior de vehiculo e investigacion de estimulos correctivos y funciones de control avanzadas. GENIUS-CASE i",
+   "company": "Grupo Antolin-Ingenieria, S.A.U",
+   "article": "60",
+   "scope": "nacional",
+   "from": "2022",
+   "to": "2024",
+   "start": "2022-12-01",
+   "end": "2024-12-31",
+   "amount": 123000,
+   "ip": "Roberto Hornero Sánchez",
+   "coip": "",
+   "team": [
+    "Javier Gómez Pilar",
+    "Gonzalo C. Gutiérrez Tobal"
+   ],
+   "team_work": [],
+   "live": false,
+   "url": "https://portaldelaciencia.uva.es/proyectos/276502/detalle"
+  }
+ ]
 }

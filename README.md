@@ -476,6 +476,17 @@ tiene un bloque `es` y un bloque `en`; si añades uno, añade los dos.
   CVN, que seguía diciendo 64 artículos y 1892 citas cuando ya eran otros. Los
   nombres están en `cifrasTexto()`; si un marcador no se conoce, se deja la
   llave a la vista, que es mejor que un número inventado.
+- **`contracts`** — los contratos con empresa: el del artículo 83 de la LOU y
+  los servicios técnicos del artículo 60 de la LOSU. **Se leen solos** del
+  Portal de la Ciencia cada lunes y viajan en `profile.json` → `contracts`;
+  content.json solo guarda el texto escrito a mano de los que merecen contarse
+  mejor, emparejado por `portal_id`. Lo escrito a mano gana; lo que solo está
+  en el Portal se publica igual, con lo que la ficha afirma. Salen en dos
+  sitios: al pie de la lista de proyectos —fuera del filtro y del contador,
+  porque no son convocatoria competitiva— y con la patente y los registros.
+  Antes el raspado los tiraba: exigía «Con carácter Público», y un contrato
+  dice «Privado» o, como el de EQA de junio de 2026, no dice nada.
+
 - **`memberships`** — a qué pertenece: centros, redes, unidades y academias.
   No es lo mismo que `service`, donde está lo que hace para otros (asesorar,
   editar, revisar); aquí, a qué pertenece. Las dos entradas que vivían en

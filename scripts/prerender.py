@@ -177,6 +177,7 @@ def marcadores(content: dict, profile: dict) -> dict:
     con_oa = [p for p in profile["publications"] if p.get("oa") is not None]
     proy = content.get("projects") or []
     ambito = lambda e: sum(1 for x in proy if x.get("scope") == e)  # noqa: E731
+    a_mano = (content.get("contracts") or {}).get("items") or []
     meses = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
              "agosto", "septiembre", "octubre", "noviembre", "diciembre")
     fecha = "—"
@@ -220,6 +221,10 @@ def marcadores(content: dict, profile: dict) -> dict:
                           + len(content.get("awards_extra") or [])),
         "software": num_es(len(content.get("ip") or [])),
         "patentes": num_es(len(content.get("patents") or [])),
+        # A mano mas los que solo estan en el Portal, sin repetir.
+        "contratos": num_es(len(a_mano) + sum(
+            1 for x in (profile.get("contracts") or [])
+            if x.get("portal_id") not in {y.get("portal_id") for y in a_mano})),
     }
 
 

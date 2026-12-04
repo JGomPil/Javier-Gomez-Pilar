@@ -419,11 +419,62 @@ def portal_palabra(palabra: str, inicial: bool) -> str:
     conocida = PORTAL_TILDES.get(palabra)
     if conocida:
         return conocida
+    sigla = portal_sigla(palabra)
+    if sigla:
+        return sigla
     if palabra in PORTAL_PARTICULAS and not inicial:
         return palabra.lower()
     if "-" in palabra:
         return "-".join(portal_palabra(p, True) for p in palabra.split("-"))
     return palabra.capitalize()
+
+
+# El Portal escribe los titulos y los financiadores en mayusculas, y
+# pasarlos por capitalize() destroza las siglas: "EEG" acababa en "Eeg"
+# y "S.A.U" en "S.a.u". Estas se dejan como estan.
+PORTAL_SIGLAS = {
+    "EEG", "MEG", "ECG", "EMG", "IA", "AI", "BCI", "STR", "I+D+I", "I+D+i",
+    "EQA", "SL", "S.L.", "S.L", "SA", "S.A.", "S.A", "SAU", "S.A.U",
+    "S.A.U.", "SLU", "S.L.U", "S.L.U.", "UVA", "UVa", "CIBER", "CSIC",
+    "TIC", "COVID-19", "GENIUS-CASE", "I+D+i.",
+}
+
+
+ROMANO = re.compile(r"^(?:[IVX]{1,5})$")
+
+
+def portal_sigla(palabra: str) -> str | None:
+    """La devuelve tal cual si es sigla o numero romano, y None si no.
+
+    Lo del romano no es un capricho: el contrato GENIUS-CASE I acababa
+    en "GENIUS-CASE i".
+    """
+    limpia = palabra.strip(".,;:()")
+    if limpia.upper() in {x.upper() for x in PORTAL_SIGLAS}:
+        return palabra
+    if palabra.isupper() and ROMANO.match(limpia):
+        return palabra
+    return None
+
+
+def portal_frase(texto: str) -> str:
+    """Mayusculas del Portal a letra de frase, salvando las siglas.
+
+    'EVALUACION Y CONSULTORIA ...' -> 'Evaluacion y consultoria ...'.
+    Para un titulo es lo que se lee bien; los nombres de empresa van en
+    cambio por portal_capitaliza, que respeta las mayusculas de cada
+    palabra porque ahi casi todas son nombre propio.
+    """
+    salida = []
+    for i, p in enumerate(texto.split()):
+        sigla = portal_sigla(p)
+        if sigla:
+            salida.append(sigla)
+        elif i == 0:
+            salida.append(p.capitalize())
+        else:
+            salida.append(p.lower())
+    return " ".join(salida)
 
 
 def portal_capitaliza(texto: str, inicial: bool = True) -> str:
@@ -490,13 +541,19 @@ def portal_equipo(page: str) -> dict:
     return {"ip": ip, "coip": coip, "team": equipo, "team_work": trabajo}
 
 
-def portal_projects() -> list[dict] | None:
-    """Competitive projects from the UVa's Portal de la Ciencia.
+def portal_projects() -> dict | None:
+    """Funding from the UVa's Portal de la Ciencia: projects and contracts.
 
-    Only the ones marked "Con carácter Público": the Portal uses that
-    to separate a competitive call from a company contract, and the
-    site lists the former. Company work is his and the university's
-    business, not a research merit to advertise.
+    Two lists come back. "public" holds the competitive calls, the ones
+    marked "Con carácter Público". "contracts" holds the Article 60
+    records —company contracts and recurring technical services— which
+    used to be dropped here: the filter asked for "Con carácter
+    Público" and a contract either says "Privado" or, as the June 2026
+    one with EQA does, says nothing at all, so it fell twice over and
+    the Monday run never saw it. They are a transfer merit and an
+    accreditation asks for them, so now they are read too and kept
+    apart, because they are not competitive calls and must not be
+    counted among them.
 
     The amount a detail page shows is the UVa's share, never the whole
     project, so it is reported as such and never passed off as a total.
@@ -521,8 +578,9 @@ def portal_projects() -> list[dict] | None:
               f"{len(ids)} came back; raise PORTAL_PAGE_SIZE. Projects "
               f"keep their published data.", file=sys.stderr)
         return None
-    print(f"  {len(ids)} projects listed on the Portal", flush=True)
+    print(f"  {len(ids)} records listed on the Portal", flush=True)
     out: list[dict] = []
+    contratos: list[dict] = []
     for pid in ids:
         # El Portal se atraganta a veces con veinte fichas seguidas y
         # deja alguna sin contestar. Saltarse la ficha daba una lista a
@@ -547,8 +605,13 @@ def portal_projects() -> list[dict] | None:
         time.sleep(0.5)                            # sin prisa con el Portal
 
         joined = " ".join(parts)
+        es_contrato = bool(re.search(r"CONTRATOS? ART\.", joined))
         caracter = re.search(r"Con carácter\s*(\w+)", joined)
-        if not caracter or caracter.group(1).lower() != "público":
+        publico = bool(caracter) and caracter.group(1).lower() == "público"
+        if es_contrato:
+            contratos.append(portal_contrato(pid, parts, joined, page))
+            continue
+        if not publico:
             continue
 
         fechas = re.search(
@@ -603,7 +666,50 @@ def portal_projects() -> list[dict] | None:
             "live": "Vigente" in parts,
             "url": PORTAL_DETAIL.format(pid),
         })
-    return out
+    print(f"  {len(out)} competitive, {len(contratos)} contracts",
+          flush=True)
+    return {"public": out, "contracts": contratos}
+
+
+def portal_contrato(pid: str, parts: list[str], joined: str,
+                    page: str) -> dict:
+    """Un contrato del articulo 60, leido de su ficha del Portal.
+
+    Se queda con lo que la ficha afirma y nada mas: ni resumen ni
+    aportacion, que eso lo escribe el en content.json cuando quiere
+    contarlo. Emparejar lo uno con lo otro es cosa del portal_id.
+    """
+    fechas = re.search(
+        r"Duración del (\d{2}) de (\w+) de (\d{4}) al "
+        r"(\d{2}) de (\w+) de (\d{4})", joined)
+    amount = re.search(r"([\d.]+),\d\d[\s\u00a0]*€", joined)
+    scope = re.search(r"De ámbito\s*([A-Za-zÁ-ú()\s]+?)\s*\.", joined)
+    ley = re.search(r"CONTRATOS? ART\.?\s*(\d+)", joined)
+    funder = ""
+    if "Financiador:" in parts:
+        funder = parts[parts.index("Financiador:") + 1]
+    gente = portal_equipo(page)
+    return {
+        "portal_id": pid,
+        "title": portal_frase(
+            re.sub(r"\s*\|\s*Financiaci[oó]n\b.*$", "",
+                   parts[0]).strip().rstrip(".") if parts else ""),
+        "company": portal_capitaliza(funder),
+        "article": ley.group(1) if ley else "",
+        "scope": (scope.group(1).strip().lower() if scope else ""),
+        "from": fechas.group(3) if fechas else "",
+        "to": fechas.group(6) if fechas else "",
+        "start": portal_fecha(*fechas.group(1, 2, 3)) if fechas else "",
+        "end": portal_fecha(*fechas.group(4, 5, 6)) if fechas else "",
+        "amount": (int(amount.group(1).replace(".", ""))
+                   if amount else None),
+        "ip": gente["ip"],
+        "coip": gente["coip"],
+        "team": gente["team"],
+        "team_work": gente["team_work"],
+        "live": "Vigente" in parts,
+        "url": PORTAL_DETAIL.format(pid),
+    }
 
 
 # --- Crossref: which papers declare which grant ------------------------------
@@ -724,6 +830,31 @@ def flatten_title(text: str) -> str:
     text = unicodedata.normalize("NFKD", (text or "").lower())
     text = "".join(c for c in text if not unicodedata.combining(c))
     return " ".join(re.sub(r"[^a-z0-9 ]", " ", text).split())
+
+
+def ya_es_proyecto(titulo: str) -> bool:
+    """True si content.json ya publica esa ficha como proyecto.
+
+    El Portal clasifica como contrato del articulo 60 cosas que aqui
+    llevan tiempo contadas entre los proyectos, como el STR de
+    tratamiento de señales biomedicas, que agrupo nueve años de
+    encargos. Sacarlo de donde esta seria mover el suelo; lo que no
+    puede es salir dos veces.
+    """
+    try:
+        content = json.loads(CONTENT.read_text(encoding="utf-8"))
+    except Exception:                               # noqa: BLE001
+        return False
+    palabras = set(flatten_title(titulo).split())
+    if not palabras:
+        return False
+    for q in content.get("projects", []):
+        for lang in ("es", "en"):
+            otras = set(flatten_title(q[lang]["title"]).split())
+            if otras and len(otras & palabras) / min(
+                    len(otras), len(palabras)) >= 0.62:
+                return True
+    return False
 
 
 def merge_projects(portal: list[dict]) -> dict:
@@ -1320,6 +1451,7 @@ VIGILADOS = (
         len(p.get("team") or []) + len(p.get("team_work") or [])
         for p in d["projects"]["overlay"].values())),
     ("revisiones", lambda d: d["metrics"]["reviews"]["count"]),
+    ("contratos", lambda d: len(d.get("contracts") or [])),
     ("publicaciones en acceso abierto",
      lambda d: sum(1 for p in d["publications"] if p.get("oa"))),
     ("publicaciones de proyecto", lambda d: sum(
@@ -1491,7 +1623,8 @@ def main() -> int:
     revisiones = revisiones_heredadas(revisiones, anterior)
 
     print("Reading funded projects from the UVa Portal ...", flush=True)
-    portal = portal_projects()
+    portal_todo = portal_projects()
+    portal = None if portal_todo is None else portal_todo["public"]
     if portal is None:
         # El Portal se cae con un 503 de vez en cuando. Publicar un
         # fichero sin proyectos por eso seria cambiar un corte ajeno
@@ -1508,6 +1641,22 @@ def main() -> int:
               f"{len(proyectos['overlay'])} matched, "
               f"{len(proyectos['new'])} not on the list, "
               f"{len(proyectos['conflicts'])} disagreements", flush=True)
+
+    # Los contratos del articulo 60 no son proyectos de convocatoria,
+    # asi que viajan aparte y no tocan el contador de proyectos. Los que
+    # ya estan contados como proyecto en content.json se descartan aqui:
+    # el STR de tratamiento de señales lleva años publicado como tal.
+    if portal_todo is None:
+        contratos_portal = (anterior or {}).get("contracts") or []
+        if contratos_portal:
+            print(f"  se conservan los {len(contratos_portal)} contratos "
+                  f"ya publicados", flush=True)
+    else:
+        contratos_portal = [c for c in portal_todo["contracts"]
+                            if not ya_es_proyecto(c["title"])]
+        print(f"  {len(contratos_portal)} contracts kept "
+              f"({len(portal_todo['contracts'])} on the Portal)",
+              flush=True)
 
     print("Asking Crossref which papers declare which grant ...", flush=True)
     obras = project_works(publications)
@@ -1549,6 +1698,7 @@ def main() -> int:
         "countries": countries,
         "awards": awards,
         "projects": proyectos,
+        "contracts": contratos_portal,
     }
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

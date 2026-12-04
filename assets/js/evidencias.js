@@ -66,7 +66,10 @@
     const congresos = (m.by_kind || {});
     const sx = content.sexenios || {};
     const rev = (profile.metrics || {}).reviews || {};
-    const contratos = ((content.contracts || {}).items || []);
+    // A mano y Portal, sin contar dos veces el mismo contrato.
+    const aMano = ((content.contracts || {}).items || []);
+    const contratos = [...aMano, ...(profile.contracts || [])
+      .filter((c) => !aMano.some((x) => x.portal_id === c.portal_id))];
 
     const stay = ((content.stays || {}).items || [])[0];
     const juntas = stay && stay.coauthor

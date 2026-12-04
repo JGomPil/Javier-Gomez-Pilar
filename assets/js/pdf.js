@@ -488,6 +488,7 @@
       revdesde: String(rev.from || ""), revhasta: String(rev.to || ""),
       premios: n((p.awards || []).length + (c.awards_extra || []).length),
       software: n((c.ip || []).length), patentes: n((c.patents || []).length),
+      contratos: n(contratos().length),
     };
   }
 
@@ -1124,11 +1125,11 @@
       style: "cuerpo", markerColor: APAGADO, margin: [9, 0, 0, 0],
     });
 
-    const con = ctx.content.contracts;
-    if (con && (con.items || []).length) {
+    const con = contratos();
+    if (con.length) {
       bloques.push({ text: t("rec.ip.contracts"), style: "grupoH",
                      margin: [0, 10, 0, 6] });
-      con.items.forEach((x) => {
+      con.forEach((x) => {
         const C = x[ctx.lang] || {};
         bloques.push(caja([
           { text: (C.law || "").toUpperCase(), style: "kicker",
@@ -1147,6 +1148,30 @@
     bloques.push(...pertenencias());
     bloques.push(...divulgacion());
     return bloques;
+  }
+
+  /* Los contratos salen de dos sitios, igual que en la web: lo
+     escrito a mano manda, y lo que solo esta en el Portal de la
+     Ciencia se publica con lo que la ficha afirma. */
+  function contratos() {
+    const aMano = ((ctx.content.contracts || {}).items || []);
+    const esYo = (quien) => /G[oó]mez[-\s]?Pilar/i.test(String(quien || ""));
+    const sueltos = (ctx.profile.contracts || [])
+      .filter((c) => !aMano.some((x) => x.portal_id === c.portal_id))
+      .map((c) => ({
+        portal_id: c.portal_id, start: c.start, end: c.end,
+        amount: c.amount, company: c.company, place: c.scope, url: c.url,
+        es: { title: c.title, what: "",
+              law: `Contrato del artículo ${c.article} de la LOSU`,
+              role: esYo(c.ip) ? "Investigador responsable"
+                               : "Miembro del equipo" },
+        en: { title: c.title, what: "",
+              law: `Article ${c.article} contract`,
+              role: esYo(c.ip) ? "Principal investigator"
+                               : "Research team member" },
+      }));
+    return [...aMano, ...sueltos]
+      .sort((a, b) => String(b.start).localeCompare(String(a.start)));
   }
 
   /* ── la divulgacion ──────────────────────────────────────── */

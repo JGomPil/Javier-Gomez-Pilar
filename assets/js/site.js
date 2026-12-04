@@ -1334,32 +1334,44 @@
         </article>`).join("");
     }
 
+    // Los contratos salen en dos sitios: con la patente y los
+    // registros, que es donde la acreditacion busca la transferencia,
+    // y al pie de la lista de proyectos, porque es lo que se parece a
+    // un proyecto aunque no sea convocatoria competitiva.
+    const tarjetasContrato = () => contratos().map((x) => {
+      const L = x[state.lang] || {};
+      const anos = x.end && String(x.end).slice(0, 4) !== String(x.start).slice(0, 4)
+        ? `${String(x.start).slice(0, 4)}–${String(x.end).slice(0, 4)}`
+        : String(x.start).slice(0, 4);
+      const titulo = x.url
+        ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(L.title)}</a>`
+        : esc(L.title);
+      return `
+        <article class="patent contract">
+          <p class="kicker">${icon("i-patent")}${esc(L.law)}</p>
+          <h4>${titulo}</h4>
+          <p class="refs">
+            <span class="num">${esc(L.role)}</span>
+            <span>${esc(x.company)} · ${esc(x.place)}</span>
+            <span>${esc(anos)}</span>
+            <span>${esc(new Intl.NumberFormat(
+              state.lang === "es" ? "es-ES" : "en-GB",
+              { style: "currency", currency: "EUR",
+                maximumFractionDigits: 0 }).format(Number(x.amount)))}</span>
+          </p>
+          <p class="contract-what">${esc(L.what)}</p>
+        </article>`;
+    }).join("");
+
     const conHost = $("#contracts");
-    const cfgCon = state.content.contracts;
-    if (conHost && cfgCon) {
-      // Un contrato del 83 no es una convocatoria competitiva, asi que
-      // no va con los proyectos; va aqui, que es donde la acreditacion
-      // busca la transferencia.
+    if (conHost) {
       conHost.innerHTML = `<h3 class="sub">${esc(t("rec.ip.contracts"))}</h3>`
-        + (cfgCon.items || []).map((x) => {
-          const L = x[state.lang] || {};
-          const anos = `${String(x.start).slice(0, 4)}`;
-          return `
-            <article class="patent contract">
-              <p class="kicker">${icon("i-patent")}${esc(L.law)}</p>
-              <h4>${esc(L.title)}</h4>
-              <p class="refs">
-                <span class="num">${esc(L.role)}</span>
-                <span>${esc(x.company)} · ${esc(x.place)}</span>
-                <span>${esc(anos)}</span>
-                <span>${esc(new Intl.NumberFormat(
-                  state.lang === "es" ? "es-ES" : "en-GB",
-                  { style: "currency", currency: "EUR",
-                    maximumFractionDigits: 0 }).format(Number(x.amount)))}</span>
-              </p>
-              <p class="contract-what">${esc(L.what)}</p>
-            </article>`;
-        }).join("");
+        + tarjetasContrato();
+    }
+    const conProy = $("#contracts-proj");
+    if (conProy) {
+      conProy.innerHTML = `<h3 class="sub">${esc(t("proj.contracts"))}</h3>`
+        + tarjetasContrato();
     }
 
     const ipHost = $("#ip-list");
@@ -1642,6 +1654,42 @@
     });
   }
 
+  /* ── los contratos ───────────────────────────────────────── */
+
+  /* Dos origenes. El Portal de la Ciencia los da todos cada lunes,
+     con lo que la ficha afirma; content.json guarda ademas el texto
+     escrito a mano de los que merecen contarse mejor, emparejado por
+     portal_id. Gana lo escrito a mano, y lo que solo esta en el
+     Portal sale igualmente: el contrato con EQA aparecio en junio de
+     2026 y no se publico hasta que alguien lo trajo a mano, que es
+     justo lo que no debe volver a pasar. */
+  function contratos() {
+    const aMano = ((state.content.contracts || {}).items || []);
+    const sueltos = (state.profile.contracts || [])
+      .filter((c) => !aMano.some((x) => x.portal_id === c.portal_id))
+      .map((c) => ({
+        portal_id: c.portal_id,
+        role: nombreEs(c.ip) ? "ip" : "researcher",
+        start: c.start, end: c.end,
+        amount: c.amount,
+        company: c.company,
+        place: c.scope,
+        url: c.url,
+        es: { title: c.title, what: "",
+              law: `Contrato del artículo ${c.article} de la LOSU`,
+              role: nombreEs(c.ip) ? "Investigador responsable"
+                                   : "Miembro del equipo" },
+        en: { title: c.title, what: "",
+              law: `Article ${c.article} contract`,
+              role: nombreEs(c.ip) ? "Principal investigator"
+                                   : "Research team member" },
+      }));
+    return [...aMano, ...sueltos]
+      .sort((a, b) => String(b.start).localeCompare(String(a.start)));
+  }
+
+  const nombreEs = (quien) => /G[oó]mez[-\s]?Pilar/i.test(String(quien || ""));
+
   /* ── el resumen y los indicadores ────────────────────────── */
 
   /* Las cifras de estos dos textos no se escriben a mano: en el JSON
@@ -1696,6 +1744,7 @@
       premios: n((p.awards || []).length + (c.awards_extra || []).length),
       software: n((c.ip || []).length),
       patentes: n((c.patents || []).length),
+      contratos: n(contratos().length),
     };
   }
 

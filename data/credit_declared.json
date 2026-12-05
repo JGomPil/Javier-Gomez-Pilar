@@ -87,6 +87,14 @@
    ],
    "note": "Direccion del analisis y verificacion de los metodos analiticos; el analisis y el borrador son de Wolff.",
    "source": "Europe PMC, texto completo"
+  },
+  "10.1016/j.eswa.2018.11.026": {
+   "quote": "Javier Gomez-Pilar: Writing - review & editing.",
+   "credit": [
+    "review"
+   ],
+   "note": "La declaracion CRediT le atribuye solo la revision y edicion del manuscrito. El software, la validacion, el analisis y el borrador son de Martinez-Cagigal y Santamaria-Vazquez, y la conceptualizacion y la supervision de Hornero.",
+   "source": "fuentes/papers/1-s2.0-S0957417418307462-main.pdf"
   }
  }
 }

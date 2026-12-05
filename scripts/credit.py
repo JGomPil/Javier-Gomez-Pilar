@@ -187,14 +187,22 @@ def aportacion(a, roles, i, declarada=False):
                 "Single-authored work: mine from start to finish, from the "
                 "initial idea to the write-up.")
 
+    # "Autor senior" dice que uno dirigio el trabajo. Si la declaracion
+    # publicada solo le atribuye revisar el texto, firmar detras no lo
+    # convierte en el senior: era el penultimo de cuatro y reviso.
+    pos = a["pos"]
+    if declarada and pos in ("último", "penúltimo") and not (
+            {"supervision", "conceptualization"} & set(roles)):
+        pos = "intermedio"
+
     lugar = ""
-    if a["pos"] in ("último", "penúltimo"):
-        lugar = ((", firmando en último lugar" if a["pos"] == "último"
+    if pos in ("último", "penúltimo"):
+        lugar = ((", firmando en último lugar" if pos == "último"
                   else ", firmando en penúltimo lugar") if i == 0
-                 else (", signing last" if a["pos"] == "último"
+                 else (", signing last" if pos == "último"
                        else ", signing second to last"))
-    f = [(f"{SITIO[a['pos']][i]} de un trabajo con {n} firmantes{lugar}." if i == 0
-          else f"{SITIO[a['pos']][i]} of a paper with {n} authors{lugar}.")]
+    f = [(f"{SITIO[pos][i]} de un trabajo con {n} firmantes{lugar}." if i == 0
+          else f"{SITIO[pos][i]} of a paper with {n} authors{lugar}.")]
 
     if declarada:
         f.append("La declaración de autoría publicada en el propio artículo "

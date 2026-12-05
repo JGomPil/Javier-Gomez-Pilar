@@ -431,9 +431,9 @@
    "check": true
   },
   "10.1016/j.ajp.2023.103859": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Carta al editor que presenta un estudio sobre la experiencia subjetiva de sincronía en población subclínica, un vínculo que hasta entonces no se había estudiado fuera de la clínica. Se midieron por separado las dimensiones de la sincronía percibida con el propio self, con el cuerpo, con los demás y con el entorno, junto con escalas psicológicas estándar, en personas que declaran sufrir depresión o ansiedad subclínicas u otras dificultades psicológicas. La hipótesis de partida es que sentirse fuera de sincronía acompaña a un mayor grado de sintomatología subclínica; los datos se recogieron a partir de la primera ola de la pandemia.",
+   "summary_en": "Letter to the editor presenting a study of the subjective experience of synchrony in a subclinical population, a link that had not been examined outside the clinic until then. The dimensions of perceived synchrony with the self, the body, others and the environment were measured separately, alongside standard psychological scales, in people who report subclinical depression or anxiety or other psychological difficulties. The working hypothesis is that feeling out of synchrony goes together with a higher degree of subclinical symptoms; data collection began during the first wave of the pandemic.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 14 firmantes. Soy el único firmante del ámbito técnico. En concreto: diseñé la metodología; preparé y depuré los registros; programé el procesado; hice el análisis y la estadística; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 14 authors. I am the only author from the technical side. Specifically: designed the methodology; prepared and curated the recordings; wrote the processing code; ran the analysis and the statistics; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -453,9 +453,9 @@
    "check": true
   },
   "10.1093/sleep/zsad269": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Editorial invitado sobre el estudio longitudinal de D'Rozario y colaboradores publicado en el mismo número, que mide con electroencefalografía de alta densidad si el tratamiento con presión positiva continua revierte los efectos de la apnea obstructiva del sueño en las regiones y bandas de frecuencia antes asociadas a déficits cognitivos, y que evalúa además la consolidación de la memoria durante la noche. El editorial sitúa esos resultados en la relación entre sueño y cognición y sostiene que las discrepancias entre estudios sobre la recuperación cognitiva se explican mejor si se admite que la apnea no es una enfermedad homogénea, sino un conjunto de fenotipos con distinta respuesta esperable al tratamiento.",
+   "summary_en": "Invited editorial on the longitudinal study by D'Rozario and colleagues published in the same issue, which uses high-density electroencephalography to test whether continuous positive airway pressure reverses the effects of obstructive sleep apnoea on the brain regions and frequency bands previously linked to cognitive deficits, and which also assesses overnight memory consolidation. The editorial places those results within the relationship between sleep and cognition and argues that discrepancies between studies on cognitive recovery are better explained once apnoea is taken not as one homogeneous disease but as a set of phenotypes with different expected responses to treatment.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 4 firmantes. Dirigí el análisis de señal del sueño, con otros 2 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 4 authors. I led the sleep signal analysis, with 2 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -1080,9 +1080,9 @@
    "check": true
   },
   "10.1016/j.ejpsy.2021.06.004": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Estudio de la red funcional cerebral medida por electroencefalografía en veinticuatro pacientes con esquizofrenia y treinta y dos controles ecuatorianos, registrados en reposo y durante una tarea P300. Se calcularon el coeficiente de mundo pequeño, la longitud de camino, el coeficiente de agrupamiento y la fuerza de conexión, y se compararon entre grupos, con los valores de pacientes españoles y con el rendimiento cognitivo. Los pacientes presentan longitud de camino, agrupamiento y fuerza de conexión más altos y mundo pequeño más bajo; los ecuatorianos se separan más de sus controles que los españoles, pero el patrón de alteración sigue la misma dirección en las dos muestras, y se relaciona con el rendimiento cognitivo.",
+   "summary_en": "Study of the brain functional network measured by electroencephalography in twenty-four patients with schizophrenia and thirty-two Ecuadorian controls, recorded at rest and during a P300 task. Small-world index, path length, clustering coefficient and connective strength were computed and compared between groups, against values from Spanish patients, and against cognitive performance. Patients show higher path length, clustering and connective strength and a lower small-world index; the Ecuadorian patients depart from their controls more than the Spanish ones do, yet the pattern of alteration runs in the same direction in both samples and relates to cognitive performance.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 9 firmantes. Soy el único firmante del ámbito técnico. En concreto: diseñé la metodología; preparé y depuré los registros; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 9 authors. I am the only author from the technical side. Specifically: designed the methodology; prepared and curated the recordings; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -1368,9 +1368,9 @@
    "check": true
   },
   "10.1016/j.schres.2020.03.056": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Estudio de la relación entre las experiencias anómalas del self en la esquizofrenia y un estado cerebral de hipersincronía medido sobre el electroencefalograma. Las alteraciones de la autoexperiencia se evaluaron con instrumentos clínicos de síntomas básicos y se contrastaron con parámetros de sincronía de la red funcional, buscando un correlato electrofisiológico de un síntoma que hasta ahora solo se describía por entrevista.",
+   "summary_en": "Study of the relationship between abnormal self-experiences in schizophrenia and a hypersynchronic brain state measured on the electroencephalogram. Alterations of self-experience were assessed with clinical instruments for basic symptoms and compared against synchrony parameters of the functional network, in search of an electrophysiological correlate of a symptom that until now has been described only through interview.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 11 firmantes. Colaboré en el análisis de los datos, junto a otros 3 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 11 authors. I contributed to the data analysis, together with 3 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; reviewed and edited the text before submission.",
    "credit": [
@@ -1792,23 +1792,20 @@
    "check": true
   },
   "10.1016/j.eswa.2018.11.026": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
-   "mine": "Autor sénior de un trabajo con 4 firmantes, firmando en penúltimo lugar. El procesado de señal de EEG lo llevaron otros 3 compañeros del ámbito técnico. En concreto: planteé la pregunta de investigación; diseñé la metodología; supervisé el desarrollo del trabajo; revisé y edité el texto antes del envío.",
-   "mine_en": "Senior author of a paper with 4 authors, signing second to last. The EEG signal processing was carried out by 3 other colleagues on the technical side. Specifically: framed the research question; designed the methodology; supervised the work; reviewed and edited the text before submission.",
+   "summary": "Sistema de interfaz cerebro-ordenador asíncrono basado en potenciales P300 para manejar Twitter y Telegram desde un dispositivo Android, pensado para personas con discapacidad motora, un público al que los sistemas previos en móvil no habían llegado. Los potenciales se evocan con el paradigma de fila y columna y se decodifican en tiempo real; una etapa de decisión analiza la atención del usuario para permitir un control asíncrono, y las órdenes se envían por Bluetooth al teléfono, que devuelve realimentación visual. Se evaluó con diez controles sanos y dieciocho personas con discapacidad motora, con una exactitud media en línea del 92,3 %.",
+   "summary_en": "Asynchronous P300-based brain-computer interface for operating Twitter and Telegram on an Android device, designed for people with motor disabilities, a population earlier smartphone systems had not reached. Potentials are elicited with the row-column paradigm and decoded in real time; a decision stage analyses the user's attention to allow asynchronous control, and commands travel over Bluetooth to the phone, which returns visual feedback. The system was tested with ten healthy controls and eighteen motor-disabled participants, reaching an average online accuracy of 92.3%.",
+   "summary_own": true,
+   "mine": "Coautor de un trabajo con 4 firmantes. La declaración de autoría publicada en el propio artículo dice esto. En concreto: revisé y edité el texto antes del envío.",
+   "mine_en": "Co-author of a paper with 4 authors. This is what the paper's own author-contribution statement says. Specifically: reviewed and edited the text before submission.",
    "credit": [
-    "conceptualization",
-    "methodology",
-    "supervision",
     "review"
    ],
    "pos": "penúltimo",
    "authors_n": 4,
    "only_tech": false,
-   "source": "deducida",
-   "quote": "",
-   "check": true
+   "source": "declarada",
+   "quote": "Javier Gomez-Pilar: Writing - review & editing.",
+   "check": false
   },
   "10.1038/s41598-019-40743-y": {
    "summary": "As technology in Artificial Intelligence has developed, the question of how to program driverless cars to respond to an emergency has arisen. It was recently shown that approval of the consequential behavior of driverless cars varied with the number of lives saved and showed interindividual differences, with approval increasing alongside the number of lives saved. In the present study, interindividual differences in individualized moral decision-making at both the behavioral and neural level were investigated using EEG. It was found that alpha event-related spectral perturbation (ERSP) and delta/theta phase-locking – intertrial coherence (ITC) and phase-locking value (PLV) – play a central role in mediating interindividual differences in Moral decision-making. In addition, very late alpha activity differences between individualized and shared stimuli, and delta/theta ITC, where shown to be closely related to reaction time and subjectively perceived emotional distress. This demonstrates that interindividual differences in Moral decision-making are mediated neuronally by various markers – late alpha ERSP, and delta/theta ITC - as well as psychologically by reaction time and perceived emotional distress. Our data show, for the first time, how and according to which neuronal and behavioral measures interindividual differences in Moral dilemmas can be measured.",
@@ -2615,9 +2612,9 @@
    "check": true
   },
   "10.1016/j.neucom.2015.02.005": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Algoritmo de clasificación semisupervisado para interfaces cerebro-ordenador que mejora el modelo con los datos sin etiquetar que se recogen en línea, y etapa de procesado previa que reduce de forma adaptativa las pequeñas diferencias entre las características de la sesión de entrenamiento y las de la sesión de uso. El clasificador es una versión optimizada del análisis discriminante de núcleo, el análisis discriminante de núcleo por regresión espectral, elegida por su bajo coste computacional. Se comparan cuatro variantes, con y sin etapa adaptativa, sobre las cuatro tareas de imaginación motora del conjunto 2a de la BCI Competition IV: el aprendizaje semisupervisado mejora la adaptación a la no estacionariedad y reducirla antes de clasificar la mejora todavía más.",
+   "summary_en": "Semi-supervised classification algorithm for brain-computer interfaces that improves the model with unlabelled data collected online, together with a preceding processing stage that adaptively reduces the small differences between features from the training session and from the evaluation session. The classifier is an optimised version of kernel discriminant analysis, spectral regression kernel discriminant analysis, chosen for its low computational cost. Four variants, with and without the adaptive stage, are compared on the four motor imagery tasks of BCI Competition IV dataset 2a: semi-supervised learning improves adaptation to non-stationarity, and reducing it before classification improves performance further.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 5 firmantes. Colaboré en el desarrollo de la interfaz cerebro-ordenador, junto a otros 4 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; validé los resultados; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 5 authors. I contributed to the brain-computer interface development, together with 4 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; validated the results; reviewed and edited the text before submission.",
    "credit": [

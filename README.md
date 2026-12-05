@@ -931,6 +931,18 @@ Investigadores, y futuros investigadores en el Día de la Cooperación Europea. 
 financiación, medios de difusión y tipo de público, que es lo que el criterio pide leer
 junto.
 
+## Salir de la web
+
+Todo enlace que lleve fuera de `jgompil.github.io` se abre en una pestaña nueva, con
+`rel="noopener noreferrer"`. No lo hace cada plantilla: lo hace `assets/js/externos.js`,
+que recorre la página y se queda escuchando con un `MutationObserver`. Los enlaces los
+pintan `site.js`, `evidencias.js`, `cv.js` y `pdf.js`, y una regla repartida entre cuatro
+ficheros se incumple en el quinto; además la página se vuelve a pintar entera al cambiar
+de idioma, así que hace falta algo que vigile, no una pasada al arrancar.
+
+Interno es: misma máquina, un ancla, un `mailto:`, un `tel:`. Todo lo demás sale. Los
+`target="_blank"` que ya había en las plantillas siguen ahí y no estorban.
+
 ## Agrupar por líneas
 
 El cupo obliga a elegir y elegir de uno en uno se hace mal: doce proyectos de innovación

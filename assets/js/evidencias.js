@@ -440,6 +440,15 @@
                "0–30 puntos · máximo 3 contribuciones", stay ? [
         fila("Estancias realizadas", "1", `${stay.centre}, ${stay.city}`),
         fila("Duración", "4 meses", `${fecha(stay.start)} a ${fecha(stay.end)}`),
+        /* El baremo valora que la estancia se ganara en concurrencia
+           competitiva, no solo que se hiciera. */
+        stay.competitive
+          ? fila("Financiación", `${nf.format(stay.amount)} €`, stay.call)
+          : null,
+        stay.teaching_hours
+          ? fila("Docencia impartida allí", `${n(stay.teaching_hours)} h`,
+                 "cursos y seminarios para doctorandos y posdoctorales")
+          : null,
         juntas.length
           ? fila("Publicaciones conjuntas posteriores", n(juntas.length),
                  `con el grupo de ${stay.host}, ${juntas[juntas.length - 1].year}–${juntas[0].year}`)

@@ -2225,7 +2225,13 @@
      "journal": "Schizophrenia Research",
      "year": 2018,
      "doi": "10.1016/j.schres.2018.04.043"
-    }
+    },
+    "funder": "Universidad de Valladolid",
+    "call": "Ayudas de estancias breves en el desarrollo de tesis doctorales, convocatoria 2017",
+    "amount": 3200,
+    "competitive": true,
+    "teaching_hours": 79,
+    "evidence": "Certificado de la Vicerrectora de Internacionalización de 25/09/2018 (02/08/2017 a 02/12/2017); certificado del Vicerrector de Investigación de 20/09/2017 con la ayuda competitiva y su importe; certificado de docencia firmado por Georg Northoff el 17/10/2022. Los tres salen del dosier de la plaza, páginas 244, 246 y 245, y están sueltos en fuentes/aneca/documentos a presentar."
    }
   ]
  },
@@ -2926,8 +2932,8 @@
    {
     "what": "Documentación de la estancia en la Universidad de Ottawa",
     "for": "1.3",
-    "status": "falta",
-    "note": "Cuatro meses en 2017 con Georg Northoff. Un compañero presentó un PDF único con todas sus estancias. El apartado admite tres y vale hasta 30 puntos: es el que tiene más margen sin usar"
+    "status": "ok",
+    "note": "Estaba dentro del dosier de la plaza y ya está extraída: certificado de realización de la Vicerrectora de Internacionalización (02/08/2017–02/12/2017), certificado del Vicerrector de Investigación con la ayuda competitiva de 3.200 € que la financió, y certificado de las 79 horas de docencia que firma Georg Northoff. Los tres, con CSV verificable los dos primeros. El de realización se emitió como «prácticas internacionales», que es la figura administrativa por la que se tramitó; si la comisión prefiere ver la palabra «estancia de investigación», lo más limpio es pedir a Northoff un certificado de research stay con las fechas."
    },
    {
     "what": "Anexo del contrato postdoctoral y vida laboral",

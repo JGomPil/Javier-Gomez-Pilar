@@ -267,7 +267,8 @@
    "cv.pick.indic": "Indicadores de calidad",
    "proj.contracts": "Contratos de transferencia",
    "tool.code": "ver el código",
-   "tfg.uvadoc": "en UVaDOC"
+   "tfg.uvadoc": "en UVaDOC",
+   "atenea.course": "curso 2026/27"
   },
   "en": {
    "skip": "Skip to content",
@@ -529,7 +530,8 @@
    "cv.pick.indic": "Quality indicators",
    "proj.contracts": "Transfer contracts",
    "tool.code": "see the code",
-   "tfg.uvadoc": "in UVaDOC"
+   "tfg.uvadoc": "in UVaDOC",
+   "atenea.course": "2026/27 academic year"
   }
  },
  "epigraph": {
@@ -1220,6 +1222,9 @@
  ],
  "atenea": {
   "url": "https://atenea.uva.es/",
+  "stats_readme": "Las cuatro cifras son del curso 2026/27, no un acumulado de los ocho años del programa: cada curso ha tenido las suyas. Importa decirlo porque en la narrativa y en el Anexo III se citan, y porque el acumulado seria bastante mayor y luce mas en el apartado 2.2.2. Cuando aparezcan las cifras de los cursos anteriores, van en by_course y de ahi sale el total.",
+  "stats_course": "2026/27",
+  "by_course": [],
   "stats": [
    {
     "key": "atenea.mentees",
@@ -2197,7 +2202,7 @@
      "key": "atenea",
      "es": {
       "name": "ATENEA: orientación, mentoría y profesionalización en el Grado en Ingeniería Biomédica",
-      "what": "Seis proyectos encadenados desde el curso 2019/20 hasta el 2026/27, que llevan un programa de tutoría de pares desde un piloto llamado Orienta hasta un modelo institucional con tres ramas, codirección y 29 estudiantes mentorizados, 27 mentores y 18 tutores. Dos están valorados como Excelente y dos como Destacado por la propia Universidad, la memoria de 2024/25 está depositada en acceso abierto en UVaDOC con mi nombre el primero, y el programa recibió en 2025 el Premio a la Innovación en Mentoría de la Universidad de Valladolid. Es una línea con continuidad, resultados medibles y reconocimiento externo, no seis proyectos sueltos sobre el mismo asunto."
+      "what": "Seis proyectos encadenados desde el curso 2019/20 hasta el 2026/27, que llevan un programa de tutoría de pares desde un piloto llamado Orienta hasta un modelo institucional con tres ramas y codirección, que en el curso 2026/27 atiende a 29 estudiantes mentorizados con 27 mentores y 18 tutores. Dos están valorados como Excelente y dos como Destacado por la propia Universidad, la memoria de 2024/25 está depositada en acceso abierto en UVaDOC con mi nombre el primero, y el programa recibió en 2025 el Premio a la Innovación en Mentoría de la Universidad de Valladolid. Es una línea con continuidad, resultados medibles y reconocimiento externo, no seis proyectos sueltos sobre el mismo asunto."
      },
      "en": {
       "name": "ATENEA: guidance, mentoring and professional development in the Biomedical Engineering degree",

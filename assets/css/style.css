@@ -2596,3 +2596,12 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
 .lab-pie { grid-column: 1 / -1; margin: .4rem 0 0; font-size: .82rem;
   color: var(--muted); }
 .lab-pie a { color: inherit; }
+
+/* El curso al que pertenecen las cifras de ATENEA. */
+.feature-statsnote {
+  margin: .35rem 0 0;
+  font-size: .78rem;
+  letter-spacing: .02em;
+  color: var(--muted);
+  text-align: right;
+}

@@ -957,11 +957,17 @@
             <p class="feature-sub">${esc(A.expansion)}</p>
           </div>
         </div>
-        <ul class="feature-stats">
-          ${a.stats.map((s) => `
-            <li><b>${fmt.format(s.value)}</b><span>${esc(t(s.key))}</span></li>
-          `).join("")}
-        </ul>
+        <div class="feature-statsbox">
+          <ul class="feature-stats">
+            ${a.stats.map((s) => `
+              <li><b>${fmt.format(s.value)}</b><span>${esc(t(s.key))}</span></li>
+            `).join("")}
+          </ul>
+          ${a.stats_course
+            // Sin el curso, cuatro numeros se leen como el total de ocho
+            // años de programa, y son de uno.
+            ? `<p class="feature-statsnote">${esc(t("atenea.course"))}</p>` : ""}
+        </div>
       </div>
       <div class="feature-body">
         <p>${A.text}</p>

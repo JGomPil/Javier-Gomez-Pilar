@@ -1015,10 +1015,16 @@
           x.team ? t("pid.team").replace("{n}", x.team) : "",
           x.coord ? `${t("pid.coord")}: ${x.coord}` : "",
         ].filter(Boolean).join(" \u00b7 ");
+        /* Si los materiales estan depositados, el enlace: es lo que
+           permite comprobar que el proyecto produjo algo. */
+        const dep = (x.uvadoc || []).map((h, i) => `<a
+          href="https://uvadoc.uva.es/handle/${esc(h)}" rel="noopener"
+          >${esc(t("tfg.uvadoc"))}${(x.uvadoc || []).length > 1 ? ` ${i + 1}` : ""}</a>`)
+          .join(" \u00b7 ");
         return `
         <div class="course">
           <b>${esc(x[state.lang])}</b>
-          <span>${esc(pie)}</span>
+          <span>${esc(pie)}${dep ? ` \u00b7 ${dep}` : ""}</span>
           ${x.rating ? `<em class="rated">${esc(t("pid.rated"))} `
             + `<b>${esc(x.rating)}</b></em>` : ""}
           ${x.score ? `<em class="rated"><b>${esc(t("pid.score")
@@ -1106,10 +1112,17 @@
           x.online ? t("teach.online") : "",
           L.from,
         ].filter(Boolean).join(" · ");
+        /* El ISBN de las actas convierte el taller en publicacion, y
+           el enlace del deposito deja comprobarlo. */
+        const extra = [
+          x.isbn ? `ISBN ${esc(x.isbn)}` : "",
+          x.uvadoc ? `<a href="https://uvadoc.uva.es/handle/${esc(x.uvadoc)}"
+            rel="noopener">${esc(t("tfg.uvadoc"))}</a>` : "",
+        ].filter(Boolean).join(" \u00b7 ");
         return `
           <div class="course">
             <b>${esc(L.name)}</b>
-            <span>${esc(pie)}</span>
+            <span>${esc(pie)}${extra ? ` \u00b7 ${extra}` : ""}</span>
           </div>`;
       }).join("");
   }
@@ -1209,6 +1222,12 @@
                 <span>`
                   + (x.student ? `${esc(x.student)} \u00b7 ` : "")
                   + `${esc(x.degree[state.lang])} \u00b7 ${esc(x.course)}`
+                  /* El enlace al deposito: la evidencia mas limpia de
+                     que el trabajo existe y de quien lo dirigio. */
+                  + (x.uvadoc
+                      ? ` \u00b7 <a href="https://uvadoc.uva.es/handle/${esc(x.uvadoc)}"
+                           rel="noopener">${esc(t("tfg.uvadoc"))}</a>`
+                      : "")
                   + `</span>
               </li>`).join("")}
           </ol>

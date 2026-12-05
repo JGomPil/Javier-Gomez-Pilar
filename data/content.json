@@ -266,7 +266,8 @@
    "cv.pick.summary": "Resumen del currículum",
    "cv.pick.indic": "Indicadores de calidad",
    "proj.contracts": "Contratos de transferencia",
-   "tool.code": "ver el código"
+   "tool.code": "ver el código",
+   "tfg.uvadoc": "en UVaDOC"
   },
   "en": {
    "skip": "Skip to content",
@@ -527,7 +528,8 @@
    "cv.pick.summary": "CV summary",
    "cv.pick.indic": "Quality indicators",
    "proj.contracts": "Transfer contracts",
-   "tool.code": "see the code"
+   "tool.code": "see the code",
+   "tfg.uvadoc": "in UVaDOC"
   }
  },
  "epigraph": {
@@ -1740,7 +1742,7 @@
    "student": "José Llópiz Castedo",
    "es": "Conectividad funcional evaluada por electroencefalografía en migraña",
    "en": "Functional connectivity assessed by electroencephalography in migraine",
-   "uvadoc": "https://uvadoc.uva.es/entities/publication/2e999b84-5b54-44ae-807a-015966ba8901"
+   "uvadoc": "10324/36390"
   },
   {
    "kind": "tfg",
@@ -1831,6 +1833,19 @@
    "student": "Miguel Fernández Garrote",
    "es": "Grupo de Ingeniería Biomédica, Universidad de Valladolid",
    "en": "Biomedical Engineering Group, Universidad de Valladolid"
+  },
+  {
+   "kind": "tfg",
+   "course": "2015/16",
+   "degree": {
+    "es": "Medicina",
+    "en": "Medicine"
+   },
+   "student": "José María Caso Laviana",
+   "es": "Electroencefalografía avanzada en migraña: estudio piloto",
+   "en": "Advanced electroencephalography in migraine: a pilot study",
+   "cosup": "Ángel Luis Guerrero Peral",
+   "uvadoc": "10324/18568"
   }
  ],
  "teaching_guides": {
@@ -2093,7 +2108,10 @@
      "Javier Gómez Pilar",
      "Clara García Vicente"
     ],
-    "score": 90
+    "score": 90,
+    "uvadoc": [
+     "10324/76345"
+    ]
    },
    {
     "course": "2024/25",
@@ -2153,7 +2171,11 @@
     "call": "PID",
     "es": "Desarrollo y evaluación del modelo de aprendizaje inverso (flipped classroom) en la docencia de la asignatura Tratamiento de Señales Biomédicas",
     "en": "Developing and assessing the flipped classroom model in the teaching of Biomedical Signal Processing",
-    "rating": "Destacado"
+    "rating": "Destacado",
+    "uvadoc": [
+     "10324/37167",
+     "10324/37168"
+    ]
    }
   ]
  },
@@ -2530,7 +2552,8 @@
      "name": "2nd Workshop for final-year and master’s project students",
      "role": "Coordinator",
      "from": ""
-    }
+    },
+    "isbn": "978-84-09-26160-4"
    },
    {
     "date": "2019-11-27",
@@ -2558,7 +2581,9 @@
      "name": "1st Workshop for final-year and master’s project students: making effective use of ICT tools",
      "role": "Coordinator and trainer",
      "from": "From the “New approaches to supervising final-year projects” teaching innovation project"
-    }
+    },
+    "isbn": "978-84-09-10918-0",
+    "uvadoc": "10324/37116"
    },
    {
     "date": "2016-04-28",

@@ -898,6 +898,19 @@ y los dos salen en la web, en el pie de su sección. Con eso queda cumplido el c
 general 5 del Anexo I: repositorio de acceso abierto, identificador persistente y
 licencia aprobada por la Open Source Initiative.
 
+## Lo que ya estaba depositado
+
+UVaDOC, el repositorio de la Universidad, guarda más cosas suyas de las que la web
+sabía. Una consulta a su API sacó **catorce trabajos dirigidos** con identificador
+permanente, entre ellos uno que no estaba en los datos: un TFG del Grado en Medicina de
+2016. También la memoria de ATENEA de 2024/25, firmada con él de primer autor; los dos
+anexos del proyecto de innovación del *flipped classroom*; y el libro de actas de la I
+Jornada de TFG, que es lo que le da su ISBN.
+
+Cada uno lleva ahora su `uvadoc` en `content.json` y su enlace en la web. Importa
+porque un depósito con identificador permanente es la evidencia más limpia que hay:
+dice que el trabajo existe, quién lo dirigió y cuándo, sin depender de un certificado.
+
 ## Elegir a mano
 
 La propuesta automática ordena por un criterio objetivo, y a veces el criterio

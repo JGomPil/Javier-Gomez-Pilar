@@ -1961,7 +1961,9 @@
     const items = (state.content.outreach || {}).items || [];
     host.innerHTML = `<ul class="out-list">` + items.map((o) => {
       const L = o[state.lang] || {};
-      const ano = String(o.date).slice(0, 4);
+      // Un "0000" en la columna del año queda peor que un hueco: hay
+      // una actividad cuyo triptico no lleva el año impreso.
+      const ano = o.year_unknown ? "" : String(o.date).slice(0, 4);
       const tit = o.url
         ? `<a href="${esc(o.url)}" rel="noopener">${esc(L.title)}</a>`
         : esc(L.title);

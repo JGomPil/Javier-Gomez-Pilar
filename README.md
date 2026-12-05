@@ -911,6 +911,20 @@ Cada uno lleva ahora su `uvadoc` en `content.json` y su enlace en la web. Import
 porque un depósito con identificador permanente es la evidencia más limpia que hay:
 dice que el trabajo existe, quién lo dirigió y cuándo, sin depender de un certificado.
 
+## La divulgación, que era el apartado flojo
+
+Tenía trece actividades y ninguna con alcance acreditado: entrevistas sin enlace y
+charlas sin datos. Tres trípticos lo resolvieron. Lo que se aporta ahora no son charlas
+sueltas sino **ponente invitado en las Reuniones Nacionales del Grupo de Estudio de
+Cefaleas de la SEN**, en 2024 y en 2026, único ponente no clínico de unos programas
+hechos de responsables de unidades de cefaleas de los grandes hospitales del país; y el
+**curso del 10.º aniversario de la Unidad de Cefaleas**, formación continuada del
+sistema público de salud, seis horas y cincuenta plazas.
+
+Que la sociedad científica vuelva a llamarte dos años después vale más que el acto en
+sí, y eso es lo que la narrativa dice. En reserva queda la charla del Día de la
+Cooperación Europea del proyecto MIGRAINEE: su tríptico no lleva el año impreso.
+
 ## Elegir a mano
 
 La propuesta automática ordena por un criterio objetivo, y a veces el criterio

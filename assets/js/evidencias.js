@@ -430,11 +430,23 @@
         tipos.fair ? fila("Ferias y jornadas de puertas abiertas", n(tipos.fair)) : null,
         tipos.video ? fila("Piezas audiovisuales", n(tipos.video)) : null,
       ], "#recognition",
-        propuesta(2, "las que tienen pieza publicada y alcance comprobable",
-                  out.filter((o) => o.url).slice(0, 2)
-                     .map((o) => trozo((o.es || {}).title || "",
-                                       [(o.es || {}).venue, (o.date || "").slice(0, 4)]
-                                         .filter(Boolean).join(" · "))))),
+        /* Una entrevista no acredita alcance; un triptico con horas,
+           plazas y destinatarios, si. Por eso el orden pone delante
+           las que tienen documento, y luego las que tienen enlace. */
+        propuesta(2, porQue(content, "1.2.3")
+                  || "las que tienen alcance documentado",
+                  elegidos(content, "1.2.3",
+                    out.slice().sort((a, b) =>
+                      ((b.evidence ? 2 : 0) + (b.hours ? 1 : 0) + (b.url ? 1 : 0))
+                      - ((a.evidence ? 2 : 0) + (a.hours ? 1 : 0) + (a.url ? 1 : 0)))
+                       .map((o) => trozo((o.es || {}).title || "",
+                                         [(o.es || {}).venue,
+                                          o.year_unknown ? "año por confirmar"
+                                            : (o.date || "").slice(0, 4),
+                                          o.hours ? `${String(o.hours).replace(".", ",")} h` : "",
+                                          o.seats ? `${n(o.seats)} plazas` : ""]
+                                           .filter(Boolean).join(" · "))),
+                    (x) => x).slice(0, 2))),
 
       apartado("1.3", "Estancias en universidades y centros de investigación",
                "0–30 puntos · máximo 3 contribuciones", stay ? [
@@ -675,7 +687,10 @@
   Promise.all([
     fetch("data/content.json").then((r) => r.json()),
     fetch("data/profile.json").then((r) => r.json()),
-  ]).then(([c, p]) => pinta(c, p)).catch(() => {
+  ]).then(([c, p]) => pinta(c, p)).catch((e) => {
+    // Sin esto, cualquier fallo al pintar queda mudo y solo se ve el
+    // aviso: la consola tiene que decir que se rompio.
+    console.error(e);
     $("#b1").innerHTML = "<p class='ap-nada'>No se han podido cargar los datos.</p>";
   });
 })();

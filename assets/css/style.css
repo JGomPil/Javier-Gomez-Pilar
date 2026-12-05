@@ -2521,3 +2521,4 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
   line-height: 1.5;
 }
 .ev-ok { margin: .8rem 0 0; font-size: .92rem; color: var(--ok, #15803d); }
+.ev-nota { margin: .45rem 0 0; font-size: .88rem; color: var(--muted); }

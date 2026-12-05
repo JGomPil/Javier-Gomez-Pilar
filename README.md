@@ -813,14 +813,20 @@ Si alguna vez ves un PDF o un Word en `git status`, para y revísalo.
 que puntúe: el manual de instrucciones de las comisiones (V2026.1.2, de 10 de
 julio de 2026) exige **nueve meses acumulados** de docencia, investigación o
 transferencia fuera de la universidad donde se defendió la tesis, y sin ellos
-la solicitud se inadmite sin que nadie mire los méritos. La página suma las
-estancias de `stays`, compara con los nueve y dice cuántos faltan. Hoy faltan
-cinco: solo está documentada la de Ottawa, de agosto a diciembre de 2017.
+la solicitud se inadmite sin que nadie mire los méritos.
 
-Computa cualquier actividad en una universidad o centro de investigación, antes
-o después de la tesis, y puede sumarse en periodos sueltos. Queda fuera la mera
-participación en proyectos conjuntos. Si aparecen más estancias, basta con
-añadirlas a `stays` y la cuenta se rehace sola.
+Aquí **hay exención legal**, y está escrita en `mobility` de `content.json`:
+la disposición transitoria quinta, apartado 3, de la LOSU exime a quien el 12
+de abril de 2023, fecha de entrada en vigor de la ley, estuviera contratado
+como Profesor Contratado Doctor en una universidad pública. Su contrato
+indefinido es del 10 de febrero de 2023, así que entra de lleno —letra b) del
+apartado «Requisito de movilidad» de la FAQ de ANECA V2026.1.0—. En la
+solicitud hay que marcarlo como exención legal y adjuntar el contrato o un
+certificado de la universidad.
+
+La página enseña igualmente los meses de estancia que hay en `stays`, porque
+siguen puntuando en el apartado 1.3, y si algún día `mobility.exempt` pasara a
+`false` volvería sola a contar cuántos faltan para los nueve.
 
 ## Que la encuentren
 

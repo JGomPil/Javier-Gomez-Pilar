@@ -2751,5 +2751,22 @@
    "{tesis} doctoral theses under supervision and {tfg} final-year projects, master's theses and supervised placements. Participation in {proyectos} competitively funded research projects: {europeos} international —one as co-PI—, {nacionales} national and {autonomicos} regional.",
    "{revisiones} reviews for {revistas} international journals between {revdesde} and {revhasta}, recorded in ORCID, plus the editorship of two special issues in JCR-indexed journals and the evaluation of research projects and of pre- and postdoctoral fellowship calls for agencies in Spain, Switzerland, Serbia and Canada. {premios} awards and distinctions, one international patent, {software} intellectual property records and {contratos} transfer contracts with companies."
   ]
+ },
+ "mobility": {
+  "_readme": "El requisito de movilidad de la acreditacion a PTU. Esta exento por la disposicion transitoria quinta, apartado 3, de la LOSU: el 12 de abril de 2023, fecha de entrada en vigor de la ley, ya estaba contratado como Profesor Contratado Doctor en la UVa (contrato indefinido desde el 10/02/2023, segun el CVN). Lo recoge la FAQ de ANECA V2026.1.0, apartado \"Requisito de movilidad\", letra b). En la solicitud hay que marcar la opcion a) —exencion legal— y adjuntar el contrato o un certificado de la universidad. Si algun dia dejase de valer, los meses acreditables se cuentan solos desde stays.",
+  "exempt": true,
+  "required_months": 9,
+  "since": "2023-02-10",
+  "on": "2023-04-12",
+  "es": {
+   "basis": "Disposición transitoria quinta, apartado 3, de la LOSU",
+   "why": "El 12 de abril de 2023, fecha de entrada en vigor de la LOSU, ya estaba contratado como Profesor Contratado Doctor en la Universidad de Valladolid, con contrato indefinido desde el 10 de febrero de 2023.",
+   "todo": "En la solicitud hay que marcar la exención legal y adjuntar el contrato o un certificado de la universidad que acredite la situación en esa fecha."
+  },
+  "en": {
+   "basis": "Fifth transitional provision, paragraph 3, of the Spanish Universities Act (LOSU)",
+   "why": "On 12 April 2023, when the Act came into force, he already held a permanent contract as Profesor Contratado Doctor at the University of Valladolid, in force since 10 February 2023.",
+   "todo": "The application must claim the statutory exemption and attach the contract or a certificate from the university."
+  }
  }
 }

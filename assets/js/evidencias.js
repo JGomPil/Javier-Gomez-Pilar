@@ -69,23 +69,39 @@
   }
 
   function movilidad(content) {
+    const cfg = content.mobility || {};
+    const L = cfg[document.documentElement.lang === "en" ? "en" : "es"] || {};
+    const exigidos = cfg.required_months || MESES_EXIGIDOS;
     const estancias = ((content.stays || {}).items || []);
     const meses = estancias.reduce(
       (t, e) => t + mesesEntre(e.start, e.end), 0);
     const redondo = Math.round(meses * 10) / 10;
-    const falta = Math.max(0, MESES_EXIGIDOS - meses);
-    const cumple = falta <= 0;
+    const falta = Math.max(0, exigidos - meses);
 
-    const filas = estancias.map((e) => fila(
+    const filas = [];
+    if (cfg.exempt) {
+      filas.push(fila("Situación", "Exento legalmente", L.basis || ""));
+      if (cfg.since) {
+        filas.push(fila("Contrato vigente el 12 de abril de 2023",
+                        "Profesor Contratado Doctor",
+                        `indefinido desde el ${fecha(cfg.since)}`));
+      }
+    }
+    estancias.forEach((e) => filas.push(fila(
       e.centre,
       `${Math.round(mesesEntre(e.start, e.end) * 10) / 10} meses`,
-      `${fecha(e.start)} a ${fecha(e.end)} · ${e.city}`));
+      `${fecha(e.start)} a ${fecha(e.end)} · ${e.city}`)));
+    filas.push(fila("Movilidad acreditable", `${redondo} meses`,
+                    cfg.exempt ? "no hace falta justificarla"
+                               : `de los ${exigidos} exigidos`));
 
-    filas.push(fila("Acumulado acreditable", `${redondo} meses`,
-                    `de los ${MESES_EXIGIDOS} exigidos`));
-
-    const aviso = cumple
-      ? `<p class="ev-ok">Cumple el requisito: ${redondo} meses acumulados.</p>`
+    // Exento o no, la regla es la misma: sin movilidad no se entra a
+    // mirar un solo merito. Por eso este apartado va el primero y dice
+    // de que pie cojea.
+    const aviso = cfg.exempt
+      ? `<p class="ev-ok"><b>Exento del requisito de movilidad.</b>
+         ${esc(L.why || "")}</p>
+         <p class="ev-nota">${esc(L.todo || "")}</p>`
       : `<p class="ev-falta"><b>Faltan ${Math.round(falta * 10) / 10} meses.</b>
          Sin los nueve, la solicitud se inadmite y la comisión no llega a
          evaluar los méritos. Computa toda actividad de docencia,
@@ -93,12 +109,10 @@
          de Valladolid y se desarrolle en una universidad o centro de
          investigación, antes o después de la tesis, y puede sumarse en
          periodos sueltos. Queda fuera la mera participación en proyectos
-         conjuntos. Hay además supuestos de exención y de dispensa por
-         discapacidad, enfermedad, conciliación o cuidados, según la
-         resolución de ANECA de 28 de febrero de 2024.</p>`;
+         conjuntos.</p>`;
 
     return `
-      <section class="ap${cumple ? "" : " ap-aviso"}">
+      <section class="ap${cfg.exempt ? "" : " ap-aviso"}">
         <h3><span class="ap-num">—</span> Nueve meses fuera de la universidad
           de la tesis <span class="ap-pts">requisito, no puntúa</span></h3>
         <dl class="ap-list">${filas.join("")}</dl>

@@ -3318,9 +3318,9 @@
       "name": "Proyectos y contratos",
       "min": 0,
       "max": 30,
-      "low": 4,
-      "high": 10,
-      "basis": "El criterio dice que la participación como miembro del equipo durante 3 años en convocatorias competitivas estatales podrá valorarse con 2 puntos, y como IP con 10. En los veintitrés proyectos figura como miembro del equipo, no como IP, así que tres contribuciones valen del orden de 6 puntos. Es el apartado donde más puntos se dejan sin coger, y el único remedio es ser IP de un proyecto estatal."
+      "low": 12,
+      "high": 22,
+      "basis": "Corregido el 5 de diciembre: antes decía 4–10 por haber contado mal los roles. Hay dos contribuciones de dirección. NET4SLEEP, co-IP de un proyecto europeo Interreg POCTEP con FEDER, 2023–2026, con coordinación científica y económica de una red de nueve investigadores y 693.212 € de presupuesto conjunto; y el proyecto de la Junta de Castilla y León con FSE+, 2026–2030, como director, con 113.700 €. El criterio tasa en 10 puntos la participación de tres años como IP en convocatoria competitiva estatal: un europeo con esa dotación y esa coordinación no vale menos. La tercera contribución sería uno de los ocho estatales como miembro del equipo, que el criterio tasa en 2. De ahí 10 + 10 + 2, con margen al alza si valoran el europeo por encima de una estatal y a la baja si el de la Junta, recién empezado, no se considera de tres años cumplidos."
      },
      {
       "num": "1.2.1",
@@ -3363,8 +3363,8 @@
       "name": "Otros méritos",
       "min": 0,
       "max": 10,
-      "low": 3,
-      "high": 6,
+      "low": 4,
+      "high": 10,
       "basis": "Tres contribuciones: la edición de números especiales, las dos ayudas concedidas y no disfrutadas, los premios. Sin valor orientativo publicado."
      }
     ]

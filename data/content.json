@@ -3182,7 +3182,7 @@
     "Tutorización de Trabajos",
     "memoria de verificación"
    ],
-   "why": "Caben tres y hay cinco candidatas, de modo que la decisión es qué dejar fuera. Entran ATENEA, que son seis proyectos encadenados en ocho años con dos Excelente, dos Destacado, memoria depositada y un premio de la Universidad; la línea de tutorización de TFG y TFM, que acabó en dos libros de actas con ISBN y en una plataforma con DOI que sigue en uso; y el diseño de la memoria de verificación del Grado en Ingeniería Biomédica, porque el criterio nombra expresamente el «diseño de nuevas titulaciones» y porque diseñar un grado entero no se compara con un proyecto de aula. Quedan fuera la línea clínica con Anestesiología, que es la primera suplente si la memoria de verificación no se puede documentar bien, y el aprendizaje inverso, que es un solo proyecto."
+   "why": "Caben tres y hay cinco candidatas. Entran ATENEA, que son seis proyectos encadenados de 2019/20 a 2026/27 con dos Excelente, dos Destacado, memoria depositada en acceso abierto y el Premio a la Innovación en Mentoría de la Universidad; la línea de tutorización de TFG y TFM, que acabó en dos libros de actas con ISBN y en una plataforma con DOI que sigue en uso; y el diseño de la memoria de verificación del Grado en Ingeniería Biomédica. La tercera estuvo en duda hasta que se confirmó que hay quien certifique la participación, y se decide a su favor por tres razones. El criterio nombra el «diseño de nuevas titulaciones» como categoría propia del apartado, no como un proyecto más. Las tres contribuciones quedan así de naturaleza distinta —un programa de mentoría, una línea de tutorización con publicación y software, y el diseño de un título—, y tres proyectos de aula más habrían sido repetir lo mismo una tercera vez. Y el alcance no se compara: un grado entero, tres centros, verificado, con plan de estudios en el BOE y acreditación renovada en 2025. Queda fuera la línea clínica con Anestesiología, que no se pierde: los doce proyectos se declaran en el párrafo de contexto del apartado, con sus ocho calificaciones, de modo que la comisión ve el volumen aunque solo tres se desarrollen. Reubicarla en el 2.4 seria peor que dejarla ahi, porque el 2.4 es para lo que no cabe en los apartados anteriores y un proyecto de innovacion cabe en el 2.2.2: mover un merito de apartado por conveniencia del cupo se ve, y no cuenta dos veces."
   }
  },
  "degree_design": {
@@ -3191,19 +3191,24 @@
    {
     "es": {
      "title": "Memoria de verificación del Grado en Ingeniería Biomédica",
-     "role": "Participación en la elaboración",
-     "what": "Elaboración de la memoria de verificación del título, que fija las competencias, los módulos, las materias y los sistemas de evaluación del grado."
+     "role": "Miembro del grupo de trabajo del área de Teoría de la Señal y Comunicaciones",
+     "what": "Elaboración de la memoria de verificación del título, que fija las competencias, los módulos, las materias y los sistemas de evaluación del grado. La memoria la impulsaron tres centros —Facultad de Medicina, Escuela de Ingenierías Industriales y E.T.S. de Ingenieros de Telecomunicación— y se articuló en un grupo de coordinación, una Comisión Técnica, una Comisión Médica y grupos de trabajo por área de conocimiento. Participé en el del área de Teoría de la Señal y Comunicaciones. El título se verificó en 2018, su plan de estudios se publicó en el BOE por Resolución de 20 de febrero de 2020 y su acreditación se renovó en 2025."
     },
     "en": {
      "title": "Verification report of the Degree in Biomedical Engineering",
-     "role": "Contributor to its drafting",
+     "role": "Member of the Signal Theory and Communications working group",
      "what": "Drafting of the degree’s verification report, which sets out the competences, modules, subjects and assessment systems of the programme."
     },
     "centre": "Universidad de Valladolid",
     "year": 2018,
     "how_to_prove": "Certificado de Roberto Hornero Sanchez, que consta en la memoria como responsable del titulo (pagina 5) y como coordinador general de la propuesta (pagina 40), haciendo constar la participacion en el grupo de trabajo del area de Teoria de la Señal y Comunicaciones. Conviene que el certificado cite las paginas 40 y 41 de la memoria, donde se describe la existencia de esos grupos: asi el certificado y el documento publico encajan y no hay que creer a nadie bajo palabra. Alternativa, si tambien se participo: la modificacion posterior del titulo o la renovacion de la acreditacion de 2025, que acreditaria la Comision Academica del Titulo.",
     "url": "https://www.eii.uva.es/titulaciones/grados/planes/637.pdf",
-    "risk": "Sin ese certificado esta contribucion no se sostiene, porque el evaluador puede abrir la memoria y no encontrar el nombre. En ese caso, la plaza del cupo es para la linea clinica con Anestesiologia."
+    "boe": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-3219",
+    "certificate": {
+     "ok": true,
+     "who": "Roberto Hornero Sánchez",
+     "note": "Comprometido: lo firma sin problema. Falta pedirlo y, sobre todo, redactarlo con las dos cosas que no pueden faltar, que estan en el borrador 24 de la carpeta de documentos: la cita de las paginas 40 y 41 de la memoria, para que el certificado y el documento publico encajen en lugar de contradecirse, y el detalle de en que se trabajo, con las asignaturas por su nombre."
+    }
    }
   ]
  },

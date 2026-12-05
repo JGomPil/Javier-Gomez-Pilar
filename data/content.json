@@ -1082,7 +1082,7 @@
     "summary": "Competitive regional project funded by the Health Department of the regional government of Castilla y León under its Biomedicine, Health Management and Social Healthcare programme. Carried out with the Zamora Alzheimer's Relatives and Friends Association and Río Hortega University Hospital, it contrasts the improvement recorded by clinical scales after a non-pharmacological therapy with objective changes in the participants' brain activity, a question seldom addressed when such interventions are evaluated and decisive in supporting their indication.",
     "mine": "Member of the research team throughout the project, as a pre-doctoral researcher. I took responsibility for analysing the electroencephalographic recordings before and after the intervention: computing spectral parameters and complexity measures, within-subject statistical testing, and studying their correspondence with the evolution of cognitive scores. Working with care organisations on this project consolidated a line of objective evaluation of non-pharmacological therapies that the group has maintained since."
    },
-   "label": "Alzhéimer terapias",
+   "label": "Terapias no farmacológicas",
    "scope": "autonomico",
    "ip": "Carlos Gómez Peña",
    "amount": 10028,
@@ -1091,32 +1091,6 @@
    "start": "2015-01-01",
    "end": "2015-12-31",
    "dates_src": "cvn"
-  },
-  {
-   "acronym": "",
-   "role": "researcher",
-   "from": "2014",
-   "to": "2022",
-   "funder": "Contrato art. 60 · ISCIII, SEPAR, Hospital Clínico Universitario y otros",
-   "es": {
-    "title": "STR - Tratamiento de Señales Biomédicas",
-    "note": "Contrato del artículo 60 que agrupa la financiación de varias entidades: ISCIII, SEPAR, Hospital Clínico Universitario de Valladolid, ASPACE Salamanca y el clúster SIVI.",
-    "summary": "Contrato de investigación al amparo del artículo 60 de la Ley de la Ciencia que agrupó durante casi nueve años la actividad de tratamiento de señales biomédicas encargada al grupo por el Instituto de Salud Carlos III, la Sociedad Española de Neumología y Cirugía Torácica, el Hospital Clínico Universitario de Valladolid, ASPACE Salamanca y el clúster SIVI. Cubrió desarrollos de análisis de señal para escenarios clínicos diversos, desde el estudio de los trastornos respiratorios del sueño hasta la evaluación de la actividad cerebral en población con discapacidad, con entregables sujetos a los plazos y las especificaciones de cada entidad contratante.",
-    "mine": "Participación como miembro del equipo de investigación a lo largo del contrato, en etapa predoctoral primero y como doctor después. Asumí los análisis de señal de varios de los encargos, principalmente los relacionados con electroencefalografía y sueño: preparación y depuración de los registros, extracción de parámetros espectrales y no lineales y elaboración de los informes técnicos entregados a las entidades financiadoras. Esta actividad acredita la vertiente de transferencia de mi trabajo, con resultados entregados directamente a sociedades científicas y servicios asistenciales."
-   },
-   "en": {
-    "title": "STR - Biomedical Signal Processing",
-    "note": "Article 60 contract pooling funding from several bodies: ISCIII, SEPAR, Valladolid University Hospital, ASPACE Salamanca and the SIVI cluster.",
-    "summary": "Research contract under article 60 of the Spanish Science Act that brought together, for almost nine years, the biomedical signal processing work commissioned from the group by the Carlos III Health Institute, the Spanish Society of Pulmonology and Thoracic Surgery, the Clinical University Hospital of Valladolid, ASPACE Salamanca and the SIVI cluster. It covered signal analysis developments for diverse clinical settings, from sleep-disordered breathing to the assessment of brain activity in people with disabilities, with deliverables subject to each contracting body's deadlines and specifications.",
-    "mine": "Member of the research team over the course of the contract, first as a pre-doctoral researcher and later as a doctor. I took on the signal analysis for several of the commissions, mainly those involving electroencephalography and sleep: preparing and cleaning the recordings, extracting spectral and non-linear parameters, and writing the technical reports delivered to the funding bodies. This activity evidences the transfer side of my work, with results delivered directly to scientific societies and care services."
-   },
-   "label": "STR",
-   "scope": "nacional",
-   "ip": "Roberto Hornero Sánchez",
-   "amount": 116065,
-   "amount_basis": "uva",
-   "start": "2014-03-01",
-   "end": "2022-12-31"
   },
   {
    "acronym": "",
@@ -1160,7 +1134,7 @@
     "summary": "Competitive regional project funded by the Health Department of the regional government of Castilla y León under its Biomedicine, Health Management and Social Healthcare programme, carried out with the Zamora Alzheimer's Relatives and Friends Association. It measures the effect of a recreational intervention on the cognitive status and the brain activity of people with Alzheimer's disease, in order to bring objective evidence to a type of intervention usually assessed only through scales administered by the centre's staff.",
     "mine": "Member of the research team throughout the project, as a pre-doctoral researcher. I took on the analysis of the participants' electroencephalographic activity before and after the programme: computing spectral and complexity parameters, statistical testing of the changes and comparison with the evolution of the cognitive scales. The work gave the group a pre-post evaluation protocol later reused in other studies of non-pharmacological intervention."
    },
-   "label": "Alzhéimer lúdico",
+   "label": "Intervención lúdica",
    "scope": "autonomico",
    "ip": "Carlos Gómez Peña",
    "amount": 8987,
@@ -2654,7 +2628,7 @@
   ]
  },
  "contracts": {
-  "_readme": "Contratos de transferencia con empresa: el del articulo 83 de la LOU y el servicio tecnico repetitivo (STR) del articulo 60 de la LOSU, que es la misma figura con la ley nueva. No son convocatorias competitivas, asi que no van en la lista de proyectos ni en su contador, pero se enseñan al pie de esa lista ademas de con la patente y los registros, que es donde la acreditacion mira la transferencia. El del 83, certificado en fuentes/AcreditacionMeritos_JavierGomezPilar.pdf, paginas 191 a 193; el STR, en el portal de la ciencia de la UVa.",
+  "_readme": "Contratos de transferencia: los del articulo 83 de la LOU y del 60 de la LOSU o de la Ley de la Ciencia, que son la misma figura segun la ley con que se firmaran, incluido el servicio tecnico repetitivo (STR). No son convocatorias competitivas, asi que ninguno va en la lista de proyectos ni en su contador ni en la cronologia: todos se enseñan al pie de esa lista, junto con la patente y los registros, que es donde la acreditacion mira la transferencia. El criterio tiene que ser el mismo para los tres, porque el STR estuvo un tiempo contado como proyecto y eso inflaba el contador y metia una barra que no era de una convocatoria. El del 83, certificado en fuentes/AcreditacionMeritos_JavierGomezPilar.pdf, paginas 191 a 193; los otros, en el portal de la ciencia de la UVa.",
   "items": [
    {
     "role": "ip",
@@ -2721,6 +2695,34 @@
      "role": "Co-director"
     },
     "portal_id": "165822"
+   },
+   {
+    "role": "researcher",
+    "start": "2014-03-01",
+    "end": "2022-12-31",
+    "amount": 116065,
+    "amount_basis": "uva",
+    "company": "ISCIII, SEPAR, Hospital Clínico Universitario de Valladolid, ASPACE Salamanca y clúster SIVI",
+    "place": "España",
+    "label": "STR",
+    "ip": "Roberto Hornero Sánchez",
+    "scope": "nacional",
+    "es": {
+     "title": "STR - Tratamiento de Señales Biomédicas",
+     "what": "Contrato de investigación al amparo del artículo 60 de la Ley de la Ciencia que agrupó durante casi nueve años la actividad de tratamiento de señales biomédicas encargada al grupo por el Instituto de Salud Carlos III, la Sociedad Española de Neumología y Cirugía Torácica, el Hospital Clínico Universitario de Valladolid, ASPACE Salamanca y el clúster SIVI. Cubrió desarrollos de análisis de señal para escenarios clínicos diversos, desde el estudio de los trastornos respiratorios del sueño hasta la evaluación de la actividad cerebral en población con discapacidad, con entregables sujetos a los plazos y las especificaciones de cada entidad contratante.",
+     "law": "Contrato del artículo 60 de la Ley de la Ciencia",
+     "role": "Miembro del equipo",
+     "mine": "Participación como miembro del equipo de investigación a lo largo del contrato, en etapa predoctoral primero y como doctor después. Asumí los análisis de señal de varios de los encargos, principalmente los relacionados con electroencefalografía y sueño: preparación y depuración de los registros, extracción de parámetros espectrales y no lineales y elaboración de los informes técnicos entregados a las entidades financiadoras. Esta actividad acredita la vertiente de transferencia de mi trabajo, con resultados entregados directamente a sociedades científicas y servicios asistenciales.",
+     "note": "Contrato del artículo 60 que agrupa la financiación de varias entidades: ISCIII, SEPAR, Hospital Clínico Universitario de Valladolid, ASPACE Salamanca y el clúster SIVI."
+    },
+    "en": {
+     "title": "STR - Biomedical Signal Processing",
+     "what": "Research contract under article 60 of the Spanish Science Act that brought together, for almost nine years, the biomedical signal processing work commissioned from the group by the Carlos III Health Institute, the Spanish Society of Pulmonology and Thoracic Surgery, the Clinical University Hospital of Valladolid, ASPACE Salamanca and the SIVI cluster. It covered signal analysis developments for diverse clinical settings, from sleep-disordered breathing to the assessment of brain activity in people with disabilities, with deliverables subject to each contracting body's deadlines and specifications.",
+     "law": "Article 60 research contract (Spanish Science Act)",
+     "role": "Team member",
+     "mine": "Member of the research team over the course of the contract, first as a pre-doctoral researcher and later as a doctor. I took on the signal analysis for several of the commissions, mainly those involving electroencephalography and sleep: preparing and cleaning the recordings, extracting spectral and non-linear parameters, and writing the technical reports delivered to the funding bodies. This activity evidences the transfer side of my work, with results delivered directly to scientific societies and care services.",
+     "note": "Article 60 contract pooling funding from several bodies: ISCIII, SEPAR, Valladolid University Hospital, ASPACE Salamanca and the SIVI cluster."
+    }
    }
   ]
  },

@@ -167,6 +167,57 @@
     no_aplica: ["no hace falta", "ap-na"],
   };
 
+  // El pronostico. No predice a la comision: aplica los valores
+  // orientativos que ANECA publica para que uno se autoevalue.
+  function pronostico(content) {
+    const E = content.estimate || {};
+    if (!E.blocks) return "";
+    const TOPE = { "1.2": 40 };
+    const bloque = (B) => {
+      const filas = (B.items || []).map((x) => {
+        const r = x.low === x.high ? n(x.low) : `${n(x.low)}–${n(x.high)}`;
+        return `<li class="ap-f"><span class="ap-k">${esc(x.num)} ${esc(x.name)}</span>`
+          + `<span class="ap-v">${x.high === 0 ? "—" : r}`
+          + `<span class="ap-cupo-n"> de ${n(x.max)}</span></span>`
+          + `<span class="ap-n">${esc(x.basis)}</span></li>`;
+      }).join("");
+      let lo = 0, hi = 0;
+      (B.items || []).forEach((x) => { lo += x.low; hi += x.high; });
+      // el 1.2 topa en 40 aunque sus tres subapartados sumen mas
+      const g12 = (B.items || []).filter((x) => String(x.num).startsWith("1.2"));
+      if (g12.length) {
+        const s = g12.reduce((a, x) => a + x.high, 0);
+        if (s > TOPE["1.2"]) hi -= s - TOPE["1.2"];
+      }
+      if (hi > B.max) hi = B.max;
+      if (lo > B.max) lo = B.max;
+      const ok = lo >= B.min;
+      return `<section class="ap"><h3>Bloque ${esc(B.num)} · ${esc(B.name)}</h3>`
+        + `<p class="ap-cupo-t">mínimo ${n(B.min)} · máximo ${n(B.max)}`
+        + `${B.cap_note ? " · " + esc(B.cap_note) : ""}</p>`
+        + `<ul class="ap-fs">${filas}</ul>`
+        + `<p class="ap-cupo"><b>Estimación: ${n(lo)}–${n(hi)}.</b> `
+        + `${ok ? "La suficiencia se alcanza." : "Ojo: no llega al mínimo."}</p></section>`;
+    };
+    const V = E.verdict || {};
+    const veredicto = [
+      ["La suficiencia", V.suficiencia],
+      ["La excelencia investigadora", V.excelencia_investigadora],
+      ["La excelencia docente", V.excelencia_docente],
+      ["Para qué vale la excelencia", V.para_que_vale_la_excelencia],
+    ].filter((x) => x[1]).map((x) =>
+      `<li class="ap-f"><span class="ap-k">${esc(x[0])}</span>`
+      + `<span class="ap-n">${esc(x[1])}</span></li>`).join("");
+    const riesgos = (E.risks || []).map((r) =>
+      `<li class="ap-f"><span class="ap-k">${esc(r.what)}</span>`
+      + `<span class="ap-v">${esc(r.level)}</span>`
+      + `<span class="ap-n">${esc(r.why)} <b>Qué hacer:</b> ${esc(r.fix)}</span></li>`).join("");
+    return (E.blocks || []).map(bloque).join("")
+      + `<section class="ap"><h3>Lo que significa</h3><ul class="ap-fs">${veredicto}</ul></section>`
+      + `<section class="ap"><h3>Lo que podría salir mal</h3><ul class="ap-fs">${riesgos}</ul>`
+      + `<p class="ap-cupo">${esc(E._readme || "")}</p></section>`;
+  }
+
   function papeles(content) {
     const items = ((content.paperwork || {}).items || []);
     if (!items.length) return "";
@@ -715,6 +766,7 @@
     ];
 
     $("#b0").innerHTML = movilidad(content);
+    $("#b8").innerHTML = pronostico(content);
     $("#b9").innerHTML = papeles(content);
     // El indice va al final: necesita que los apartados ya se hayan
     // creado, porque se construye con ellos.

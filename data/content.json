@@ -3085,6 +3085,11 @@
   "_readme": "Lo que hay que llevar a la solicitud. La lista preceptiva es la del apartado 4.3 del procedimiento de evaluacion del Programa Academia de 31 de marzo de 2024: hoja de servicios, certificacion de meritos de docencia con el autoinforme, declaracion de veracidad, documentos de la exencion de movilidad y vida laboral, mas la solicitud y el CVA del 4.2. Lo demas no se adjunta, porque el articulo 19.4 presume veraz lo declarado en el CV, pero ANECA selecciona aleatoriamente un porcentaje de solicitudes, y las comisiones pueden pedirlo a su criterio, con diez dias habiles para responder y desistimiento si no se responde. Por eso \"no hace falta\" aqui significa \"no se adjunta\", nunca \"no hay que tenerlo\".",
   "items": [
    {
+    "what": "Esperar al 10 de febrero de 2027 para firmar",
+    "state": "pendiente",
+    "note": "No es un papel, es una fecha, y es el riesgo mas serio de todo el expediente. El minimo de cuatro años de dedicacion docente a tiempo completo es imprescindible, no puntuable, y el contrato de Profesor Contratado Doctor empezo el 10 de febrero de 2023. La fecha que cuenta es la de la firma electronica de la solicitud. Antes de esa fecha, pedir el certificado de docencia y comprobar si recoge horas anteriores a 2023: si las recoge, el computo puede adelantarse."
+   },
+   {
     "what": "Solicitud telemática del Programa Academia",
     "for": "todos",
     "status": "falta",
@@ -3294,6 +3299,200 @@
     "amount": 95000,
     "taken": false,
     "ref": "CD22/00094"
+   }
+  ]
+ },
+ "estimate": {
+  "_readme": "Estimacion propia de la puntuacion, hecha con los valores orientativos que el documento de criterios de 20 de marzo de 2024 publica apartado por apartado. No es una prediccion de lo que hara la comision: es una autoevaluacion, que es para lo que ANECA dice que publica esos valores. Dos cosas que conviene no olvidar al leerla. La primera es que el apartado 1.2 tiene un maximo de 40 puntos para el conjunto de sus tres subapartados, de modo que con dos sexenios queda topado y la transferencia y la divulgacion ya no suman: lo dice la FAQ V2026.1.0 en su pagina 24 al responder por los cuatro sexenios de CU. La segunda es que el manual de instrucciones de las comisiones ordena puntuar \"exclusivamente en terminos de suficiencia\" y que \"el nivel 1 no reflejara una puntuacion superior a 50 puntos\", con dos excepciones: la excelencia investigadora, que exige 90 en el bloque 1, y la excelencia docente, que solo vale para Titulares de Escuela Universitaria y profesorado de INEF. Asi que lo normal es que la resolucion diga 50 y 50.",
+  "date": "2026-12-05",
+  "blocks": [
+   {
+    "num": "1",
+    "name": "Investigación, transferencia e intercambio",
+    "min": 50,
+    "max": 100,
+    "cap_note": "El apartado 1.2 topa en 40 para sus tres subapartados juntos.",
+    "items": [
+     {
+      "num": "1.1",
+      "name": "Proyectos y contratos",
+      "min": 0,
+      "max": 30,
+      "low": 4,
+      "high": 10,
+      "basis": "El criterio dice que la participación como miembro del equipo durante 3 años en convocatorias competitivas estatales podrá valorarse con 2 puntos, y como IP con 10. En los veintitrés proyectos figura como miembro del equipo, no como IP, así que tres contribuciones valen del orden de 6 puntos. Es el apartado donde más puntos se dejan sin coger, y el único remedio es ser IP de un proyecto estatal."
+     },
+     {
+      "num": "1.2.1",
+      "name": "Actividad investigadora",
+      "min": 30,
+      "max": 40,
+      "low": 40,
+      "high": 40,
+      "basis": "Dos sexenios de investigación reconocidos dan el máximo de forma automática. No hay nada que añadir ni que defender aquí."
+     },
+     {
+      "num": "1.2.2",
+      "name": "Transferencia e intercambio",
+      "min": 0,
+      "max": 20,
+      "low": 0,
+      "high": 0,
+      "basis": "La patente, los dos programas con DOI y los contratos del artículo 83 y del 60 valdrían puntos si el 1.2 no estuviera ya en su máximo por los sexenios. Con 40 en el 1.2.1, este subapartado no suma. Sigue haciendo falta para la narrativa y para el juicio cualitativo, y puntúa de verdad en el 2.1.3 como recurso educativo."
+     },
+     {
+      "num": "1.2.3",
+      "name": "Divulgación científica",
+      "min": 0,
+      "max": 10,
+      "low": 0,
+      "high": 0,
+      "basis": "Lo mismo: el criterio tasa una actividad de divulgación con impacto alto en 2 puntos, pero el apartado 1.2 ya está topado. Las dos líneas se alegan igual, porque la comisión motiva su juicio con la trayectoria y porque un expediente sin divulgación se nota."
+     },
+     {
+      "num": "1.3",
+      "name": "Estancias",
+      "min": 0,
+      "max": 30,
+      "low": 5,
+      "high": 8,
+      "basis": "El criterio tasa en 5 puntos una estancia internacional de 3 meses con resultados contrastables. La de Ottawa fue de cuatro meses, competitiva y con docencia y publicaciones detrás, así que algo por encima de 5."
+     },
+     {
+      "num": "1.4",
+      "name": "Otros méritos",
+      "min": 0,
+      "max": 10,
+      "low": 3,
+      "high": 6,
+      "basis": "Tres contribuciones: la edición de números especiales, las dos ayudas concedidas y no disfrutadas, los premios. Sin valor orientativo publicado."
+     }
+    ]
+   },
+   {
+    "num": "2",
+    "name": "Actividad docente",
+    "min": 50,
+    "max": 100,
+    "cap_note": "Los grupos topan en 45, 40, 15 y 10, y el bloque en 100.",
+    "items": [
+     {
+      "num": "2.1.1",
+      "name": "Dedicación docente",
+      "min": 25,
+      "max": 35,
+      "low": 25,
+      "high": 28,
+      "basis": "Mínimo imprescindible de 4 años a tiempo completo y 24 ECTS o 240 horas. Las horas están cubiertas con holgura, 613. Los cuatro años, justos: ver el riesgo de la fecha."
+     },
+     {
+      "num": "2.1.2",
+      "name": "Pluralidad y complejidad",
+      "min": 0,
+      "max": 6,
+      "low": 5,
+      "high": 6,
+      "basis": "Siete asignaturas, cinco titulaciones, tres centros, grado y máster, ingeniería y medicina. La FAQ permite además invocar aquí la dirección de TFG, TFM y prácticum."
+     },
+     {
+      "num": "2.1.3",
+      "name": "Recursos educativos",
+      "min": 0,
+      "max": 5,
+      "low": 4,
+      "high": 5,
+      "basis": "SimuLab y Thesis Manager, con licencia MIT, DOI de Zenodo y CITATION.cff. Aquí es donde los dos programas puntúan de verdad."
+     },
+     {
+      "num": "2.1.4",
+      "name": "Formación a lo largo de la vida",
+      "min": 0,
+      "max": 5,
+      "low": 2,
+      "high": 4,
+      "basis": "El curso de cefaleas, acreditado como formación continuada del sistema público de salud, y la docencia en títulos propios."
+     },
+     {
+      "num": "2.2.1",
+      "name": "Calidad de la actividad docente",
+      "min": 5,
+      "max": 15,
+      "low": 8,
+      "high": 12,
+      "basis": "Sin DOCENTIA, va por autoinforme: el Anexo III, con 4,7 sobre 5 en las encuestas, el artículo 5.1.a de la normativa de tramos docentes y el sistema de garantía de calidad certificado del centro."
+     },
+     {
+      "num": "2.2.2",
+      "name": "Proyectos de innovación docente",
+      "min": 0,
+      "max": 20,
+      "low": 12,
+      "high": 16,
+      "basis": "Doce proyectos, ocho con calificación, un premio de la Universidad y el diseño de la memoria de verificación de un grado. Es el apartado docente más fuerte."
+     },
+     {
+      "num": "2.2.3",
+      "name": "Formación docente recibida",
+      "min": 0,
+      "max": 5,
+      "low": 4,
+      "high": 5,
+      "basis": "Horas certificadas de sobra."
+     },
+     {
+      "num": "2.2.4",
+      "name": "Formación docente impartida",
+      "min": 0,
+      "max": 15,
+      "low": 6,
+      "high": 10,
+      "basis": "Las 79 horas de Ottawa, certificadas por Northoff, y las dos jornadas con ISBN."
+     },
+     {
+      "num": "2.3",
+      "name": "Tutorización reglada y no reglada",
+      "min": 5,
+      "max": 15,
+      "low": 12,
+      "high": 15,
+      "basis": "Tres tesis en dirección, catorce TFG y TFM con handle en UVaDOC, prácticas tuteladas, ATENEA y la Academia de Alumnos Internos. El grupo topa en 15 y se llega."
+     },
+     {
+      "num": "2.4",
+      "name": "Otros méritos de docencia",
+      "min": 0,
+      "max": 10,
+      "low": 0,
+      "high": 5,
+      "basis": "Sin decidir."
+     }
+    ]
+   }
+  ],
+  "verdict": {
+   "suficiencia": "Se alcanza en los dos bloques y no por poco. En investigación, los dos sexenios ponen 40 de los 50 necesarios y el resto sale de proyectos, estancia y otros méritos. En docencia, la estimación central ronda los 85.",
+   "excelencia_investigadora": "Fuera de alcance, y no por un margen estrecho. Hacen falta 90 en el bloque 1 y la estimación central está en 56. Con el 1.2 topado en 40, los 50 que faltan tendrían que salir de proyectos (máximo 30, pero como miembro de equipo valen 2 por contribución) y de estancias (máximo 30, a razón de 5 por cada tres meses, o sea unos dieciocho meses fuera). Ninguna de las dos cosas se arregla antes de presentar.",
+   "excelencia_docente": "Probablemente se rozaría, pero no sirve para nada en este caso: el manual solo la contempla para Titulares de Escuela Universitaria y profesorado de INEF, por la disposición adicional tercera del RD 678/2023.",
+   "para_que_vale_la_excelencia": "Para una cosa concreta y grande: el artículo 5.1.c.1 del RD 678/2023 permite pedir la acreditación a Catedrático de Universidad a quien tenga el doctorado con ocho años de antigüedad y haya justificado una trayectoria investigadora excelente en la acreditación a PTU. Doctor desde 2018, esos ocho años ya se cumplen. Con excelencia investigadora se podría pedir CU sin ser antes funcionario titular; sin ella, hay que ser PTU primero. Los criterios lo dicen con letra: \"se considerará que tienen tal trayectoria excelente quienes obtengan la acreditación a PTU con 90 puntos, como mínimo, en este Bloque 1\"."
+  },
+  "risks": [
+   {
+    "what": "Los cuatro años de dedicación docente",
+    "level": "alto",
+    "why": "Es un mínimo imprescindible, no una puntuación: \"Los mínimos expresados en cada tabla son imprescindibles para poder conseguir la acreditación\". El contrato de Profesor Contratado Doctor empezó el 10 de febrero de 2023, de modo que a 5 de diciembre de 2026 hay tres años y diez meses. Los contratos de investigador postdoctoral anteriores no cuentan como dedicación a tiempo completo, porque la FAQ exige que el contrato postdoctoral \"debe haberse obtenido en una convocatoria oficial como tal contrato postdoctoral\", y no es el caso.",
+    "fix": "No firmar la solicitud antes del 10 de febrero de 2027. La fecha que cuenta es la de la firma electrónica: \"La fecha de la firma electrónica de la solicitud será la fecha de inicio del procedimiento de acreditación\", y el procedimiento exige cumplir los requisitos en fecha anterior a la firma. Conviene además pedir el certificado de docencia de la Universidad y comprobar si recoge horas de cursos anteriores a 2023: si las recoge, el cómputo podría adelantarse."
+   },
+   {
+    "what": "La exención del requisito de movilidad",
+    "level": "bajo, con consecuencia máxima",
+    "why": "Sin movilidad no se mira ningún mérito. La exención es sólida, por la disposición transitoria quinta de la LOSU, pero hay que marcarla en el formulario y adjuntar el contrato. Si se tramitara como actividad de movilidad en lugar de exención, los cuatro meses de Ottawa quedarían muy por debajo de los nueve exigidos.",
+    "fix": "Marcar la exención legal, adjuntar el contrato de PCD y revisarlo antes de firmar."
+   },
+   {
+    "what": "Las inexactitudes que quedan",
+    "level": "medio",
+    "why": "El procedimiento es explícito: \"La inexactitud o falsedad de cualquier dato o información esencial determinará el sentido negativo de la resolución y la imposibilidad de presentar una nueva solicitud hasta transcurridos doce meses\". Quedan dos: la fila del Anexo III que suma 107,9 % y las tres piezas de prensa que el CVN atribuye a El Mundo siendo de Diario de Valladolid.",
+    "fix": "Corregir las dos antes de enviar. Ninguna es grave en sí; las dos son comprobables en un minuto."
    }
   ]
  }

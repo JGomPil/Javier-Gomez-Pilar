@@ -826,6 +826,11 @@ está hecho:
   cuelgue de un subdirectorio de github.io: los buscadores leen el de la
   raíz del dominio).
 
+El fichero `6b22deb38aee647d2de86b49c5657e91.txt` de la raíz es la clave de
+IndexNow: con ella se avisa a Bing —y de paso a Yandex, DuckDuckGo y los
+buscadores que beben de ellos— de que hay una página nueva, sin necesidad de
+cuenta ni de panel. No se borra: si desaparece, el aviso deja de valer.
+
 Lo que falta no está en el repositorio:
 
 1. **Search Console** (`search.google.com/search-console`): dar de alta la

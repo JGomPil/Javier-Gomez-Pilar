@@ -2995,7 +2995,7 @@
   ]
  },
  "paperwork": {
-  "_readme": "La documentacion de la solicitud. No se publica: esta aqui para que evidencias.html diga que hay y que falta. La lista no es una interpretacion del baremo: sale del recibo de presentacion de un compañero del mismo departamento que se acredito a PTU en julio de 2026 con dos sexenios de investigacion y ningun quinquenio docente, es decir, en la misma situacion. Lo que el no presento, no hace falta. \"status\": ok, parcial, falta o no_aplica.",
+  "_readme": "Lo que hay que llevar a la solicitud. La lista preceptiva es la del apartado 4.3 del procedimiento de evaluacion del Programa Academia de 31 de marzo de 2024: hoja de servicios, certificacion de meritos de docencia con el autoinforme, declaracion de veracidad, documentos de la exencion de movilidad y vida laboral, mas la solicitud y el CVA del 4.2. Lo demas no se adjunta, porque el articulo 19.4 presume veraz lo declarado en el CV, pero ANECA selecciona aleatoriamente un porcentaje de solicitudes, y las comisiones pueden pedirlo a su criterio, con diez dias habiles para responder y desistimiento si no se responde. Por eso \"no hace falta\" aqui significa \"no se adjunta\", nunca \"no hay que tenerlo\".",
   "items": [
    {
     "what": "Solicitud telemática del Programa Academia",
@@ -3049,7 +3049,7 @@
     "what": "Documentación de la estancia en la Universidad de Ottawa",
     "for": "1.3",
     "status": "ok",
-    "note": "Estaba dentro del dosier de la plaza y ya está extraída: certificado de realización de la Vicerrectora de Internacionalización (02/08/2017–02/12/2017), certificado del Vicerrector de Investigación con la ayuda competitiva de 3.200 € que la financió, y certificado de las 79 horas de docencia que firma Georg Northoff. Los tres, con CSV verificable los dos primeros. El de realización se emitió como «prácticas internacionales», que es la figura administrativa por la que se tramitó; si la comisión prefiere ver la palabra «estancia de investigación», lo más limpio es pedir a Northoff un certificado de research stay con las fechas."
+    "note": "No es documentación preceptiva —la movilidad está exenta por la LOSU y se acredita con el contrato—, pero es lo primero que pedirían si el 1.3 entra en una comprobación. Estaba dentro del dosier de la plaza y ya está extraída: certificado de realización de la Vicerrectora de Internacionalización (02/08/2017–02/12/2017), certificado del Vicerrector de Investigación con la ayuda competitiva de 3.200 € que la financió, y certificado de las 79 horas de docencia que firma Georg Northoff. Los tres, con CSV verificable los dos primeros. El de realización se emitió como «prácticas internacionales», que es la figura administrativa por la que se tramitó; si la comisión prefiere ver la palabra «estancia de investigación», lo más limpio es pedir a Northoff un certificado de research stay con las fechas."
    },
    {
     "what": "Anexo del contrato postdoctoral y vida laboral",

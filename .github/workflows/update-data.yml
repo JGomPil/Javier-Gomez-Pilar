@@ -50,9 +50,22 @@ jobs:
             git add data/profile.json index.html
             git commit -m "data: refresh bibliometrics ($(date -u +%Y-%m-%d))"
             git push
+            echo "cambio=si" >> "$GITHUB_ENV"
           else
             echo "No change in data/profile.json or index.html."
           fi
+
+      - name: Tell the search engines the page changed
+        # Solo cuando algo ha cambiado de verdad. IndexNow avisa a Bing
+        # —y de ahi a Yandex y DuckDuckGo— sin cuenta ni panel: basta
+        # con que la clave siga publicada en la raiz. Google no admite
+        # este aviso y descubre los cambios por su cuenta.
+        if: env.cambio == 'si'
+        run: |
+          CLAVE=6b22deb38aee647d2de86b49c5657e91
+          curl -sS --max-time 30 -o /dev/null -w "IndexNow: %{http_code}\n" \
+            "https://api.indexnow.org/indexnow?url=https%3A%2F%2Fjgompil.github.io%2F&key=$CLAVE&keyLocation=https%3A%2F%2Fjgompil.github.io%2F$CLAVE.txt" \
+            || echo "IndexNow no contesta; no es motivo para fallar."
 
       - name: Warn if the Portal has not answered for a month
         # El Portal de la Ciencia corta casi siempre las conexiones que

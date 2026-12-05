@@ -1965,7 +1965,7 @@
       // una actividad cuyo triptico no lleva el año impreso.
       const ano = o.year_unknown ? "" : String(o.date).slice(0, 4);
       const tit = o.url
-        ? `<a href="${esc(o.url)}" rel="noopener">${esc(L.title)}</a>`
+        ? `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(L.title)}</a>`
         : esc(L.title);
       return `<li>
         <span class="out-year">${esc(ano)}</span>

@@ -152,6 +152,26 @@
       <dd><b>${esc(cuanto)}</b>${nota ? ` <span>${esc(nota)}</span>` : ""}</dd>
     </div>`;
 
+  /* Meritos que aparecen en el archivo y no estan en ningun otro
+     sitio. No se alegan sin confirmarlos: aqui estan con la pagina
+     exacta del documento donde salieron. */
+  function pistas(content) {
+    const items = ((content.aneca_leads || {}).items || []);
+    if (!items.length) return "";
+    return `
+      <section class="ap">
+        <h3><span class="ap-num">?</span> Encontrado en el archivo, por confirmar
+          <span class="ap-pts">${items.length}</span></h3>
+        <dl class="ap-list">${items.map((x) => `
+          <div class="ap-row">
+            <dt><span class="ap-sello ap-med">confirmar</span> ${esc(x.what)}</dt>
+            <dd><b>${esc(x.for)}</b>
+              <span>${esc(x.why)}</span>
+              <span class="ap-cupo-n">${esc(x.source)}</span></dd>
+          </div>`).join("")}</dl>
+      </section>`;
+  }
+
   /* Lo que hay que llevar a la solicitud. Dos de los documentos no
      son certificados que pedir a nadie: hay que escribirlos, y el
      baremo los exige con la palabra "debera". */
@@ -625,7 +645,7 @@
     ];
 
     $("#b0").innerHTML = movilidad(content);
-    $("#b9").innerHTML = papeles(content);
+    $("#b9").innerHTML = pistas(content) + papeles(content);
     // El indice va al final: necesita que los apartados ya se hayan
     // creado, porque se construye con ellos.
     $("#ix").innerHTML = indice();

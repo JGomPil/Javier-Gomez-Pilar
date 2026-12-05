@@ -870,6 +870,20 @@ Sin DOCENTIA en el centro, el apartado 2.2.1 —un mínimo obligatorio de 5
 puntos— se evalúa con el autoinforme del Anexo III. Es la única vía, y por eso
 `self_report` deja constancia de que está preparado.
 
+## Lo que aparece en el archivo
+
+El dosier de la plaza de Profesor Contratado Doctor tiene 291 páginas y dentro hay
+méritos que no estaban en ningún otro sitio. Dos salieron al leerlo para rellenar la
+narrativa: una **acción de movilidad externa del CIBER-BBN** de dos meses en Ottawa,
+concedida en septiembre de 2021, que sería una segunda estancia en el apartado con más
+margen sin usar; y un **contrato Sara Borrell del ISCIII** concedido con 81 puntos en
+septiembre de 2022, que acredita evaluación externa favorable aunque no se disfrutara.
+
+Ninguno se alega sin confirmarlo, así que no van a los bloques de la web: están en
+`aneca_leads`, cada uno con la página exacta del documento donde apareció, y
+`evidencias.html` los pone delante de la lista de papeles. Cuando se confirme uno, su
+sitio es el bloque que le corresponda y de ahí se borra.
+
 ## Elegir a mano
 
 La propuesta automática ordena por un criterio objetivo, y a veces el criterio

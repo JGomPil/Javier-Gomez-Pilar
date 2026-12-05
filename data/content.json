@@ -2993,5 +2993,22 @@
     }
    }
   ]
+ },
+ "aneca_leads": {
+  "_readme": "Meritos encontrados en el archivo que no estan en ninguna otra parte y que hay que confirmar antes de alegarlos. No se publican en la web: solo salen en evidencias.html. Cuando se confirme uno, su sitio es el bloque que le corresponda y aqui se borra.",
+  "items": [
+   {
+    "what": "Acción de movilidad externa del CIBER-BBN: dos meses en la Mind, Brain Imaging and Neuroethics Research Unit de la University of Ottawa",
+    "for": "1.3",
+    "source": "Resolución de la convocatoria de Acciones de Movilidad Externa del CIBER-BBN, Madrid, 27 de septiembre de 2021, grupo CB19/01/00012. En fuentes/AcreditacionMeritos_JavierGomezPilar (1).pdf, páginas 254 y 255",
+    "why": "Sería una segunda estancia, y el apartado 1.3 admite tres y vale hasta 30 puntos: es el que tiene más margen sin usar. Hay que confirmar si llegó a realizarse y con qué fechas; el certificado de docencia que firma Georg Northoff es de octubre de 2022, lo que apunta a que sí"
+   },
+   {
+    "what": "Contrato Sara Borrell del Instituto de Salud Carlos III, expediente CD22/00094, concedido con 81 puntos y 95.000 €",
+    "for": "1.4",
+    "source": "Resolución de la Presidencia del ISCIII firmada el 16 de septiembre de 2022. En fuentes/AcreditacionMeritos_JavierGomezPilar (1).pdf, página 256",
+    "why": "Una ayuda posdoctoral competitiva concedida es mérito aunque no se disfrutara: acredita evaluación externa favorable. Hay que confirmar si se disfrutó, se renunció al firmar como Profesor Contratado Doctor en febrero de 2023, o qué pasó"
+   }
+  ]
  }
 }

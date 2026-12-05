@@ -3053,7 +3053,33 @@
    "Planificación de la docencia",
    "Desarrollo de la enseñanza",
    "Resultados de la enseñanza"
-  ]
+  ],
+  "accreditation": {
+   "_readme": "La acreditacion institucional de los centros donde imparte, que el criterio del apartado 2.2.1 nombra entre las evidencias alegables junto con \"la existencia de un sistema interno de garantia de la calidad certificado\". Verificado el 5 de diciembre de 2026.",
+   "items": [
+    {
+     "centre": "E.T.S. de Ingenieros de Telecomunicación",
+     "institutional": "2019-12-17",
+     "body": "Consejo de Universidades",
+     "sgic_renewed": "2026-07-14",
+     "sgic_body": "ACSUCYL, programa ELENCHOS",
+     "source": "https://www.tel.uva.es/informacion/calidad.htm",
+     "note": "La acreditacion institucional se concedio por cinco años y no consta publicada su renovacion; la certificacion del sistema interno de garantia de calidad si esta vigente, renovada el 14 de julio de 2026 con validez de seis años. Para el 2.2.1 conviene citar la segunda, que es la que el criterio nombra y la que esta en vigor."
+    },
+    {
+     "centre": "Escuela de Ingenierías Industriales",
+     "institutional": "2021-01-22",
+     "body": "Consejo de Universidades",
+     "source": "https://www.eii.uva.es/escuela/calidad/files/ACREDITACION_INSTITUCIONAL_EII_UVa.pdf",
+     "note": "Resolucion leida: la adopto la Comision de Verificacion y Acreditacion de Planes de Estudios en su sesion de 22 de enero de 2021, con CSV verificable en la sede del Ministerio."
+    },
+    {
+     "centre": "Facultad de Medicina",
+     "institutional": "",
+     "note": "No tiene acreditacion institucional publicada: buscada el 5 de diciembre de 2026 sin resultado. En el autoinforme hay que decir dos de los tres centros, no los tres."
+    }
+   ]
+  }
  },
  "paperwork": {
   "_readme": "Lo que hay que llevar a la solicitud. La lista preceptiva es la del apartado 4.3 del procedimiento de evaluacion del Programa Academia de 31 de marzo de 2024: hoja de servicios, certificacion de meritos de docencia con el autoinforme, declaracion de veracidad, documentos de la exencion de movilidad y vida laboral, mas la solicitud y el CVA del 4.2. Lo demas no se adjunta, porque el articulo 19.4 presume veraz lo declarado en el CV, pero ANECA selecciona aleatoriamente un porcentaje de solicitudes, y las comisiones pueden pedirlo a su criterio, con diez dias habiles para responder y desistimiento si no se responde. Por eso \"no hace falta\" aqui significa \"no se adjunta\", nunca \"no hay que tenerlo\".",

@@ -252,6 +252,10 @@ def main():
     cross = json.loads(CR.read_text(encoding="utf-8")) if CR and CR.exists() else {}
     dec = json.loads((RAIZ / "data/credit_declared.json").read_text(encoding="utf-8"))
     dec = dec.get("items", {})
+    # Resumenes escritos a mano. Ganan al abstract de la revista, que esta
+    # redactado para convencer a un revisor y no para leerse en una ficha.
+    rp = RAIZ / "data/resumenes.json"
+    mios = json.loads(rp.read_text(encoding="utf-8")).get("items", {}) if rp.exists() else {}
 
     out, conres = {}, 0
     for w in P["publications"]:
@@ -267,8 +271,9 @@ def main():
         # summary = lo que se enseña en castellano; summary_en, en ingles.
         # Si hay resumen escrito a mano se usa ese, y si no el abstract,
         # que esta en el idioma del articulo y vale para los dos.
-        res = (D or {}).get("summary") or abstract
-        res_en = (D or {}).get("summary_en") or abstract
+        M = mios.get(doi) or {}
+        res = M.get("es") or (D or {}).get("summary") or abstract
+        res_en = M.get("en") or (D or {}).get("summary_en") or abstract
         if res:
             conres += 1
         # Si el articulo declara quien hizo que, esa declaracion manda:
@@ -278,7 +283,7 @@ def main():
         out[clave] = {
             "summary": res,
             "summary_en": res_en,
-            "summary_own": bool((D or {}).get("summary")),
+            "summary_own": bool(M.get("es") or (D or {}).get("summary")),
             "mine": aportacion(a, r, 0, bool(D)),
             "mine_en": aportacion(a, r, 1, bool(D)),
             "credit": r,

@@ -750,11 +750,24 @@ def crossref_awards(dois: list[str]) -> dict[str, set[str]]:
         lote = dois[i:i + CROSSREF_LOTE]
         url = (f"{CROSSREF}?rows={CROSSREF_LOTE}&select=DOI,funder&filter="
                + quote(",".join("doi:" + d for d in lote), safe=":,/.-"))
-        try:
-            items = fetch_json(url)["message"]["items"]
-        except Exception as exc:                   # noqa: BLE001
-            print(f"  Crossref no contesta ({exc}); ese lote se queda sin "
-                  f"publicaciones de proyecto.", file=sys.stderr)
+        # Crossref responde 429 cuando su cola comun va cargada, y eso no
+        # significa que el DOI no declare ayudas: significa "vuelve luego".
+        # Rendirse al primer intento hacia que un dia cualquiera la cifra de
+        # publicaciones de proyecto se desplomara, la salvaguarda abortase la
+        # vuelta entera y la web se quedara sin actualizar por nada.
+        items = None
+        for intento in range(4):
+            try:
+                items = fetch_json(url)["message"]["items"]
+                break
+            except Exception as exc:               # noqa: BLE001
+                ultimo = exc
+                if intento < 3:
+                    time.sleep(5 * (intento + 1))
+        if items is None:
+            print(f"  Crossref no contesta tras 4 intentos ({ultimo}); ese "
+                  f"lote se queda sin publicaciones de proyecto.",
+                  file=sys.stderr)
             continue
         for it in items:
             fuera[doi_limpio(it.get("DOI"))] = {

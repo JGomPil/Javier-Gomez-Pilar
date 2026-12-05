@@ -2920,7 +2920,7 @@
     "what": "Evidencia de depósito en repositorio de acceso abierto",
     "for": "1.2",
     "status": "ok",
-    "note": "El criterio general 5 afecta a «los resultados de la investigación que se sometan a evaluación»: sin publicaciones aportadas no hay nada que depositar, porque los dos sexenios ya dan el máximo del 1.2.1. Donde sí hacía falta un identificador persistente era en los simuladores, y ya lo tienen: SimuLab está depositado en Zenodo con DOI de concepto 10.5281/zenodo.24861308, bajo licencia MIT y con el ORCID del autor. Thesis Manager tiene licencia MIT pero todavía no tiene DOI; haría falta si se aporta como contribución del 1.2.2."
+    "note": "El criterio general 5 afecta a «los resultados de la investigación que se sometan a evaluación»: sin publicaciones aportadas no hay nada que depositar, porque los dos sexenios ya dan el máximo del 1.2.1. Donde sí hacía falta un identificador persistente era en los simuladores, y ya lo tienen: SimuLab está depositado en Zenodo con DOI de concepto 10.5281/zenodo.24861308, bajo licencia MIT y con el ORCID del autor. Thesis Manager está depositado igual, con DOI de concepto 10.5281/zenodo.24861409. Los dos recursos de software quedan así citables y verificables por un tercero."
    },
    {
     "what": "Certificado R3 de investigador establecido",
@@ -3002,7 +3002,9 @@
      "what": "A web platform to manage and supervise final-year projects, master’s theses, doctoral theses and the Internal Students Academy of the Biomedical Engineering Group. Work types are a configurable catalogue rather than a fixed list: each carries its own rules on duration, defence, deposit and task template. Permissions are set per work, so the same person can supervise one project, co-supervise another and be a doctoral candidate.",
      "tech": "React, TypeScript and PostgreSQL with row-level security; 189 security tests and 248 unit tests. In use since November 2026."
     },
-    "licence": "MIT"
+    "licence": "MIT",
+    "doi": "10.5281/zenodo.24861409",
+    "doi_note": "DOI de concepto, que apunta siempre a la ultima version. El de la 1.0.0 es 10.5281/zenodo.24861410."
    }
   ]
  },

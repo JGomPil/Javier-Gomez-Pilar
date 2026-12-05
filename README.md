@@ -884,6 +884,20 @@ concesión en concurrencia competitiva acredita una evaluación externa favorabl
 es mérito del 1.4. Están en `grants_awarded`, con `taken: false`, y se alegan siempre
 diciendo que no se disfrutaron: decirlo de otro modo sería falsear.
 
+## El software, citable
+
+Los dos programas —los simuladores de SimuLab y Thesis Manager— estaban en repositorios
+públicos sin licencia, lo que en derecho significa todos los derechos reservados: se
+podían leer y no se podían usar. Ahora los dos llevan licencia MIT, un `CITATION.cff`
+con el ORCID y un depósito en Zenodo que se alimenta solo de cada release nueva.
+
+Lo que se alega es el **DOI de concepto**, no el de versión: apunta siempre a la última
+publicada, así que el software puede seguir creciendo sin que el identificador deje de
+valer. SimuLab es `10.5281/zenodo.24861308` y Thesis Manager `10.5281/zenodo.24861409`,
+y los dos salen en la web, en el pie de su sección. Con eso queda cumplido el criterio
+general 5 del Anexo I: repositorio de acceso abierto, identificador persistente y
+licencia aprobada por la Open Source Initiative.
+
 ## Elegir a mano
 
 La propuesta automática ordena por un criterio objetivo, y a veces el criterio

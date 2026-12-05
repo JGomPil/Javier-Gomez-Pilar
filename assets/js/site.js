@@ -1911,6 +1911,7 @@
           <p class="tool-tech">${esc(L.tech)}
             ${h.repo ? ` · <a href="${esc(h.repo)}" rel="noopener">${esc(t("tool.code"))}</a>` : ""}
             ${h.licence ? ` · ${esc(h.licence)}` : ""}
+            ${h.doi ? ` · <a href="https://doi.org/${esc(h.doi)}" rel="noopener">${esc(h.doi)}</a>` : ""}
           </p>
         </section>`;
     }).join("");

@@ -2938,8 +2938,8 @@
    {
     "what": "Anexo del contrato postdoctoral y vida laboral",
     "for": "2.1.1",
-    "status": "falta",
-    "note": "Un compañero lo presentó para acreditar que su contrato postdoctoral era de la Ley de la Ciencia. En tu caso no lo era, y de ahí que lo que se alegue sean los cursos académicos: conviene tener la vida laboral igualmente, por si la comisión pregunta por el cómputo"
+    "status": "parcial",
+    "note": "El informe de vida laboral ya está (documento 19), emitido el 5 de diciembre de 2026 y verificable con código CEA hasta 2028. Acredita la continuidad en la Universidad de Valladolid desde abril de 2015, con el contrato actual de Profesor Contratado Doctor desde el 10 de febrero de 2023. Falta solo el anexo del contrato posdoctoral, si la comisión lo pide para distinguir las figuras anteriores."
    },
    {
     "what": "Declaración de la aportación propia según la taxonomía CRediT",
@@ -2956,8 +2956,8 @@
    {
     "what": "Certificado R3 de investigador establecido",
     "for": "1.4",
-    "status": "falta",
-    "note": "Opcional. Un compañero lo aportó: lo concede la Agencia Estatal de Investigación y acredita la categoría de investigador establecido del marco europeo. Merece la pena comprobar si lo tienes o puedes pedirlo"
+    "status": "no_aplica",
+    "note": "No hace falta y no se tiene. El R3 sirve para que el bloque de investigación se dé por suficiente de forma automática, con 50 puntos y sin puntuar ningún subapartado; eso aquí ya está resuelto por otra vía, porque los dos sexenios dan el máximo del 1.2.1 y el bloque 1 pasa de 50 de sobra. Solo aportaría algo si el certificado tuviera 90 puntos, que es el umbral con el que el manual de instrucciones concede además la excelencia investigadora. Lo concede la Agencia Estatal de Investigación, no ANECA, en convocatoria anual: la de 2026 se cerró el 9 de junio. Donde sí interesa es después: la LOSU reserva un 15 % de las plazas que convocan las universidades para quien tenga I3 o R3, de modo que pedirlo en 2027 es una buena idea pensando en el concurso de la plaza, no en la acreditación."
    },
    {
     "what": "Encuestas docentes y certificados de innovación docente",

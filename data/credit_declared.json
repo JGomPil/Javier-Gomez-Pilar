@@ -1,0 +1,92 @@
+{
+ "_readme": "Lo que se saca de leer el articulo entero, y que manda sobre lo que deduzca scripts/credit.py. Dos cosas: la declaracion de autoria publicada, porque si el paper dice que el borrador lo escribieron otros, declarar en la acreditacion que lo escribio uno mismo es una inexactitud que se comprueba abriendo el PDF; y el resumen escrito a mano cuando la revista no deposita abstract, que es el caso de las cartas cientificas y de casi todos los congresos. Cada entrada guarda la cita literal para poder contrastarla y el fichero de donde salio. Los articulos en acceso abierto se pueden leer desde Europe PMC; el resto hay que descargarlos con la cuenta de la Universidad y dejarlos en fuentes/papers.",
+ "items": {
+  "10.1016/j.rec.2025.12.013": {
+   "quote": "All authors contributed to the acquisition, analysis, or interpretation of the data and approved the final version of the manuscript. J. Gomez-Pilar contributed to the formal analysis. B. Segura-Méndez and Y. Carrascal also contributed to the conception and design of the study, as well as to drafting and critically revising the manuscript for important intellectual content.",
+   "credit": [
+    "data",
+    "formal",
+    "investigation",
+    "review"
+   ],
+   "note": "La redaccion del borrador y el diseño del estudio son de Carrascal y Segura-Mendez, no suyos. Lo suyo es el analisis formal, mas la adquisicion e interpretacion de datos y la aprobacion del manuscrito, que el texto atribuye a todos los firmantes.",
+   "source": "fuentes/papers/1-s2.0-S1885585725003573-main.pdf",
+   "summary": "Estudio de cohorte retrospectivo y longitudinal sobre 83 pacientes que sobrevivieron a una cirugía de disección aórtica aguda de tipo A en un único centro entre 2013 y 2023. La supervivencia a medio plazo se analizó con el método de Kaplan-Meier y con un análisis no paramétrico de supervivencia relativa, calculado con el paquete relsurv por el método de Ederer II y tomando como referencia la población general de Castilla y León ajustada por edad y sexo. Con un seguimiento medio de 5,6 años, la supervivencia estimada fue del 92 %, 90 %, 82 % y 59 % a 1, 3, 5 y 10 años. No se encontraron diferencias entre sexos ni en la supervivencia a medio plazo ni frente a la población de referencia, pese a que las mujeres llegaban a la cirugía con más edad y presentaban con más frecuencia la puerta de entrada en la zona E1 y reparación de la raíz aórtica.",
+   "summary_en": "Retrospective longitudinal cohort study of 83 patients who survived surgery for acute type A aortic dissection at a single centre between 2013 and 2023. Mid-term survival was analysed with Kaplan-Meier estimates and with a nonparametric relative survival analysis, computed with the relsurv package using the Ederer II method and taking the general population of Castile and León, matched for age and sex, as the reference. Over a mean follow-up of 5.6 years, estimated survival was 92%, 90%, 82% and 59% at 1, 3, 5 and 10 years. No sex-related differences were found in mid-term survival or against the reference population, even though women underwent surgery at an older age and more often had the primary entry tear in zone E1 and aortic root repair.",
+   "summary_src": "leído del PDF: es una carta científica y no lleva abstract"
+  },
+  "10.1016/j.cmpb.2025.109209": {
+   "quote": "Javier Gomez-Pilar: Writing – review & editing, Formal analysis, Data curation, Conceptualization.",
+   "credit": [
+    "conceptualization",
+    "data",
+    "formal",
+    "review"
+   ],
+   "note": "Declaracion CRediT completa y explicita. El borrador, el software y la supervision son de Gutierrez-Tobal.",
+   "source": "Europe PMC, texto completo"
+  },
+  "10.1038/s42003-023-05109-1": {
+   "quote": "Methodology: F.Z., J.G.P., G.N. Validation: F.Z., J.G.P. Writing—review & editing: F.Z., J.G.P., U.C., S.F., N.B., G.N.",
+   "credit": [
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "note": "El borrador lo escribieron Zhang y Northoff.",
+   "source": "Europe PMC, texto completo"
+  },
+  "10.3390/e23091157": {
+   "quote": "The authors contributed equally in the conceptualization and writing of the paper.",
+   "credit": [
+    "conceptualization",
+    "draft",
+    "review"
+   ],
+   "note": "Contribucion declarada a partes iguales entre los firmantes.",
+   "source": "Europe PMC, texto completo"
+  },
+  "10.3390/e23050500": {
+   "quote": "Methodology, M.R.-V., J.P., J.G.-P. and C.G.; Project administration, J.P., J.G.-P. and C.G.; Supervision, J.P., J.G.-P. and C.G.; Writing—review & editing, M.R.-V., J.P., J.G.-P., R.H., M.Á.T.-A., M.C. and C.G.",
+   "credit": [
+    "methodology",
+    "admin",
+    "supervision",
+    "review"
+   ],
+   "note": "El borrador es de Ruiz-Vargas; aqui firma como supervisor.",
+   "source": "Europe PMC, texto completo"
+  },
+  "10.1038/s42003-021-01785-z": {
+   "quote": "J.G.-P. helped with method validation, simulation, and manuscript editing.",
+   "credit": [
+    "software",
+    "validation",
+    "review"
+   ],
+   "note": "Validacion del metodo, simulacion y edicion. El diseño y el borrador son de Golesorkhi y Northoff.",
+   "source": "Europe PMC, texto completo"
+  },
+  "10.1038/s41598-021-81704-8": {
+   "quote": "All authors jointly designed the study. P.J.G.D., J.G.P., R.H. and J.R. discussed the statistical and mathematical techniques to be applied. ... J.G.P. and R.H. developed the gene-by-gene studies.",
+   "credit": [
+    "conceptualization",
+    "methodology",
+    "formal",
+    "review"
+   ],
+   "note": "Diseño conjunto del estudio, eleccion de las tecnicas estadisticas y desarrollo de los analisis gen a gen.",
+   "source": "Europe PMC, texto completo"
+  },
+  "10.1038/s41598-019-40743-y": {
+   "quote": "A.W. performed the data analysis with direction from G.N., J.G.-P. and T.N. A.W. wrote the manuscript with support from G.N., J.G.-P. and T.N. J.G.-P. and T.N. verified the analytical methods.",
+   "credit": [
+    "supervision",
+    "validation",
+    "review"
+   ],
+   "note": "Direccion del analisis y verificacion de los metodos analiticos; el analisis y el borrador son de Wolff.",
+   "source": "Europe PMC, texto completo"
+  }
+ }
+}

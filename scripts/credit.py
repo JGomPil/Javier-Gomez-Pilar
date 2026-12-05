@@ -74,8 +74,12 @@ def analiza(w, autores):
            else "intermedio" if yo is not None else "?")
     t = " ".join([w.get("title", ""), w.get("journal", "")])
     temas = [nom for k, rx, nom in TEMAS if re.search(rx, t, re.I)]
+    # Si quien firma en primer lugar es tecnico, el trabajo de procesado
+    # lo conduce esa persona: lo suyo es colaborar, no dirigir. Si el
+    # primero es clinico, el procesado lo lleva quien sabe hacerlo.
+    primero_tec = bool(A) and yo != 0 and any(mismo(A[0], t) for t in autores["tech"])
     return {"pos": pos, "n": n, "solo": not tec, "tec": tec, "sen": sen,
-            "temas": temas, "idx": yo}
+            "temas": temas, "idx": yo, "primero_tec": primero_tec}
 
 
 def roles(a):
@@ -173,7 +177,7 @@ ORDEN_RELATO = ["conceptualization", "methodology", "data", "software",
                 "supervision", "draft", "review"]
 
 
-def aportacion(a, roles, i):
+def aportacion(a, roles, i, declarada=False):
     """i = 0 castellano, 1 ingles. Se redacta desde `roles`, uno a uno."""
     n = a["n"]
     tema = a["temas"][0] if a["temas"] else "el análisis de los datos"
@@ -192,7 +196,12 @@ def aportacion(a, roles, i):
     f = [(f"{SITIO[a['pos']][i]} de un trabajo con {n} firmantes{lugar}." if i == 0
           else f"{SITIO[a['pos']][i]} of a paper with {n} authors{lugar}.")]
 
-    if a["solo"]:
+    if declarada:
+        f.append("La declaración de autoría publicada en el propio artículo "
+                 "dice esto." if i == 0 else
+                 "This is what the paper's own author-contribution statement "
+                 "says.")
+    elif a["solo"]:
         f.append("Soy el único firmante del ámbito técnico." if i == 0
                  else "I am the only author from the technical side.")
     else:
@@ -201,8 +210,21 @@ def aportacion(a, roles, i):
                  (f"otros {len(a['tec'])} compañeros del ámbito técnico" if i == 0
                   else f"{len(a['tec'])} other colleagues on the technical side"))
         t = tema if i == 0 else TEMA_EN.get(tema, "the analysis")
-        f.append((f"{mayus(t)} se comparte con {quien}." if i == 0
-                  else f"{mayus(t)} is shared with {quien}."))
+        # Dirigir o colaborar no es cuestion de donde se firma, sino de si
+        # quien firma delante sabe hacer el trabajo tecnico. Con un clinico
+        # como primer autor, el procesado lo conduce el ingeniero aunque
+        # firme detras; con otro ingeniero delante, se colabora.
+        if a["pos"] == "primero" or (a["pos"] == "segundo"
+                                     and not a.get("primero_tec")):
+            f.append((f"Dirigí {t}, con {quien} en el equipo." if i == 0
+                      else f"I led {t}, with {quien} on the team."))
+        elif a["pos"] in ("último", "penúltimo"):
+            f.append((f"{mayus(t)} {'lo llevó' if uno else 'lo llevaron'} "
+                      f"{quien}." if i == 0
+                      else f"{mayus(t)} was carried out by {quien}."))
+        else:
+            f.append((f"Colaboré en {t}, junto a {quien}." if i == 0
+                      else f"I contributed to {t}, together with {quien}."))
 
     # Y aqui la unica frase que importa: exactamente los roles declarados.
     rs = sorted([r for r in roles if r in ACCION],
@@ -228,6 +250,8 @@ def main():
     P = json.loads((RAIZ / "data/profile.json").read_text(encoding="utf-8"))
     autores = json.loads((RAIZ / "data/authors.json").read_text(encoding="utf-8"))
     cross = json.loads(CR.read_text(encoding="utf-8")) if CR and CR.exists() else {}
+    dec = json.loads((RAIZ / "data/credit_declared.json").read_text(encoding="utf-8"))
+    dec = dec.get("items", {})
 
     out, conres = {}, 0
     for w in P["publications"]:
@@ -236,17 +260,32 @@ def main():
         a = analiza(w, autores)
         if a["idx"] is None:
             continue
-        ab = limpia((cross.get(doi) or {}).get("abstract", ""))
-        if ab:
+        D = dec.get(doi)
+        # El resumen escrito a mano gana al abstract: solo se escribe
+        # cuando no hay abstract, o cuando el que hay no sirve.
+        abstract = limpia((cross.get(doi) or {}).get("abstract", ""))
+        # summary = lo que se enseña en castellano; summary_en, en ingles.
+        # Si hay resumen escrito a mano se usa ese, y si no el abstract,
+        # que esta en el idioma del articulo y vale para los dos.
+        res = (D or {}).get("summary") or abstract
+        res_en = (D or {}).get("summary_en") or abstract
+        if res:
             conres += 1
-        r = roles(a)
+        # Si el articulo declara quien hizo que, esa declaracion manda:
+        # deducirlo de la posicion de la firma cuando el propio paper lo
+        # dice por escrito es contradecir una fuente publicada.
+        r = (D.get("credit") or roles(a)) if D else roles(a)
         out[clave] = {
-            "summary_en": ab,
-            "mine": aportacion(a, r, 0),
-            "mine_en": aportacion(a, r, 1),
+            "summary": res,
+            "summary_en": res_en,
+            "summary_own": bool((D or {}).get("summary")),
+            "mine": aportacion(a, r, 0, bool(D)),
+            "mine_en": aportacion(a, r, 1, bool(D)),
             "credit": r,
             "pos": a["pos"], "authors_n": a["n"], "only_tech": a["solo"],
-            "check": True,
+            "source": "declarada" if D else "deducida",
+            "quote": (D or {}).get("quote", ""),
+            "check": not D,
         }
     d = {
         "_readme": ("Resumen y aportacion de cada publicacion, generado por "

@@ -536,13 +536,14 @@
     if (!f) return "";
     const terms = C.credit_terms || {};
     const i = state.lang === "en" ? 1 : 0;
-    const texto = (state.lang === "en" && f.mine_en) ? f.mine_en : f.mine;
+    const en = state.lang === "en";
+    const texto = (en && f.mine_en) ? f.mine_en : f.mine;
+    const resumen = (en && f.summary_en) ? f.summary_en : (f.summary || f.summary_en);
     const roles = (f.credit || [])
       .map((k) => (terms[k] || [])[i] || k)
       .map((x) => `<li>${esc(x)}</li>`).join("");
     const cuerpo = [
-      f.summary_en
-        ? `<p class="about">${esc(f.summary_en)}</p>` : "",
+      resumen ? `<p class="about">${esc(resumen)}</p>` : "",
       texto ? `<p class="mine"><b>${esc(t("pub.mine"))}</b> ${esc(texto)}</p>` : "",
       roles ? `<div class="credit"><b>${esc(t("pub.credit"))}</b>`
         + `<ul class="credit-list">${roles}</ul></div>` : "",

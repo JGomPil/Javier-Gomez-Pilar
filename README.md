@@ -870,6 +870,26 @@ Sin DOCENTIA en el centro, el apartado 2.2.1 —un mínimo obligatorio de 5
 puntos— se evalúa con el autoinforme del Anexo III. Es la única vía, y por eso
 `self_report` deja constancia de que está preparado.
 
+## Los papeles
+
+Para PTU no hay bloque 3 —el liderazgo solo se evalúa para cátedra— ni bloque 4,
+que es de las áreas clínicas. Quedan investigación, docencia y el requisito de
+movilidad. Lo que sí hay, y no es un certificado que pedir a nadie, son dos
+documentos que hay que escribir, y que el baremo exige con la palabra «deberá»:
+la **narrativa** de cada contribución aportada, porque «la evaluación se basará
+en la selección de contribuciones y en la narrativa sobre su calidad, relevancia
+e impacto», y la indexación en el JCR «no sirve para obtener de forma automática
+una valoración positiva»; y la declaración de la aportación propia según la
+**taxonomía CRediT**, más la del uso de IA generativa cuando afecte al contenido.
+
+El tercero es el **depósito en repositorio**: hay que aportar evidencia de haber
+depositado la versión final aceptada de cada artículo que se someta a
+evaluación, aunque sea solo con los metadatos.
+
+`content.json` guarda esa lista en `paperwork`, con el apartado al que sirve
+cada documento y si está listo, a medias o falta; `evidencias.html` la ordena
+poniendo delante lo que falta.
+
 ## Que la encuentren
 
 Buscar «Javier Gómez Pilar» en Google devolvía los portales

@@ -2539,3 +2539,21 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
 .ap-cupo-l { margin: 0; padding-left: 1.3rem; display: grid; gap: .35rem;
   font-size: .92rem; line-height: 1.45; }
 .ap-cupo-n { color: var(--muted); font-size: .85rem; }
+
+/* Los documentos de la solicitud: lo que falta, primero y marcado. */
+.ap-sello {
+  display: inline-block;
+  margin-right: .5rem;
+  padding: .08rem .42rem;
+  border-radius: 4px;
+  font-size: .72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  vertical-align: .08em;
+}
+.ap-si { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+.ap-med { background: color-mix(in srgb, #b8860b 18%, transparent); color: #8a6508; }
+.ap-no { background: color-mix(in srgb, #b3261e 14%, transparent); color: #b3261e; }
+[data-theme="dark"] .ap-med { color: #e3b341; }
+[data-theme="dark"] .ap-no { color: #f2938c; }

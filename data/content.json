@@ -2840,5 +2840,94 @@
    "Desarrollo de la enseñanza",
    "Resultados de la enseñanza"
   ]
+ },
+ "paperwork": {
+  "_readme": "La documentacion de la solicitud de acreditacion. No se publica en la web: esta aqui para que evidencias.html diga que hay y que falta. \"status\": ok, falta o parcial. \"for\" es el apartado del baremo al que sirve cada documento. Los dos primeros no son certificados que pedir a nadie: son documentos que hay que escribir, y el baremo los exige con la palabra \"debera\".",
+  "items": [
+   {
+    "what": "Narrativa de cada contribución aportada",
+    "for": "todos",
+    "status": "falta",
+    "note": "El baremo dice que «la evaluación se basará en la selección de contribuciones y en la narrativa sobre su calidad, relevancia e impacto aportadas por la persona solicitante». La indexación en el JCR «puede servir como argumento complementario, pero no así para obtener de forma automática una valoración positiva». Cada mérito que se aporte necesita su defensa escrita"
+   },
+   {
+    "what": "Declaración de la aportación propia según la taxonomía CRediT",
+    "for": "1.2, 1.4",
+    "status": "falta",
+    "note": "Obligatorio en coautoría: «esta información deberá aportarse de acuerdo con la taxonomía CRediT». Hay que declarar también el uso de IA generativa cuando afecte al contenido de la aportación. credit.niso.org"
+   },
+   {
+    "what": "Evidencia de depósito en repositorio de acceso abierto",
+    "for": "1.2",
+    "status": "falta",
+    "note": "Criterio general 5: «deberán aportar evidencia de haber depositado una copia de la versión final aceptada para publicación en un repositorio de su institución o en un repositorio temático o generalista». Afecta a los artículos posteriores a la Ley 14/2011. El repositorio de la UVa es UVaDOC; el depósito puede ser incluso solo de metadatos"
+   },
+   {
+    "what": "Autoinforme de calidad docente (Anexo III)",
+    "for": "2.2.1",
+    "status": "ok",
+    "note": "Preparado y revisado. Es la única vía para el mínimo obligatorio de 5 puntos sin DOCENTIA"
+   },
+   {
+    "what": "Certificado de docencia en titulaciones oficiales",
+    "for": "2.1.1",
+    "status": "ok",
+    "note": "Secretaría General de la UVa, cursos 2022-2023 en adelante: 613 horas"
+   },
+   {
+    "what": "Hoja de servicios",
+    "for": "2.1.1 y movilidad",
+    "status": "ok",
+    "note": "Secretaría General de la UVa. Acredita el contrato vigente el 12 de abril de 2023, que es lo que da la exención del requisito de movilidad"
+   },
+   {
+    "what": "Contrato de Profesor Contratado Doctor",
+    "for": "movilidad",
+    "status": "ok",
+    "note": "Desde el 10 de febrero de 2023"
+   },
+   {
+    "what": "Certificados de dirección de TFG, TFM y tutorización",
+    "for": "2.3.1",
+    "status": "ok",
+    "note": "Certificados de la UVa"
+   },
+   {
+    "what": "Resoluciones de los dos sexenios de investigación",
+    "for": "1.2.1",
+    "status": "falta",
+    "note": "Son las que dan automáticamente los 40 puntos del apartado: sin ellas en el expediente, ese reconocimiento no se aplica"
+   },
+   {
+    "what": "Encuestas docentes certificadas por la UVa",
+    "for": "2.2.1",
+    "status": "falta",
+    "note": "El autoinforme alega una media de 4,7 sobre 5: conviene que el dato venga certificado por el servicio de calidad, y con la media de la titulación al lado"
+   },
+   {
+    "what": "Certificados de los proyectos de innovación docente",
+    "for": "2.2.2",
+    "status": "parcial",
+    "note": "Hay tres en el archivo, de los cursos 18-19, 19-20 y 20-21, de doce proyectos. Para el apartado bastan tres contribuciones, pero conviene que sean las de mejor calificación"
+   },
+   {
+    "what": "Certificado de la estancia en la Universidad de Ottawa",
+    "for": "1.3",
+    "status": "falta",
+    "note": "Cuatro meses en 2017 con Georg Northoff. El apartado admite hasta tres estancias y es el que tiene más margen sin usar"
+   },
+   {
+    "what": "Certificados de participación en proyectos y contratos",
+    "for": "1.1",
+    "status": "falta",
+    "note": "Con el papel desempeñado, las fechas y la dotación: el baremo valora «además del rol desempeñado, el organismo o entidad financiadora, su carácter público o privado»"
+   },
+   {
+    "what": "Registro de los programas de ordenador",
+    "for": "1.2.2",
+    "status": "falta",
+    "note": "El criterio general 1 admite expresamente «los programas de ordenador o los modelos de aprendizaje automático» como aportación, y valora el software libre con licencia aprobada por la Open Source Initiative"
+   }
+  ]
  }
 }

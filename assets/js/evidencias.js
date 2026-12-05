@@ -71,6 +71,40 @@
       <dd><b>${esc(cuanto)}</b>${nota ? ` <span>${esc(nota)}</span>` : ""}</dd>
     </div>`;
 
+  /* Lo que hay que llevar a la solicitud. Dos de los documentos no
+     son certificados que pedir a nadie: hay que escribirlos, y el
+     baremo los exige con la palabra "debera". */
+  const SELLO = {
+    ok: ["listo", "ap-si"],
+    parcial: ["a medias", "ap-med"],
+    falta: ["falta", "ap-no"],
+  };
+
+  function papeles(content) {
+    const items = ((content.paperwork || {}).items || []);
+    if (!items.length) return "";
+    const orden = { falta: 0, parcial: 1, ok: 2 };
+    const lista = items.slice()
+      .sort((a, b) => (orden[a.status] ?? 9) - (orden[b.status] ?? 9));
+    const filas = lista.map((x) => {
+      const [rotulo, clase] = SELLO[x.status] || SELLO.falta;
+      return `
+        <div class="ap-row">
+          <dt><span class="ap-sello ${clase}">${esc(rotulo)}</span>
+            ${esc(x.what)}</dt>
+          <dd><b>${esc(x.for)}</b>
+            ${x.note ? ` <span>${esc(x.note)}</span>` : ""}</dd>
+        </div>`;
+    }).join("");
+    const faltan = items.filter((x) => x.status !== "ok").length;
+    return `
+      <section class="ap">
+        <h3><span class="ap-num">—</span> Documentos de la solicitud
+          <span class="ap-pts">${faltan} de ${items.length} por preparar</span></h3>
+        <dl class="ap-list">${filas}</dl>
+      </section>`;
+  }
+
   /* El requisito de movilidad: nueve meses acumulados fuera de la
      universidad donde se defendio la tesis, en universidades o centros
      de investigacion, haciendo docencia, investigacion o
@@ -488,6 +522,7 @@
     ];
 
     $("#b0").innerHTML = movilidad(content);
+    $("#b9").innerHTML = papeles(content);
     $("#b1").innerHTML = bloque1.join("");
     $("#b2").innerHTML = bloque2.join("");
     const sello = $("#sello");

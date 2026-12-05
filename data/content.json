@@ -3186,7 +3186,7 @@
   }
  },
  "degree_design": {
-  "_readme": "Participacion en el diseño de titulaciones. El criterio del apartado 2.2.2 admite, junto a los proyectos de innovacion docente, el \"diseño de nuevas titulaciones (grados, master y doctorado) orientados a la mejora de la educacion superior\", y el del 2.2.1 nombra el trabajo \"en aquellas [asignaturas] en las que se incorporan innovaciones en el marco de la verificacion, modificacion o acreditacion de titulos\". Falta por confirmar el año y el papel exacto.",
+  "_readme": "Participacion en el diseño de titulaciones. OJO con la acreditacion: la memoria publicada del Grado en Ingenieria Biomedica (eii.uva.es/titulaciones/grados/planes/637.pdf, 235 paginas) nombra uno a uno al grupo de coordinacion, la Comision Tecnica y la Comision Medica, y Javier no esta en ninguna de las tres. Lo que la memoria si dice, en sus paginas 40 y 41, es que \"se formaron grupos de trabajo para cada area de conocimiento, coordinados por los profesores que formaban parte de la Comision Tecnica\": ahi es donde encaja su participacion, y esos grupos no estan nominados en el documento. Por eso hace falta un certificado. Tampoco aparece en la memoria del Master en Ingenieria Biomedica.",
   "items": [
    {
     "es": {
@@ -3200,7 +3200,10 @@
      "what": "Drafting of the degree’s verification report, which sets out the competences, modules, subjects and assessment systems of the programme."
     },
     "centre": "Universidad de Valladolid",
-    "year": 0
+    "year": 2018,
+    "how_to_prove": "Certificado de Roberto Hornero Sanchez, que consta en la memoria como responsable del titulo (pagina 5) y como coordinador general de la propuesta (pagina 40), haciendo constar la participacion en el grupo de trabajo del area de Teoria de la Señal y Comunicaciones. Conviene que el certificado cite las paginas 40 y 41 de la memoria, donde se describe la existencia de esos grupos: asi el certificado y el documento publico encajan y no hay que creer a nadie bajo palabra. Alternativa, si tambien se participo: la modificacion posterior del titulo o la renovacion de la acreditacion de 2025, que acreditaria la Comision Academica del Titulo.",
+    "url": "https://www.eii.uva.es/titulaciones/grados/planes/637.pdf",
+    "risk": "Sin ese certificado esta contribucion no se sostiene, porque el evaluador puede abrir la memoria y no encontrar el nombre. En ese caso, la plaza del cupo es para la linea clinica con Anestesiologia."
    }
   ]
  },

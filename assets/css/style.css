@@ -2591,3 +2591,8 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
 .dd-list span { color: var(--accent); font-size: .88rem; }
 .dd-list em { font-style: normal; color: var(--muted); font-size: .92rem; line-height: 1.5; }
 .ap-na { background: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--muted); }
+
+/* El pie de SimuLab: licencia y, cuando lo haya, DOI. */
+.lab-pie { grid-column: 1 / -1; margin: .4rem 0 0; font-size: .82rem;
+  color: var(--muted); }
+.lab-pie a { color: inherit; }

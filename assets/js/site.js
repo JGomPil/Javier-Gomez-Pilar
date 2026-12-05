@@ -1879,6 +1879,18 @@
           </ul>
         </section>`;
     }).join("");
+
+    /* El pie dice bajo que licencia estan y, cuando lo haya, el DOI:
+       sin licencia aprobada por la OSI no son software libre, y una
+       URL de GitHub Pages no es un identificador persistente. */
+    const pie = [
+      sim.repo ? `<a href="${esc(sim.repo)}" rel="noopener">${esc(t("tool.code"))}</a>` : "",
+      sim.licence ? esc(sim.licence) : "",
+      sim.doi ? `<a href="https://doi.org/${esc(sim.doi)}" rel="noopener">${esc(sim.doi)}</a>` : "",
+    ].filter(Boolean);
+    if (pie.length) {
+      host.innerHTML += `<p class="lab-pie">${pie.join(" · ")}</p>`;
+    }
   }
 
   /* Las herramientas no son simuladores de aula: son la

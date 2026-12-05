@@ -1845,6 +1845,9 @@
  "simulab": {
   "_readme": "Los simuladores web que Javier escribe para sus clases, en JGomPil/simulab. El repositorio se llamaba 'docencia' y al renombrarlo GitHub Pages dejo de servir la direccion vieja, asi que los enlaces de documentos anteriores a noviembre de 2026 estan rotos. Cada asignatura apunta a su apartado. En 'labs' van solo los simuladores que ya funcionan: los que el sitio marca como proximamente no se anuncian aqui.",
   "patron": "https://jgompil.github.io/simulab/{sitio}/",
+  "repo": "https://github.com/JGomPil/simulab",
+  "licence": "MIT",
+  "doi": "",
   "labs": [
    {
     "slug": "radionav",

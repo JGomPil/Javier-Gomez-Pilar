@@ -155,22 +155,7 @@
   /* Meritos que aparecen en el archivo y no estan en ningun otro
      sitio. No se alegan sin confirmarlos: aqui estan con la pagina
      exacta del documento donde salieron. */
-  function pistas(content) {
-    const items = ((content.aneca_leads || {}).items || []);
-    if (!items.length) return "";
-    return `
-      <section class="ap">
-        <h3><span class="ap-num">?</span> Encontrado en el archivo, por confirmar
-          <span class="ap-pts">${items.length}</span></h3>
-        <dl class="ap-list">${items.map((x) => `
-          <div class="ap-row">
-            <dt><span class="ap-sello ap-med">confirmar</span> ${esc(x.what)}</dt>
-            <dd><b>${esc(x.for)}</b>
-              <span>${esc(x.why)}</span>
-              <span class="ap-cupo-n">${esc(x.source)}</span></dd>
-          </div>`).join("")}</dl>
-      </section>`;
-  }
+  function pistas() { return ""; }
 
   /* Lo que hay que llevar a la solicitud. Dos de los documentos no
      son certificados que pedir a nadie: hay que escribirlos, y el
@@ -470,7 +455,26 @@
                                          + (content.awards_extra || []).length)),
         fila("Pertenencia a centros, academias y sociedades",
              n(((content.memberships || {}).items || []).length)),
-      ], "#recognition"),
+        ((content.grants_awarded || {}).items || []).length
+          ? fila("Ayudas competitivas concedidas sin disfrutar",
+                 n(((content.grants_awarded || {}).items || []).length),
+                 ((content.grants_awarded || {}).items || [])
+                   .map((g) => `${(g.es || {}).title} (${g.year})`).join(" · "))
+          : null,
+      ], "#recognition",
+        propuesta(3, porQue(content, "1.4") || "por volumen acreditable",
+          elegidos(content, "1.4", [
+          trozo("Revisión y edición científica",
+                `${rev.count || 0} revisiones para ${rev.journals || 0} revistas y dos `
+                + "números especiales en revistas del JCR"),
+          trozo("Premios y distinciones",
+                `${(profile.awards || []).length + (content.awards_extra || []).length} `
+                + "premios, tres de ellos de tesis doctoral"),
+          trozo("Ayudas competitivas concedidas",
+                "CIBER-BBN 2021 y Sara Borrell 2022, ninguna disfrutada"),
+          trozo("Pertenencia a centros y sociedades",
+                `${((content.memberships || {}).items || []).length} entidades`),
+          ], (x) => x).slice(0, 3))),
     ];
 
     const form = content.training || {};
@@ -645,7 +649,7 @@
     ];
 
     $("#b0").innerHTML = movilidad(content);
-    $("#b9").innerHTML = pistas(content) + papeles(content);
+    $("#b9").innerHTML = papeles(content);
     // El indice va al final: necesita que los apartados ya se hayan
     // creado, porque se construye con ellos.
     $("#ix").innerHTML = indice();

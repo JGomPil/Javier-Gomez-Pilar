@@ -1898,6 +1898,7 @@
           <p>${esc(L.what)}</p>
           <p class="tool-tech">${esc(L.tech)}
             ${h.repo ? ` · <a href="${esc(h.repo)}" rel="noopener">${esc(t("tool.code"))}</a>` : ""}
+            ${h.licence ? ` · ${esc(h.licence)}` : ""}
           </p>
         </section>`;
     }).join("");

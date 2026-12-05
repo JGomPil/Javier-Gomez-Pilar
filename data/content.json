@@ -2952,6 +2952,13 @@
    "skip": [],
    "pick": [],
    "why": "Pendiente: hay que buscar mas actividades aportables. Solo entran dos y conviene que sean las de alcance comprobable."
+  },
+  "1.4": {
+   "skip": [],
+   "pick": [
+    "revisión"
+   ],
+   "why": "Cuatro candidatos para tres plazas: revisión y edición, premios, sociedades y las dos ayudas concedidas sin disfrutar. La revisión va primero porque es la de volumen acreditable."
   }
  },
  "degree_design": {
@@ -2990,24 +2997,43 @@
      "name": "Thesis Manager",
      "what": "A web platform to manage and supervise final-year projects, master’s theses, doctoral theses and the Internal Students Academy of the Biomedical Engineering Group. Work types are a configurable catalogue rather than a fixed list: each carries its own rules on duration, defence, deposit and task template. Permissions are set per work, so the same person can supervise one project, co-supervise another and be a doctoral candidate.",
      "tech": "React, TypeScript and PostgreSQL with row-level security; 189 security tests and 248 unit tests. In use since November 2026."
-    }
+    },
+    "licence": "MIT"
    }
   ]
  },
- "aneca_leads": {
-  "_readme": "Meritos encontrados en el archivo que no estan en ninguna otra parte y que hay que confirmar antes de alegarlos. No se publican en la web: solo salen en evidencias.html. Cuando se confirme uno, su sitio es el bloque que le corresponda y aqui se borra.",
+ "grants_awarded": {
+  "_readme": "Ayudas competitivas concedidas que no se llegaron a disfrutar. No son estancias ni contratos —no hubo desplazamiento ni hubo relacion laboral—, de modo que no entran en el 1.3 ni en la trayectoria, pero una concesion en concurrencia competitiva acredita evaluacion externa favorable y vale como merito del 1.4. Se alegan siempre diciendo que no se disfrutaron: decirlo de otro modo seria falsear.",
   "items": [
    {
-    "what": "Acción de movilidad externa del CIBER-BBN: dos meses en la Mind, Brain Imaging and Neuroethics Research Unit de la University of Ottawa",
-    "for": "1.3",
-    "source": "Resolución de la convocatoria de Acciones de Movilidad Externa del CIBER-BBN, Madrid, 27 de septiembre de 2021, grupo CB19/01/00012. En fuentes/AcreditacionMeritos_JavierGomezPilar (1).pdf, páginas 254 y 255",
-    "why": "Sería una segunda estancia, y el apartado 1.3 admite tres y vale hasta 30 puntos: es el que tiene más margen sin usar. Hay que confirmar si llegó a realizarse y con qué fechas; el certificado de docencia que firma Georg Northoff es de octubre de 2022, lo que apunta a que sí"
+    "es": {
+     "title": "Acción de Movilidad Externa del CIBER-BBN",
+     "what": "Estancia de dos meses concedida en la Mind, Brain Imaging and Neuroethics Research Unit del Institute of Mental Health Research de la University of Ottawa, en convocatoria competitiva del Consorcio CIBER-BBN resuelta el 27 de septiembre de 2021. No se realizó."
+    },
+    "en": {
+     "title": "CIBER-BBN External Mobility Action",
+     "what": "A two-month stay awarded at the Mind, Brain Imaging and Neuroethics Research Unit of the Institute of Mental Health Research, University of Ottawa, under the CIBER-BBN competitive call resolved on 27 September 2021. Not undertaken."
+    },
+    "funder": "CIBER-BBN",
+    "year": 2021,
+    "months": 2,
+    "taken": false,
+    "ref": "Grupo CB19/01/00012"
    },
    {
-    "what": "Contrato Sara Borrell del Instituto de Salud Carlos III, expediente CD22/00094, concedido con 81 puntos y 95.000 €",
-    "for": "1.4",
-    "source": "Resolución de la Presidencia del ISCIII firmada el 16 de septiembre de 2022. En fuentes/AcreditacionMeritos_JavierGomezPilar (1).pdf, página 256",
-    "why": "Una ayuda posdoctoral competitiva concedida es mérito aunque no se disfrutara: acredita evaluación externa favorable. Hay que confirmar si se disfrutó, se renunció al firmar como Profesor Contratado Doctor en febrero de 2023, o qué pasó"
+    "es": {
+     "title": "Contrato posdoctoral Sara Borrell del Instituto de Salud Carlos III",
+     "what": "Contrato posdoctoral concedido en la convocatoria 2022 de Acción Estratégica en Salud, con 81 puntos de evaluación y una dotación de 95.000 €, para su desarrollo en el Hospital Clínico Universitario de Valladolid. No se disfrutó."
+    },
+    "en": {
+     "title": "Sara Borrell postdoctoral contract, Instituto de Salud Carlos III",
+     "what": "A postdoctoral contract awarded in the 2022 Strategic Health Action call, scoring 81 points, with funding of €95,000, to be held at the Hospital Clínico Universitario de Valladolid. Not taken up."
+    },
+    "funder": "Instituto de Salud Carlos III",
+    "year": 2022,
+    "amount": 95000,
+    "taken": false,
+    "ref": "CD22/00094"
    }
   ]
  }

@@ -872,17 +872,17 @@ puntos— se evalúa con el autoinforme del Anexo III. Es la única vía, y por 
 
 ## Lo que aparece en el archivo
 
-El dosier de la plaza de Profesor Contratado Doctor tiene 291 páginas y dentro hay
-méritos que no estaban en ningún otro sitio. Dos salieron al leerlo para rellenar la
-narrativa: una **acción de movilidad externa del CIBER-BBN** de dos meses en Ottawa,
-concedida en septiembre de 2021, que sería una segunda estancia en el apartado con más
-margen sin usar; y un **contrato Sara Borrell del ISCIII** concedido con 81 puntos en
-septiembre de 2022, que acredita evaluación externa favorable aunque no se disfrutara.
+El dosier de la plaza de Profesor Contratado Doctor tiene 291 páginas y dentro había dos
+méritos que no constaban en ninguna otra parte: una **acción de movilidad externa del
+CIBER-BBN** de dos meses en Ottawa, concedida en septiembre de 2021, y un **contrato
+Sara Borrell del ISCIII** concedido con 81 puntos en septiembre de 2022. Las dos se
+concedieron y ninguna se disfrutó.
 
-Ninguno se alega sin confirmarlo, así que no van a los bloques de la web: están en
-`aneca_leads`, cada uno con la página exacta del documento donde apareció, y
-`evidencias.html` los pone delante de la lista de papeles. Cuando se confirme uno, su
-sitio es el bloque que le corresponda y de ahí se borra.
+Eso decide dónde van. No son estancias ni contratos —no hubo desplazamiento ni hubo
+relación laboral—, así que no entran en el apartado 1.3 ni en la trayectoria. Pero una
+concesión en concurrencia competitiva acredita una evaluación externa favorable, y eso
+es mérito del 1.4. Están en `grants_awarded`, con `taken: false`, y se alegan siempre
+diciendo que no se disfrutaron: decirlo de otro modo sería falsear.
 
 ## Elegir a mano
 

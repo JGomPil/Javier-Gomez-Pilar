@@ -429,42 +429,38 @@
         tipos.media ? fila("Entrevistas en medios", n(tipos.media)) : null,
         tipos.fair ? fila("Ferias y jornadas de puertas abiertas", n(tipos.fair)) : null,
         tipos.video ? fila("Piezas audiovisuales", n(tipos.video)) : null,
-        /* Lo que cuenta no es el acto suelto sino la serie: el
-           proyecto europeo que las encadena y la sociedad cientifica
-           que vuelve a invitarte. */
-        (() => {
-          const mig = out.filter((o) => o.project === "MIGRAINEE");
-          if (!mig.length) return null;
-          const ys = mig.map((o) => (o.date || "").slice(0, 4)).sort();
-          return fila("Divulgación del proyecto europeo MIGRAINEE", n(mig.length),
-                      `${ys[0]}–${ys[ys.length - 1]}, todas con el aforo completo`);
-        })(),
-        (() => {
-          const sen = out.filter((o) => ((o.es || {}).venue || "").includes("SEN"));
-          if (sen.length < 2) return null;
-          const ys = sen.map((o) => (o.date || "").slice(0, 4)).sort();
-          return fila("Ponencias invitadas en las reuniones nacionales de la SEN",
-                      n(sen.length), `${ys.join(" y ")}, único ponente no clínico`);
-        })(),
+        /* Lo que cuenta no es el acto suelto sino la linea: ocho
+           años del mismo tema valen mas que ocho actos sin relacion. */
+        ...(((content.outreach || {}).lines || {}).items || []).map((L) => {
+          const suyas = out.filter((o) => o.line === L.key);
+          if (!suyas.length) return null;
+          const ys = suyas.map((o) => (o.date || "").slice(0, 4)).sort();
+          const llenas = suyas.filter((o) => o.full).length;
+          const rango = ys[0] === ys[ys.length - 1]
+            ? ys[0] : `${ys[0]}–${ys[ys.length - 1]}`;
+          return fila((L.es || {}).name || L.key, n(suyas.length),
+                      [rango,
+                       llenas ? `${n(llenas)} con el aforo completo` : "",
+                       suyas.filter((o) => o.url).length
+                         ? `${n(suyas.filter((o) => o.url).length)} con pieza publicada` : "",
+                      ].filter(Boolean).join(" · "));
+        }),
       ], "#recognition",
         /* Una entrevista no acredita alcance; un triptico con horas,
            plazas y destinatarios, si. Por eso el orden pone delante
            las que tienen documento, y luego las que tienen enlace. */
         propuesta(2, porQue(content, "1.2.3")
-                  || "las que tienen alcance documentado",
+                  || "las líneas con recorrido, no los actos sueltos",
                   elegidos(content, "1.2.3",
-                    out.slice().sort((a, b) =>
-                      ((b.evidence ? 2 : 0) + (b.hours ? 1 : 0) + (b.url ? 1 : 0))
-                      - ((a.evidence ? 2 : 0) + (a.hours ? 1 : 0) + (a.url ? 1 : 0)))
-                       .map((o) => trozo((o.es || {}).title || "",
-                                         [(o.es || {}).venue,
-                                          o.year_unknown ? "año por confirmar"
-                                            : (o.date || "").slice(0, 4),
-                                          o.hours ? `${String(o.hours).replace(".", ",")} h` : "",
-                                          o.seats
-                                            ? `${n(o.seats)} plazas${o.full ? ", completo" : ""}`
-                                            : ""]
-                                           .filter(Boolean).join(" · "))),
+                    (((content.outreach || {}).lines || {}).items || [])
+                      .map((L) => {
+                        const suyas = out.filter((o) => o.line === L.key);
+                        const ys = suyas.map((o) => (o.date || "").slice(0, 4)).sort();
+                        const rango = ys[0] === ys[ys.length - 1]
+                          ? ys[0] : `${ys[0]}–${ys[ys.length - 1]}`;
+                        return trozo((L.es || {}).name || L.key,
+                                     `${n(suyas.length)} actividades, ${rango}`);
+                      }),
                     (x) => x).slice(0, 2))),
 
       apartado("1.3", "Estancias en universidades y centros de investigación",

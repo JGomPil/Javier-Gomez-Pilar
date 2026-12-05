@@ -2255,7 +2255,8 @@
      "title": "Connectivity, connectomics or chronnectomics: towards a better understanding of the migraine brain",
      "venue": "4th National Meeting of the Headache Study Group of the Spanish Society of Neurology · MASTERCEF"
     },
-    "evidence": "Programa de la reunión, Parador de Segovia, 17 y 18 de abril de 2026. Ponencia dentro de la mesa «Cefaleas: cuando el tiempo importa». En el listado de ponentes consta como Profesor Contratado Doctor del Grupo de Ingeniería Biomédica de la Universidad de Valladolid, entre responsables y coordinadores de unidades de cefaleas de La Paz, La Fe, La Princesa, Vall d’Hebron, Virgen del Rocío y Valdecilla."
+    "evidence": "Programa de la reunión, Parador de Segovia, 17 y 18 de abril de 2026. Ponencia dentro de la mesa «Cefaleas: cuando el tiempo importa». En el listado de ponentes consta como Profesor Contratado Doctor del Grupo de Ingeniería Biomédica de la Universidad de Valladolid, entre responsables y coordinadores de unidades de cefaleas de La Paz, La Fe, La Princesa, Vall d’Hebron, Virgen del Rocío y Valdecilla.",
+    "line": "migrana"
    },
    {
     "kind": "talk",
@@ -2276,7 +2277,8 @@
     },
     "with": "Edoardo Caronna, Hospital Vall d’Hebron",
     "evidence": "Programa de la reunión, Feria de Valladolid, Auditorio 2, 19 y 20 de abril de 2024. Ponencia del sábado 20 a las 12:45, dentro del acto de clausura «Los inquietantes parlamentos finales». Dirección: Pablo Irimia, Ángel Luis Guerrero y David Ezpeleta.",
-    "note": "Único ponente no clínico del programa, compartiendo mesa con un neurólogo del Vall d’Hebron, en la reunión anual de la sociedad científica de la especialidad."
+    "note": "Único ponente no clínico del programa, compartiendo mesa con un neurólogo del Vall d’Hebron, en la reunión anual de la sociedad científica de la especialidad.",
+    "line": "migrana"
    },
    {
     "kind": "talk",
@@ -2299,7 +2301,8 @@
     },
     "evidence": "Tríptico del acto, 21 de septiembre a las 11:00, ETSI de Telecomunicación. Programa compartido con Víctor Gutiérrez de Pablo. El tríptico no lleva el año impreso; el autor confirma que fue 2021.",
     "full": true,
-    "project": "MIGRAINEE"
+    "project": "MIGRAINEE",
+    "line": "migrana"
    },
    {
     "kind": "talk",
@@ -2313,7 +2316,8 @@
     "en": {
      "title": "The brain as a network: technology and neurology",
      "venue": "San Zoilo Meeting · MEET the Expert"
-    }
+    },
+    "line": "migrana"
    },
    {
     "kind": "fair",
@@ -2326,7 +2330,8 @@
     "en": {
      "title": "Brain waves, from theory to practice",
      "venue": "Science Week 2021"
-    }
+    },
+    "line": "ferias"
    },
    {
     "kind": "video",
@@ -2340,7 +2345,8 @@
      "title": "What is researched in European projects? The MIGRAINEE project",
      "venue": "European Researchers’ Night 2020"
     },
-    "project": "MIGRAINEE"
+    "project": "MIGRAINEE",
+    "line": "migrana"
    },
    {
     "kind": "media",
@@ -2355,7 +2361,8 @@
      "title": "A look at autism care",
      "venue": ""
     },
-    "url": "https://www.diariodevalladolid.es/innovadores/191119/34942/mirada-atencion-autismo.html"
+    "url": "https://www.diariodevalladolid.es/innovadores/191119/34942/mirada-atencion-autismo.html",
+    "line": "medios"
    },
    {
     "kind": "media",
@@ -2370,7 +2377,8 @@
      "title": "Why a self-driving car would rather run over a poor person than a rich one",
      "venue": ""
     },
-    "url": "https://www.elconfidencial.com/tecnologia/2019-11-01/cerebro-ia-coches-autonomos-conductor-motor-ciencia-tecnologia-descubrimiento-neuronas_2259008/"
+    "url": "https://www.elconfidencial.com/tecnologia/2019-11-01/cerebro-ia-coches-autonomos-conductor-motor-ciencia-tecnologia-descubrimiento-neuronas_2259008/",
+    "line": "medios"
    },
    {
     "kind": "media",
@@ -2385,7 +2393,8 @@
      "title": "The driver of the most ethical decisions",
      "venue": ""
     },
-    "url": "https://www.diariodevalladolid.es/innovadores/190917/51221/conductor-decisiones-eticas.html"
+    "url": "https://www.diariodevalladolid.es/innovadores/190917/51221/conductor-decisiones-eticas.html",
+    "line": "medios"
    },
    {
     "kind": "media",
@@ -2400,7 +2409,8 @@
      "title": "How autonomous vehicles will make moral decisions",
      "venue": ""
     },
-    "url": "https://www.agenciasinc.es/Noticias/Como-tomaran-decisiones-morales-los-vehiculos-autonomos"
+    "url": "https://www.agenciasinc.es/Noticias/Como-tomaran-decisiones-morales-los-vehiculos-autonomos",
+    "line": "medios"
    },
    {
     "kind": "fair",
@@ -2413,7 +2423,8 @@
     "en": {
      "title": "Writing with the brain",
      "venue": "Open day"
-    }
+    },
+    "line": "ferias"
    },
    {
     "kind": "talk",
@@ -2427,7 +2438,8 @@
     "en": {
      "title": "The migraine brain: a network too?",
      "venue": "Migraine Week"
-    }
+    },
+    "line": "migrana"
    },
    {
     "kind": "media",
@@ -2442,7 +2454,8 @@
      "title": "Brain waves that send tweets",
      "venue": ""
     },
-    "url": "https://www.diariodevalladolid.es/innovadores/190312/4645/ondas-cerebrales-envian-tuits.html"
+    "url": "https://www.diariodevalladolid.es/innovadores/190312/4645/ondas-cerebrales-envian-tuits.html",
+    "line": "medios"
    },
    {
     "kind": "talk",
@@ -2466,7 +2479,8 @@
     "evidence": "Tríptico del curso, 18 y 19 de septiembre de 2018, salón de actos de la Consejería de Sanidad de la Junta de Castilla y León. Inscripción por Gestión@FC, el sistema de formación continuada del SACYL. Organiza el Hospital Clínico Universitario de Valladolid con el IECSCYL.",
     "note": "Único ponente no médico de un programa de catorce, con neurólogos de los hospitales de La Santa Creu i Sant Pau, Valdecilla, Clínico San Carlos, Clínico de Santiago, Clínico de Valencia, Rey Juan Carlos y Fundación Alcorcón.",
     "full": true,
-    "project": "MIGRAINEE"
+    "project": "MIGRAINEE",
+    "line": "migrana"
    },
    {
     "kind": "talk",
@@ -2493,9 +2507,37 @@
     "en": {
      "title": "Home automation controlled by brain waves",
      "venue": "Open day"
-    }
+    },
+    "line": "ferias"
    }
-  ]
+  ],
+  "lines": {
+   "_readme": "El cupo del 1.2.3 son dos contribuciones, y una actividad suelta no acredita impacto. Agrupadas por linea, cada contribucion tiene recorrido, publicos distintos y evidencia. Cada item lleva su \"line\"; lo que no la lleva no entra en ninguna.",
+   "items": [
+    {
+     "key": "migrana",
+     "es": {
+      "name": "Divulgación sobre migraña, dolor de cabeza y cerebro clínico",
+      "what": "Línea sostenida de divulgación en torno a la investigación sobre migraña, desarrollada entre 2018 y 2026 y nacida del proyecto europeo MIGRAINEE. Recorre todos los públicos y todos los ámbitos: profesionales sanitarios en la formación continuada del sistema público de salud, público general en la Noche Europea de los Investigadores, futuros investigadores en el Día de la Cooperación Europea, y la comunidad neurológica española en las Reuniones Nacionales del Grupo de Estudio de Cefaleas de la Sociedad Española de Neurología, donde soy el único ponente no clínico y a las que se me ha invitado dos veces, en 2024 y en 2026."
+     },
+     "en": {
+      "name": "Public engagement on migraine, headache and the clinical brain",
+      "what": "A sustained strand of public engagement around migraine research, running from 2018 to 2026 and born of the European MIGRAINEE project. It covers every audience and every scale: health professionals through the public health service’s continuing education, the general public at European Researchers’ Night, early-career researchers at European Cooperation Day, and the Spanish neurological community at the National Meetings of the Headache Study Group of the Spanish Society of Neurology, where I am the only non-clinical speaker and have been invited twice, in 2024 and 2026."
+     }
+    },
+    {
+     "key": "medios",
+     "es": {
+      "name": "Presencia en medios de comunicación",
+      "what": "Cinco piezas publicadas en 2019, todas con enlace comprobable, dos de alcance nacional: El País a través de la Agencia SINC y El Confidencial, sobre la ética de la decisión en vehículos autónomos; y tres en el suplemento Innovadores de Diario de Valladolid, sobre interfaces cerebro-ordenador, decisión ética y tecnología aplicada al autismo. Es el único grupo de actividades cuyo alcance puede comprobar un tercero sin pedirme nada."
+     },
+     "en": {
+      "name": "Presence in the media",
+      "what": "Five pieces published in 2019, all with a working link and two with national reach: El País through the SINC agency and El Confidencial, on the ethics of decision-making in autonomous vehicles; and three in Diario de Valladolid’s Innovadores supplement, on brain-computer interfaces, ethical decision-making and technology for autism. It is the one group whose reach a third party can check without asking me."
+     }
+    }
+   ]
+  }
  },
  "teaching_abroad": {
   "_readme": "Docencia no reglada impartida en la Universidad de Ottawa, certificada por Georg Northoff el 17/10/2022 (fuentes/AcreditacionMeritos_JavierGomezPilar.pdf, pagina 252). Son horas impartidas, no recibidas.",
@@ -3060,10 +3102,10 @@
   "1.2.3": {
    "skip": [],
    "pick": [
-    "Conectividad, conectómica o cronectómica",
-    "MIGRAINEE"
+    "migrana",
+    "medios"
    ],
-   "why": "Dos contribuciones, cada una con un hilo detrás en lugar de un acto suelto. La primera es ser ponente invitado en las Reuniones Nacionales Anuales del Grupo de Estudio de Cefaleas de la Sociedad Española de Neurología, en 2024 en Valladolid y en 2026 en Segovia, único ponente no clínico de unos programas hechos de responsables de unidades de cefaleas de los grandes hospitales del país: que la sociedad científica vuelva a llamarte dos años después es lo que acredita el impacto. La segunda es la divulgación del proyecto europeo MIGRAINEE, tres acciones entre 2018 y 2021 —el curso del 10.º aniversario de la Unidad de Cefaleas con el IECSCYL, socio del consorcio, seis horas y cincuenta plazas; el vídeo de la Noche Europea de los Investigadores de 2020; y la charla del Día de la Cooperación Europea de 2021—, todas con el aforo completo. Ahí está lo que el criterio pide leer junto: duración, financiación europea, medios de difusión y tipo de público."
+   "why": "Caben dos y hay dos líneas con recorrido propio, que es lo que el criterio valora cuando habla de «la duración, la financiación, los medios de difusión y el tipo de público»: una actividad suelta no acredita impacto, una línea de ocho años sí. Queda fuera una tercera línea, la de museos y ferias de ciencia —Museo de la Ciencia de Valladolid en 2016 y 2019, Semana de la Ciencia en 2021—, que es buena divulgación pero no tiene ni cifras ni piezas publicadas con las que acreditarla."
   },
   "1.4": {
    "skip": [],

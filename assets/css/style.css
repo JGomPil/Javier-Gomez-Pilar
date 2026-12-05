@@ -2605,3 +2605,34 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
   color: var(--muted);
   text-align: right;
 }
+
+/* El desplegable de cada publicacion: mismo gesto que el de proyectos. */
+.pub-card { margin-top: .5rem; }
+.pub-card > summary {
+  cursor: pointer;
+  font-size: .82rem;
+  color: var(--accent);
+  letter-spacing: .01em;
+}
+.pub-card__body { padding: .55rem 0 .2rem; }
+.pub-card__body .about {
+  margin: 0 0 .5rem;
+  font-size: .88rem;
+  color: var(--muted);
+}
+.pub-card__body .mine { margin: 0 0 .5rem; font-size: .9rem; }
+.credit-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin: .35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.credit-list li {
+  font-size: .74rem;
+  padding: .12rem .45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+}

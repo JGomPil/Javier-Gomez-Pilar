@@ -268,7 +268,10 @@
    "proj.contracts": "Contratos de transferencia",
    "tool.code": "ver el código",
    "tfg.uvadoc": "en UVaDOC",
-   "atenea.course": "curso 2026/27"
+   "atenea.course": "curso 2026/27",
+   "pub.about": "Resumen y aportación",
+   "pub.mine": "Mi aportación:",
+   "pub.credit": "Taxonomía CRediT"
   },
   "en": {
    "skip": "Skip to content",
@@ -531,7 +534,10 @@
    "proj.contracts": "Transfer contracts",
    "tool.code": "see the code",
    "tfg.uvadoc": "in UVaDOC",
-   "atenea.course": "2026/27 academic year"
+   "atenea.course": "2026/27 academic year",
+   "pub.about": "Abstract and contribution",
+   "pub.mine": "My contribution:",
+   "pub.credit": "CRediT taxonomy"
   }
  },
  "epigraph": {
@@ -1059,7 +1065,7 @@
     "summary": "Competitive national project funded by the Spanish Ministry of Economy and Competitiveness within the State Programme for R&D Oriented to Societal Challenges. An international project involving Dr Arjan Hillebrand (Amsterdam UMC), a reference in network analysis of magnetoencephalography. It models electroencephalographic and magnetoencephalographic activity as a weighted functional connectivity graph and studies how its integration, segregation and hierarchy properties are altered along the continuum from healthy ageing through mild cognitive impairment to dementia, in order to obtain markers that are sensitive at stages where clinical examination is still inconclusive and to determine which of those properties change first.",
     "mine": "Member of the work team throughout the three and a half years of the project, as a pre-doctoral researcher: this is the project within which I developed and defended my doctoral thesis, which received the European Mention, the University of Valladolid Extraordinary Doctorate Award and the national FUNCAS and CEA prizes. I proposed graph measures of my own —among them the quantification of complexity from the balance of the connection weight distribution— and the analysis of network modulation between rest and cognitive task, and I developed the GABA and Nonlinear C-Tool software, both registered, on which the group's analyses relied."
    },
-   "label": "Alzhéimer",
+   "label": "ALZ-NET",
    "scope": "nacional",
    "ip": "Roberto Hornero Sánchez",
    "amount_basis": "total",
@@ -1186,7 +1192,7 @@
     "summary": "Research agreement with Fundación General CSIC and Obra Social la Caixa, carried out with the Centre for Automation and Robotics (CSIC-UPM) and the State Reference Centre for Disability and Dependency in San Andrés del Rabanedo. It develops a brain-computer interface with two complementary uses in older adults: cognitive training through neurofeedback and home automation control as support for personal autonomy. The system was built on P300 evoked potential and motor imagery paradigms and validated with real users of the centre, which required solving the variability of the signal across sessions.",
     "mine": "Member of the research team throughout the three and a half years of the agreement, as a pre-doctoral researcher. I developed part of the environmental control system —the DOMO-BCI application, registered as intellectual property with my participation— and took on neurofeedback training based on motor imagery: adaptive classification methods to reduce non-stationarity across sessions, which gave rise to two indexed publications, and analysis of the electroencephalographic and neurocognitive changes associated with training."
    },
-   "label": "BCI domótica",
+   "label": "DOMO-BCI",
    "scope": "nacional",
    "ip": "Roberto Hornero Sánchez",
    "amount_basis": "total",

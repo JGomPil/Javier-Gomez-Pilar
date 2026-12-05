@@ -523,6 +523,34 @@
           + `${y} (${counts[y]})</option>`).join("");
   }
 
+  // Que hizo el en cada trabajo, plegado como en los proyectos. La
+  // acreditacion pide declarar la aportacion propia a cada contribucion,
+  // y el criterio general obliga ademas a la taxonomia CRediT: ponerlo
+  // aqui es tenerlo escrito una vez y no ciento cuarenta y cinco veces.
+  function fichaCredit(pub) {
+    const C = state.credit;
+    if (!C || !C.items) return "";
+    const doi = doiLimpio(pub.doi);
+    const f = C.items[doi]
+      || C.items[`${pub.year}|${(pub.title || "").slice(0, 60)}`];
+    if (!f) return "";
+    const terms = C.credit_terms || {};
+    const i = state.lang === "en" ? 1 : 0;
+    const roles = (f.credit || [])
+      .map((k) => (terms[k] || [])[i] || k)
+      .map((x) => `<li>${esc(x)}</li>`).join("");
+    const cuerpo = [
+      f.summary_en
+        ? `<p class="about">${esc(f.summary_en)}</p>` : "",
+      f.mine ? `<p class="mine"><b>${esc(t("pub.mine"))}</b> ${esc(f.mine)}</p>` : "",
+      roles ? `<div class="credit"><b>${esc(t("pub.credit"))}</b>`
+        + `<ul class="credit-list">${roles}</ul></div>` : "",
+    ].filter(Boolean).join("");
+    if (!cuerpo) return "";
+    return `<details class="pub-card"><summary>${esc(t("pub.about"))}</summary>`
+      + `<div class="pub-card__body">${cuerpo}</div></details>`;
+  }
+
   function renderPublications() {
     renderYearPicker();
     const host = $("#pub-list");
@@ -614,6 +642,7 @@
             <p class="pub-meta">${where}</p>
             <p class="pub-authors">${highlightName(pub.authors)}</p>
             ${doi ? `<p class="pub-doi"><a href="https://doi.org/${encodeURI(doi)}" rel="noopener">${esc(doi)}</a></p>` : ""}
+            ${fichaCredit(pub)}
           </div>
         </article>`;
     }
@@ -2015,12 +2044,16 @@
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
     try {
-      const [content, profile] = await Promise.all([
+      // credit.json es el unico que puede faltar sin que la pagina deje
+      // de servir: si no esta, las publicaciones salen sin su desplegable.
+      const [content, profile, credit] = await Promise.all([
         fetch("data/content.json").then((r) => r.json()),
         fetch("data/profile.json").then((r) => r.json()),
+        fetch("data/credit.json").then((r) => r.json()).catch(() => null),
       ]);
       state.content = content;
       state.profile = profile;
+      state.credit = credit;
     } catch (err) {
       console.error("Data load failed:", err);
       const counter = $("#pub-count");

@@ -4567,7 +4567,7 @@
     "start": "2012-01-01",
     "end": "2015-03-31"
    },
-   "BCI domótica": {
+   "DOMO-BCI": {
     "amount_uva": 174257,
     "live": false,
     "url": "https://portaldelaciencia.uva.es/proyectos/178913/detalle",
@@ -4620,7 +4620,7 @@
     "start": "2014-12-05",
     "end": "2014-12-10"
    },
-   "Alzhéimer": {
+   "ALZ-NET": {
     "amount_uva": 162745,
     "live": false,
     "url": "https://portaldelaciencia.uva.es/proyectos/179762/detalle",
@@ -5097,7 +5097,7 @@
      "doi": "10.3389/fnins.2021.644697"
     }
    ],
-   "Alzhéimer": [
+   "ALZ-NET": [
     {
      "title": "Towards an Accessible Use of Smartphone-Based Social Networks through Brain-Computer Interfaces",
      "year": 2019,

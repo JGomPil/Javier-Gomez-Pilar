@@ -1,0 +1,2343 @@
+{
+ "_readme": "Resumen y aportacion de cada publicacion, generado por scripts/credit.py a partir de la posicion de la firma, de quien mas firma (data/authors.json) y del tema del trabajo. El resumen, cuando existe, es el abstract de Crossref. Todo lleva check:true hasta que se repase a mano: es un borrador razonado, no una declaracion de autoria firmada.",
+ "credit_terms": {
+  "conceptualization": [
+   "Conceptualización",
+   "Conceptualization"
+  ],
+  "data": [
+   "Curación de datos",
+   "Data curation"
+  ],
+  "formal": [
+   "Análisis formal",
+   "Formal analysis"
+  ],
+  "funding": [
+   "Obtención de financiación",
+   "Funding acquisition"
+  ],
+  "investigation": [
+   "Investigación",
+   "Investigation"
+  ],
+  "methodology": [
+   "Metodología",
+   "Methodology"
+  ],
+  "admin": [
+   "Administración del proyecto",
+   "Project administration"
+  ],
+  "resources": [
+   "Recursos",
+   "Resources"
+  ],
+  "software": [
+   "Software",
+   "Software"
+  ],
+  "supervision": [
+   "Supervisión",
+   "Supervision"
+  ],
+  "validation": [
+   "Validación",
+   "Validation"
+  ],
+  "visualization": [
+   "Visualización",
+   "Visualization"
+  ],
+  "draft": [
+   "Redacción: borrador original",
+   "Writing – original draft"
+  ],
+  "review": [
+   "Redacción: revisión y edición",
+   "Writing – review & editing"
+  ]
+ },
+ "items": {
+  "10.1186/s40635-026-00962-w": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 9 firmantes. Soy el único firmante del ámbito técnico, de modo que el modelado con aprendizaje automático, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "data",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1016/j.smrv.2026.102308": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 9 firmantes. El análisis de señal del sueño es un trabajo compartido con otros 5 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1007/978-3-032-37739-5": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 13 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 7 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 13,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1093/pm/pnag060": {
+   "summary_en": "Background Chronic migraine is a debilitating disorder characterized by central sensitization and impaired habituation. Although OnabotulinumtoxinA (OnabotA) is an established preventive treatment, its precise mechanism of action and predictors of therapeutic response remain elusive. In this prospective cohort study, we integrated clinical parameters with algometric assessments, a recognized tool for evaluating peripheral sensitization, to develop machine learning-based predictive models to forecast migraine treatment response and effectiveness. Methods Seventy-six patients underwent comprehensive clinical evaluations and pressure pain threshold measurements. Key clinical and algometric variables were identified using a feature selection algorithm and incorporated into linear regression models for continuous outcomes (reductions in migraine days, headache days, symptomatic medication use, and triptan use) and an ordinal logistic regression model for categorical treatment response considering percentage of decrease in headache days [3 classes: low ( lt;50%), moderate (50%-75%), and high ( gt;75%) responders]. Results The linear regression models yielded significant correlations, exemplified by a reduction in migraine days (ρ = 0.762, RMSE = 5.70) and symptomatic medication days (ρ = 0.503, RMSE = 7.84). Similarly, the ordinal logistic regression model achieved an overall accuracy of 56.6% to predict treatment effectiveness (κ = 0.334 for 3 classes), as well as 71.1%, 64.5%, and 77.6% accuracies to predict high, moderate, and low OnabotA response. Notably, incorporating algometric data significantly enhanced predictive performance compared to models based solely on clinical variables. Conclusions These findings support the potential of combined clinical and algometric evaluation as a practical biomarker for optimizing OnabotA therapy in chronic migraine, warranting further validation in larger, multicenter studies.",
+   "mine": "Primer autor de un trabajo con 6 firmantes. Dirigí el análisis de los datos y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 6,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.rec.2025.12.013": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 5 firmantes. Soy el único firmante del ámbito técnico, de modo que el análisis de los datos, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 5,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1016/j.cmpb.2025.109209": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 8 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 5 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "2025|Identifying Clinically Relevant OSA Phenotypes using HRV and": {
+   "summary_en": "",
+   "mine": "Autor sénior de un trabajo con 9 firmantes, firmando en último lugar. El procesado de señal de EEG lo llevaron otros 6 compañeros del ámbito técnico. Como autor sénior planteé la pregunta de investigación y supervisé el desarrollo. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "methodology",
+    "supervision",
+    "review"
+   ],
+   "pos": "último",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.opresp.2026.100543": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 11 firmantes. El análisis de los datos es un trabajo compartido con otros 6 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 11,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1109/jbhi.2025.3544966": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 6 firmantes. El análisis de señal del sueño es un trabajo compartido con otros 3 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 6,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1109/embc58623.2025.11254523": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 8 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 5 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "2025|Phenotypic Characterization of Sleep Apnea Using Clusters De": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 9 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 6 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "2025|El modelo de Georg Northoff. La Teoría Temporoespacial de la": {
+   "summary_en": "",
+   "mine": "Trabajo de autoría única: es mío de principio a fin, del planteamiento a la redacción.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 1,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1016/s2667-0496(24)00043-7": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 6 firmantes. El modelado con aprendizaje automático es un trabajo compartido con otros 2 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 6,
+   "only_tech": false,
+   "check": true
+  },
+  "2024|Programa de orientación, mentorización y profesionalización ": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 4 firmantes. Dirigí el análisis de los datos y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 4,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1183/13993003.congress-2024.pa1359": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 10 firmantes. Dirigí el análisis de señal del sueño y el análisis, con otros 5 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 10,
+   "only_tech": false,
+   "check": true
+  },
+  "2024|An explainable XGBoost model to predict pediatric sleep apne": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 8 firmantes. Dirigí el análisis de señal del sueño y el análisis, con otros 5 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "2024|Automatic Prediction of Pediatric Postoperative Behavioral D": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 7 firmantes. Dirigí el análisis de los datos y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 7,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.pnpbp.2023.110902": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 9 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.ajp.2023.103859": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 14 firmantes. Soy el único firmante del ámbito técnico, de modo que el análisis de los datos, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "data",
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 14,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1093/sleep/zsad269": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 4 firmantes. Dirigí el análisis de señal del sueño y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 4,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1109/tcbb.2023.3309998": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 7 firmantes. Dirigí el procesado de señal de EEG y el análisis, con Roberto Hornero en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 7,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1186/s10194-024-01793-4": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 8 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 4 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "2023|Predicción de complicaciones postoperatorias a partir de la ": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 5 firmantes. Dirigí el modelado con aprendizaje automático y el análisis, con Roberto Hornero en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.concog.2023.103600": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 14 firmantes. Soy el único firmante del ámbito técnico, de modo que el análisis de los datos, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "data",
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 14,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1038/s42003-023-05109-1": {
+   "summary_en": "Complete locked-in syndrome (CLIS) resulting from late-stage amyotrophic lateral sclerosis (ALS) is characterised by loss of motor function and eye movements. The absence of behavioural indicators of consciousness makes the search for neuronal correlates as possible biomarkers clinically and ethically urgent. EEG-based measures of brain dynamics such as power-law exponent (PLE) and Lempel-Ziv complexity (LZC) have been shown to have explanatory power for consciousness and may provide such neuronal indices for patients with CLIS. Here, we validated PLE and LZC (calculated in a dynamic way) as benchmarks of a wide range of arousal states across different reference states of consciousness (e.g., awake, sleep stages, ketamine, sevoflurane). We show a tendency toward high PLE and low LZC, with high intra-subject fluctuations and inter-subject variability in a cohort of CLIS patients with values graded along different arousal states as in our reference data sets. In conclusion, changes in brain dynamics indicate altered arousal in CLIS. Specifically, PLE and LZC are potentially relevant biomarkers to identify or diagnose the arousal level in CLIS and to determine the optimal time point for treatment, including communication attempts.",
+   "mine": "Segundo autor de un trabajo con 12 firmantes. Soy el único firmante del ámbito técnico, de modo que el análisis de los datos, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 12,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1088/1741-2552/acd41c": {
+   "summary_en": "Objective. Brain connectivity networks are usually characterized in terms of properties coming from the complex network theory. Using new measures to summarize the attributes of functional connectivity networks can be an important step for their better understanding and characterization, as well as to comprehend the alterations associated with neuropsychiatric and neurodegenerative disorders. In this context, the main objective of this study was to introduce a novel methodology to evaluate network robustness, which was subsequently applied to characterize the brain activity in the Alzheimer’s disease (AD) continuum. Approach. Functional connectivity networks were built using 478 electroencephalographic and magnetoencephalographic resting-state recordings from three different databases. These functional connectivity networks computed in the conventional frequency bands were modified simulating an iterative attack procedure using six different strategies. The network changes caused by these attacks were evaluated by means of Spearman’s correlation. The obtained results at the conventional frequency bands were aggregated in a correlation surface, which was characterized in terms of four gradient distribution properties: mean, variance, skewness, and kurtosis. Main results. The new proposed methodology was able to consistently quantify network robustness. Our results showed statistically significant differences in the inherent ability of the network to deal with attacks (i.e. differences in network robustness) between controls, mild cognitive impairment subjects, and AD patients for the three different databases. In addition, we found a significant correlation between mini-mental state examination scores and the changes in network robustness. Significance. To the best of our knowledge, this is the first study which assesses the robustness of the functional connectivity network in the AD continuum. Our findings consistently evidence the loss of network robustness as the AD progresses for the three databases. Furthermore, the changes in this complex network property may be related with the progressive deterioration in brain functioning due to AD.",
+   "mine": "Coautor de un trabajo con 9 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 3 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.neuroimage.2022.119802": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 13 firmantes. Soy el único firmante del ámbito técnico, de modo que el procesado de señal de EEG, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "data",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 13,
+   "only_tech": true,
+   "check": true
+  },
+  "2022|Characterization of the spectral content of resting-state el": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 8 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 4 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "2022|Alteraciones patológicas de la estructura neurofisiológica e": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 9 firmantes. Dirigí el análisis de los datos y el análisis, con otros 4 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "2022|Análisis espectral de la electroencefalográfica basal a nive": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 8 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 3 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "2022|Subject-based association networks for clustering analysis a": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 6 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 4 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 6,
+   "only_tech": false,
+   "check": true
+  },
+  "2022|Exploring the robustness of the MEG functional neural networ": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 9 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 4 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1186/s10194-022-01465-1": {
+   "summary_en": "Background The diagnosis of migraine is mainly clinical and self-reported, which makes additional examinations unnecessary in most cases. Migraine can be subtyped into chronic (CM) and episodic (EM). Despite the very high prevalence of migraine, there are no evidence-based guidelines for differentiating between these subtypes other than the number of days of migraine headache per month. Thus, we consider it timely to perform a systematic review to search for physiological evidence from functional activity (as opposed to anatomical structure) for the differentiation between CM and EM, as well as potential functional biomarkers. For this purpose, Web of Science (WoS), Scopus, and PubMed databases were screened. Findings Among the 24 studies included in this review, most of them (22) reported statistically significant differences between the groups of CM and EM. This finding is consistent regardless of brain activity acquisition modality, ictal stage, and recording condition for a wide variety of analyses. That speaks for a supramodal and domain-general differences between CM and EM that goes beyond a differentiation based on the days of migraine per month. Together, the reviewed studies demonstrates that electro- and magneto-physiological brain activity (M/EEG), as well as neurovascular and metabolic recordings from functional magnetic resonance imaging (fMRI) and positron emission tomography (PET), show characteristic patterns that allow to differentiate between CM and EM groups. Conclusions Although a clear brain activity-based biomarker has not yet been identified to distinguish these subtypes of migraine, research is approaching headache specialists to a migraine diagnosis based not only on symptoms and signs reported by patients. Future studies based on M/EEG should pay special attention to the brain activity in medium and fast frequency bands, mainly the beta band. On the other hand, fMRI and PET studies should focus on neural circuits and regions related to pain and emotional processing.",
+   "mine": "Primer autor de un trabajo con 6 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 3 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 6,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.neuroimage.2022.119245": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 5 firmantes. Soy el único firmante del ámbito técnico, de modo que el procesado de señal de EEG, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "data",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 5,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1109/embc48229.2022.9871469": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 9 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 5 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "2022|Overnight Slow Waves differ in children suffering from sleep": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 9 firmantes. Dirigí el análisis de señal del sueño y el análisis, con otros 5 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.schres.2022.02.018": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 11 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 11,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1093/cercor/bhac042": {
+   "summary_en": "The brain shows a topographical hierarchy along the lines of lower- and higher-order networks. The exact temporal dynamics characterization of this lower-higher-order topography at rest and its impact on task states remains unclear, though. Using 2 functional magnetic resonance imaging data sets, we investigate lower- and higher-order networks in terms of the signal compressibility, operationalized by Lempel–Ziv complexity (LZC). As we assume that this degree of complexity is related to the slow–fast frequency balance, we also compute the median frequency (MF), an estimation of frequency distribution. We demonstrate (i) topographical differences at rest between higher- and lower-order networks, showing lower LZC and MF in the former; (ii) task-related and task-specific changes in LZC and MF in both lower- and higher-order networks; (iii) hierarchical relationship between LZC and MF, as MF at rest correlates with LZC rest–task change along the lines of lower- and higher-order networks; and (iv) causal and nonlinear relation between LZC at rest and LZC during task, with MF at rest acting as mediator. Together, results show that the topographical hierarchy of lower- and higher-order networks converges with their temporal hierarchy, with these neural dynamics at rest shaping their range of complexity during task states in a nonlinear way.",
+   "mine": "Segundo autor de un trabajo con 7 firmantes. Soy el único firmante del ámbito técnico, de modo que el procesado de señal de EEG, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 7,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1016/j.tics.2021.11.007": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 6 firmantes. Soy el único firmante del ámbito técnico, de modo que el análisis de los datos, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "data",
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 6,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1088/1741-2552/ac514e": {
+   "summary_en": "Objective. Schizophrenia is a psychiatric disorder that has been shown to disturb the dynamic top-down processing of sensory information. Various imaging techniques have revealed abnormalities in brain activity associated with this disorder, both locally and between cerebral regions. However, there is increasing interest in investigating dynamic network response to novel and relevant events at the network level during an attention-demanding task with high-temporal-resolution techniques. The aim of the work was: (i) to test the capacity of a novel algorithm to detect recurrent brain meta-states from auditory oddball task recordings; and (ii) to evaluate how the dynamic activation and behavior of the aforementioned meta-states were altered in schizophrenia, since it has been shown to impair top-down processing of sensory information. Approach. A novel unsupervised method for the detection of brain meta-states based on recurrence plots and community detection algorithms, previously tested on resting-state data, was used on auditory oddball task recordings. Brain meta-states and several properties related to their activation during target trials in the task were extracted from electroencephalography data from patients with schizophrenia and cognitively healthy controls. Main results. The methodology successfully detected meta-states during an auditory oddball task, and they appeared to show both frequency-dependent time-locked and non-time-locked activity with respect to the stimulus onset. Moreover, patients with schizophrenia displayed higher network diversity, and showed more sluggish meta-state transitions, reflected in increased dwell times, less complex meta-state sequences, decreased meta-state space speed, and abnormal ratio of negative meta-state correlations. Significance. Abnormal cognition in schizophrenia is also reflected in decreased brain flexibility at the dynamic network level, which may hamper top-down processing, possibly indicating impaired decision-making linked to dysfunctional predictive coding. Moreover, the results showed the ability of the methodology to find meaningful and task-relevant changes in dynamic connectivity and pathology-related group differences.",
+   "mine": "Coautor de un trabajo con 9 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 5 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1093/cercor/bhab504": {
+   "summary_en": "The brain is continuously bombarded by external stimuli, which are processed in different input systems. The intrinsic features of these sensory input systems remain yet unclear. Investigating topography and dynamics of input systems is the goal of our study in order to better understand the intrinsic features that shape their neural processing. Using a functional magnetic resonance imaging dataset, we measured neural topography and dynamics of the input systems during rest and task states. Neural dynamics were probed by scale-free activity, measured with the power-law exponent (PLE), as well as by order/disorder as measured with sample entropy (SampEn). Our main findings during both rest and task states are: 1) differences in neural dynamics (PLE, SampEn) between regions within each of the three sensory input systems 2) differences in topography and dynamics among the three input systems; 3) PLE and SampEn correlate and, as demonstrated in simulation, show non-linear relationship in the critical range of PLE; 4) scale-free activity during rest mediates the transition of SampEn from rest to task as probed in a mediation model. We conclude that the sensory input systems are characterized by their intrinsic topographic and dynamic organization which, through scale-free activity, modulates their input processing.",
+   "mine": "Autor sénior de un trabajo con 3 firmantes, firmando en penúltimo lugar. Soy el único firmante del ámbito técnico, de modo que el análisis de los datos, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Como autor sénior planteé la pregunta de investigación y supervisé el desarrollo. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "supervision",
+    "draft",
+    "review"
+   ],
+   "pos": "penúltimo",
+   "authors_n": 3,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1007/978-3-031-06413-5_8": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 7 firmantes. El análisis de señal del sueño es un trabajo compartido con otros 4 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 7,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1007/978-3-031-06413-5_2": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 3 firmantes. Dirigí el análisis de señal del sueño y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 3,
+   "only_tech": false,
+   "check": true
+  },
+  "2021|Breast cancer protection after full-term pregnancy and r-hCG": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el procesado de señal de EEG y el análisis, con Roberto Hornero en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1093/cercor/bhab425": {
+   "summary_en": "Studies of perception and cognition in schizophrenia (SCZ) show neuronal background noise (ongoing activity) to intermittently overwhelm the processing of external stimuli. This increased noise, relative to the activity evoked by the stimulus, results in temporal imprecision and higher variability of behavioral responses. What, however, are the neural correlates of temporal imprecision in SCZ behavior? We first report a decrease in electroencephalography signal-to-noise ratio (SNR) in two SCZ datasets and tasks in the broadband (1–80 Hz), theta (4–8 Hz), and alpha (8–13 Hz) bands. SCZ participants also show lower inter-trial phase coherence (ITPC)—consistency over trials in the phase of the signal—in theta. From these ITPC results, we varied phase offsets in a computational simulation, which illustrated phase-based temporal desynchronization. This modeling also provided a necessary link to our results and showed decreased neural synchrony in SCZ in both datasets and tasks when compared with healthy controls. Finally, we showed that reduced SNR and ITPC are related and showed a relationship to temporal precision on the behavioral level, namely reaction times. In conclusion, we demonstrate how temporal imprecision in SCZ neural activity—reduced relative signal strength and phase coherence—mediates temporal imprecision on the behavioral level.",
+   "mine": "Segundo autor de un trabajo con 7 firmantes. Soy el único firmante del ámbito técnico, de modo que el procesado de señal de EEG, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 7,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1002/brb3.2415": {
+   "summary_en": "Introduction Recent studies support the identification of valid subtypes within schizophrenia and bipolar disorder using cluster analysis. Our aim was to identify meaningful biotypes of psychosis based on network properties of the electroencephalogram. We hypothesized that these parameters would be more altered in a subgroup of patients also characterized by more severe deficits in other clinical, cognitive, and biological measurements. Methods A clustering analysis was performed using the electroencephalogram‐based network parameters derived from graph‐theory obtained during a P300 task of 137 schizophrenia (of them, 35 first episodes) and 46 bipolar patients. Both prestimulus and modulation of the electroencephalogram were included in the analysis. Demographic, clinical, cognitive, structural cerebral data, and the modulation of the spectral entropy of the electroencephalogram were compared between clusters. Data from 158 healthy controls were included for further comparisons. Results We identified two clusters of patients. One cluster presented higher prestimulus connectivity strength, clustering coefficient, path‐length, and lower small‐world index compared to controls. The modulation of clustering coefficient and path‐length parameters was smaller in the former cluster, which also showed an altered structural connectivity network and a widespread cortical thinning. The other cluster of patients did not show significant differences with controls in the functional network properties. No significant differences were found between patients´ clusters in first episodes and bipolar proportions, symptoms scores, cognitive performance, or spectral entropy modulation. Conclusion These data support the existence of a subgroup within psychosis with altered global properties of functional and structural connectivity.",
+   "mine": "Coautor de un trabajo con 18 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 2 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 18,
+   "only_tech": false,
+   "check": true
+  },
+  "2021|Análisis de las alteraciones en la organización jerárquica d": {
+   "summary_en": "",
+   "mine": "Autor sénior de un trabajo con 5 firmantes, firmando en penúltimo lugar. El análisis de los datos lo llevaron otros 4 compañeros del ámbito técnico. Como autor sénior planteé la pregunta de investigación y supervisé el desarrollo. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "methodology",
+    "supervision",
+    "review"
+   ],
+   "pos": "penúltimo",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "2021|Evaluación de la robustez de la red neuronal funcional en la": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 7 firmantes. El análisis de los datos es un trabajo compartido con otros 3 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 7,
+   "only_tech": false,
+   "check": true
+  },
+  "10.3389/fnins.2021.644697": {
+   "summary_en": "Pediatric obstructive sleep apnea (OSA) is a prevalent disorder that disrupts sleep and is associated with neurocognitive and behavioral negative consequences, potentially hampering the development of children for years. However, its relationships with sleep electroencephalogram (EEG) have been scarcely investigated. Here, our main objective was to characterize the overnight EEG of OSA-affected children and its putative relationships with polysomnographic measures and cognitive functions. A two-step analysis involving 294 children (176 controls, 57% males, age range: 5–9 years) was conducted for this purpose. First, the activity and irregularity of overnight EEG spectrum were characterized in the typical frequency bands by means of relative spectral power and spectral entropy, respectively: δ 1 (0.1–2 Hz), δ 2 (2–4 Hz), θ (4–8 Hz), α (8–13 Hz), σ (10–16 Hz), β 1 (13–19 Hz), β 2 (19–30 Hz), and γ (30–70 Hz). Then, a correlation network analysis was conducted to evaluate relationships between them, six polysomnography variables (apnea–hypopnea index, respiratory arousal index, spontaneous arousal index, overnight minimum blood oxygen saturation, wake time after sleep onset, and sleep efficiency), and six cognitive scores (differential ability scales, Peabody picture vocabulary test, expressive vocabulary test, design copying, phonological processing, and tower test). We found that as the severity of the disease increases, OSA broadly affects sleep EEG to the point that the information from the different frequency bands becomes more similar, regardless of activity or irregularity. EEG activity and irregularity information from the most severely affected children were significantly associated with polysomnographic variables, which were coherent with both micro and macro sleep disruptions. We hypothesize that the EEG changes caused by OSA could be related to the occurrence of respiratory-related arousals, as well as thalamic inhibition in the slow oscillation generation due to increases in arousal levels aimed at recovery from respiratory events. Furthermore, relationships between sleep EEG and cognitive scores emerged regarding language, visual–spatial processing, and executive function with pronounced associations found with EEG irregularity in δ 1 (Peabody picture vocabulary test and expressive vocabulary test maximum absolute correlations 0.61 and 0.54) and β 2 (phonological processing, 0.74; design copying, 0.65; and Tow 0.52). Our results show that overnight EEG informs both sleep alterations and cognitive effects of pediatric OSA. Moreover, EEG irregularity provides new information that complements and expands the classic EEG activity analysis. These findings lay the foundation for the use of sleep EEG to assess cognitive changes in pediatric OSA.",
+   "mine": "Segundo autor de un trabajo con 9 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 5 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.ejpsy.2021.06.004": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 9 firmantes. Soy el único firmante del ámbito técnico, de modo que el procesado de señal de EEG, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "data",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": true,
+   "check": true
+  },
+  "10.3390/e23091157": {
+   "summary_en": "A thorough and comprehensive understanding of the human brain ultimately depends on knowledge of large-scale brain organization[...]",
+   "mine": "Autor sénior de un trabajo con 3 firmantes, firmando en último lugar. El procesado de señal de EEG lo llevaron otros 2 compañeros del ámbito técnico. Como autor sénior planteé la pregunta de investigación y supervisé el desarrollo. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "methodology",
+    "supervision",
+    "review"
+   ],
+   "pos": "último",
+   "authors_n": 3,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.neuroimage.2021.118160": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 10 firmantes. Soy el único firmante del ámbito técnico, de modo que el análisis de imagen, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "data",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 10,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1038/s42003-021-02483-6": {
+   "summary_en": "We process and integrate multiple timescales into one meaningful whole. Recent evidence suggests that the brain displays a complex multiscale temporal organization. Different regions exhibit different timescales as described by the concept of intrinsic neural timescales (INT); however, their function and neural mechanisms remains unclear. We review recent literature on INT and propose that they are key for input processing. Specifically, they are shared across different species, i.e., input sharing. This suggests a role of INT in encoding inputs through matching the inputs’ stochastics with the ongoing temporal statistics of the brain’s neural activity, i.e., input encoding. Following simulation and empirical data, we point out input integration versus segregation and input sampling as key temporal mechanisms of input processing. This deeply grounds the brain within its environmental and evolutionary context. It carries major implications in understanding mental features and psychiatric disorders, as well as going beyond the brain in integrating timescales into artificial intelligence.",
+   "mine": "Segundo autor de un trabajo con 7 firmantes. Soy el único firmante del ámbito técnico, de modo que el análisis de los datos, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 7,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1093/schbul/sbaa178": {
+   "summary_en": "Schizophrenia is a complex psychiatric disorder exhibiting alterations in spontaneous and task-related cerebral activity whose relation (termed “state dependence”) remains unclear. For unraveling their relationship, we review recent electroencephalographic (and a few functional magnetic resonance imaging) studies in schizophrenia that assess and compare both rest/prestimulus and task states, ie, rest/prestimulus–task modulation. Results report reduced neural differentiation of task-related activity from rest/prestimulus activity across different regions, neural measures, cognitive domains, and imaging modalities. Together, the findings show reduced rest/prestimulus–task modulation, which is mediated by abnormal temporospatial dynamics of the spontaneous activity. Abnormal temporospatial dynamics, in turn, may lead to abnormal prediction, ie, predictive coding, which mediates cognitive changes and psychopathological symptoms, including confusion of internally and externally oriented cognition. In conclusion, reduced rest/prestimulus–task modulation in schizophrenia provides novel insight into the neuronal mechanisms that connect task-related changes to cognitive abnormalities and psychopathological symptoms.",
+   "mine": "Autor sénior de un trabajo con 2 firmantes, firmando en último lugar. Soy el único firmante del ámbito técnico, de modo que el análisis de los datos, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Como autor sénior planteé la pregunta de investigación y supervisé el desarrollo. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "supervision",
+    "draft",
+    "review"
+   ],
+   "pos": "último",
+   "authors_n": 2,
+   "only_tech": true,
+   "check": true
+  },
+  "10.3390/e23050500": {
+   "summary_en": "Alzheimer’s disease (AD) is a neurodegenerative disorder which has become an outstanding social problem. The main objective of this study was to evaluate the alterations that dementia due to AD elicits in the distribution of functional network weights. Functional connectivity networks were obtained using the orthogonalized Amplitude Envelope Correlation (AEC), computed from source-reconstructed resting-state eletroencephalographic (EEG) data in a population formed by 45 cognitive healthy elderly controls, 69 mild cognitive impaired (MCI) patients and 81 AD patients. Our results indicated that AD induces a progressive alteration of network weights distribution; specifically, the Shannon entropy (SE) of the weights distribution showed statistically significant between-group differences (p 0.05, Kruskal-Wallis test, False Discovery Rate corrected). Furthermore, an in-depth analysis of network weights distributions was performed in delta, alpha, and beta-1 frequency bands to discriminate the weight ranges showing statistical differences in SE. Our results showed that lower and higher weights were more affected by the disease, whereas mid-range connections remained unchanged. These findings support the importance of performing detailed analyses of the network weights distribution to further understand the impact of AD progression on functional brain activity.",
+   "mine": "Coautor de un trabajo con 7 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 3 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 7,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.schres.2020.11.013": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 16 firmantes. El análisis de los datos es un trabajo compartido con otros 2 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 16,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1088/1741-2552/abe8ad": {
+   "summary_en": "Objective . Nested into slow oscillations (SOs) and modulated by their up-states, spindles are electrophysiological hallmarks of N2 sleep stage that present a complex hierarchical architecture. However, most studies have only described spindles in basic statistical terms, which were limited to the spindle itself without analyzing the characteristics of the pre-spindle moments in which the SOs are originated. The aim of this study was twofold: (a) to apply spectral and temporal measures to the pre-spindle and spindle periods, as well as analyze the correlation between them, and (b) to evaluate the potential of these spectral and temporal measures in future automatic detection algorithms. Approach . An automatic spindle detection algorithm was applied to the overnight electroencephalographic recordings of 26 subjects. Ten complementary features (five spectral and five temporal parameters) were computed in the pre-spindle and spindle periods after their segmentation. These features were computed independently in each period and in a time-resolved way (sliding window). After the statistical comparison of both periods, a correlation analysis was used to assess their interrelationships. Finally, a receiver operating-characteristic (ROC) analysis along with a bootstrap procedure was conducted to further evaluate the degree of separability between the pre-spindle and spindle periods. Main results . The results show important time-varying changes in spectral and temporal parameters. The features calculated in pre-spindle and spindle periods are strongly and significantly correlated, demonstrating the association between the pre-spindle characteristics and the subsequent spindle. The ROC analysis exposes that the typical feature used in automatic spindle detectors, i.e. the power in the sigma band, is outperformed by other features, such as the spectral entropy in this frequency range. Significance . The novel features applied here demonstrate their utility as predictors of spindles that could be incorporated into novel algorithms of automatic spindle detectors, in which the analysis of the pre-spindle period becomes relevant for improving their performance. From the clinical point of view, these features may serve as novel precision therapeutic targets to enhance spindle production with the aim of improving memory, cognition, and sleep quality in healthy and clinical populations. The results evidence the need for characterizing spindles in terms beyond power and the spindle period itself to more dynamic measures and the pre-spindle period. Physiologically, these findings suggest that spindles are more than simple oscillations, but nonstable oscillatory bursts embedded in the complex pre-spindle dynamics.",
+   "mine": "Primer autor de un trabajo con 7 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 3 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 7,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1038/s42003-021-01785-z": {
+   "summary_en": "The human cortex exhibits intrinsic neural timescales that shape a temporal hierarchy. Whether this temporal hierarchy follows the spatial hierarchy of its topography, namely the core-periphery organization, remains an open issue. Using magnetoencephalography data, we investigate intrinsic neural timescales during rest and task states; we measure the autocorrelation window in short (ACW-50) and, introducing a novel variant, long (ACW-0) windows. We demonstrate longer ACW-50 and ACW-0 in networks located at the core compared to those at the periphery with rest and task states showing a high ACW correlation. Calculating rest-task differences, i.e., subtracting the shared core-periphery organization, reveals task-specific ACW changes in distinct networks. Finally, employing kernel density estimation, machine learning, and simulation, we demonstrate that ACW-0 exhibits better prediction in classifying a region’s time window as core or periphery. Overall, our findings provide fundamental insight into how the human cortex’s temporal hierarchy converges with its spatial core-periphery hierarchy.",
+   "mine": "Segundo autor de un trabajo con 5 firmantes. Soy el único firmante del ámbito técnico, de modo que el análisis de los datos, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 5,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1016/j.neuroimage.2020.117579": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 17 firmantes. Soy el único firmante del ámbito técnico, de modo que el análisis de imagen, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 17,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1038/s41598-021-81704-8": {
+   "summary_en": "Full-term pregnancy at an early age confers long-term protection against breast cancer. Published data shows a specific transcriptomic profile controlling chromatin remodeling that could play a relevant role in the pregnancy-induced protection. This process of chromatin remodeling, induced by the breast differentiation caused by the first full-term pregnancy, has mainly been measured by the expression level of genes individually considered. However, genes equally expressed during the process of chromatin remodeling may behave differently in their interaction with other genes. These changes at the gene cluster level could constitute an additional dimension of chromatin remodeling and therefore of the pregnancy-induced protection. In this research, we apply Information and Graph Theories, Differential Co-expression Network Analysis, and Multiple Regression Analysis, specially designed to examine structural and informational aspects of data sets, to analyze this question. Our findings demonstrate that, independently of the changes in the gene expression at the individual level, there are significant changes in gene–gene interactions and gene cluster behaviors. These changes indicate that the parous breast, through the process of early full-term pregnancy, generates more modules in the networks, with higher density, and a genomic structure performing additional and more complex functions than those found in the nulliparous breast.",
+   "mine": "Segundo autor de un trabajo con 6 firmantes. Dirigí el análisis de los datos y el análisis, con Roberto Hornero en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 6,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1093/pm/pnaa117": {
+   "summary_en": "Objective The analysis of particular (electroencephalographic) EEG frequency bands has revealed new insights relative to the neural dynamics that, when studying the EEG spectrum as a whole, would have remained hidden. This study is aimed at characterizing spectral resting state EEG patterns for assessing possible differences of episodic and chronic migraine during the interictal period. For that purpose, a novel methodology for analyzing specific frequencies of interest was performed. Methods Eighty-seven patients with migraine (45 with episodic and 42 with chronic migraine) and 39 age- and sex-matched controls performed a resting-state EEG recording. Spectral measures were computed using conventional frequency bands. Additionally, particular frequency bands were determined to distinguish between controls and migraine patients, as well as between migraine subgroups. Results Frequencies ranging from 11.6 Hz to 12.8 Hz characterized migraine as a whole, with differences evident in the central and left parietal regions (controlling for false discovery rate). An additional band between 24.1 Hz and 29.8 Hz was used to discriminate between migraine subgroups. Interestingly, the power in this band was positively correlated with time from onset in episodic migraine, but no correlation was found for chronic migraine. Conclusions Specific frequency bands were proposed to identify the spectral characteristics of the electrical brain activity in migraine during the interictal stage. Our findings support the importance of discriminating between migraine subgroups to avoid hiding relevant features in migraine.",
+   "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "2020|Estructura temporal y frecuencial alterada en electrofisiolo": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el análisis de los datos y el análisis, con Roberto Hornero en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "2020|Redes de asociación: una nueva forma de explorar la huella f": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 7 firmantes. El análisis de los datos es un trabajo compartido con otros 5 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 7,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.schres.2020.03.056": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 11 firmantes. El análisis de los datos es un trabajo compartido con otros 3 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 11,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1109/embc44109.2020.9176342": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 9 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 4 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1109/embc44109.2020.9176315": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 6 firmantes. Dirigí el análisis de señal del sueño y el análisis, con otros 4 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 6,
+   "only_tech": false,
+   "check": true
+  },
+  "2020|Programa de acción tutorial en el Grado en Ingeniería Bioméd": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 7 firmantes. El análisis de los datos es un trabajo compartido con otros 6 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 7,
+   "only_tech": false,
+   "check": true
+  },
+  "2020|Tutorización de Trabajos Fin de Grado y Trabajos Fin de Mást": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 9 firmantes. El análisis de los datos es un trabajo compartido con otros 8 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1007/s00406-018-0977-0": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 9 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 2 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.pnpbp.2019.109801": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 8 firmantes. Dirigí el procesado de señal de EEG y el análisis, con Pablo Núñez en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1503/jpn.190032": {
+   "summary_en": "Background: The synchronized activity of distributed neural assemblies — reflected in the electroencephalogram (EEG) — underpins mental function. In schizophrenia, modulation deficits of EEG spectral content during a P300 task have been replicated. The effects of treatment, chronicity and specificity in these deficits and their possible relationship with anatomic connectivity remain to be explored. Methods: We assessed spectral entropy modulation of the EEG during a P300 task in 79 patients with schizophrenia (of those, 31 were in their first episode), 29 patients with bipolar disorder and 48 healthy controls. Spectral entropy values summarize EEG characteristics by quantifying the irregularity of spectral content. In a subsample, we calculated the network architecture of structural connectivity using diffusion tensor imaging and graph-theory parameters. Results: We found significant spectral entropy modulation deficits with task performance in patients with chronic or first-episode schizophrenia and in patients with bipolar disorder, without significant pre-stimulus spectral entropy differences. The deficits were unrelated to treatment doses, and spectral entropy modulation did not differ between patients taking or not taking antipsychotics, lithium, benzodiazepines or antidepressants. Structural connectivity values were unrelated to spectral entropy modulation. In patients with schizophrenia, spectral entropy modulation was inversely related to negative symptoms and directly related to verbal memory. Limitations: All patients were taking medication. Patients with bipolar disorder were euthymic and chronic. The cross-sectional nature of this study prevented a more thorough analysis of state versus trait criteria for spectral entropy changes. Conclusion: Spectral entropy modulation with task performance is decreased in patients with schizophrenia and bipolar disorder. This deficit was not an effect of psychopharmacological treatment or structural connectivity and might reflect a deficit in the synchronization of the neural assemblies that underlie cognitive activity.",
+   "mine": "Coautor de un trabajo con 13 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 2 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 13,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.pnpbp.2020.109907": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 9 firmantes. El análisis de imagen es un trabajo compartido con otros 2 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1093/schbul/sbz140": {
+   "summary_en": "The early detection and intervention in psychoses prior to their first episode are presently based on the symptomatic ultra-high-risk and the basic symptom criteria. Current models of symptom development assume that basic symptoms develop first, followed by attenuated and, finally, frank psychotic symptoms, though interrelations of these symptoms are yet unknown. Therefore, we studied for the first time their interrelations using a network approach in 460 patients of an early detection service (mean age = 26.3 y, SD = 6.4; 65% male; n = 203 clinical high-risk [CHR], n = 153 first-episode psychosis, and n = 104 depression). Basic, attenuated, and frank psychotic symptoms were assessed using the Schizophrenia Proneness Instrument, Adult version (SPI-A), the Structured Interview for Psychosis-Risk Syndromes (SIPS), and the Positive And Negative Syndrome Scale (PANSS). Using the R package qgraph, network analysis of the altogether 86 symptoms revealed a single dense network of highly interrelated symptoms with 5 discernible symptom subgroups. Disorganized communication was the most central symptom, followed by delusions and hallucinations. In line with current models of symptom development, the network was distinguished by symptom severity running from SPI-A via SIPS to PANSS assessments. This suggests that positive symptoms developed from cognitive and perceptual disturbances included basic symptom criteria. Possibly conveying important insight for clinical practice, central symptoms, and symptoms “bridging” the association between symptom subgroups may be regarded as the main treatment targets, in order to prevent symptomatology from spreading or increasing across the whole network.",
+   "mine": "Segundo autor de un trabajo con 10 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 10,
+   "only_tech": false,
+   "check": true
+  },
+  "2020|Characterization of Neural Activity Using Complex Network Th": {
+   "summary_en": "",
+   "mine": "Trabajo de autoría única: es mío de principio a fin, del planteamiento a la redacción.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 1,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1016/j.neuroimage.2019.116015": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 7 firmantes. Soy el único firmante del ámbito técnico, de modo que el procesado de señal de EEG, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "data",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 7,
+   "only_tech": true,
+   "check": true
+  },
+  "2019|Hiperconectividad cortical basal en migraña crónica asociada": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el análisis de los datos y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "2019|Deep learning architecture based on the combination of convo": {
+   "summary_en": "",
+   "mine": "Autor sénior de un trabajo con 4 firmantes, firmando en penúltimo lugar. El desarrollo de la interfaz cerebro-ordenador lo llevaron otros 3 compañeros del ámbito técnico. Como autor sénior planteé la pregunta de investigación y supervisé el desarrollo. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "methodology",
+    "supervision",
+    "review"
+   ],
+   "pos": "penúltimo",
+   "authors_n": 4,
+   "only_tech": false,
+   "check": true
+  },
+  "2019|Electrophysiological underpinnings of functional connectivit": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "2019|Network analysis on overnight EEG spectrum to assess relatio": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 9 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 5 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1109/tnsre.2019.2934645": {
+   "summary_en": "",
+   "mine": "Autor sénior de un trabajo con 4 firmantes, firmando en penúltimo lugar. El desarrollo de la interfaz cerebro-ordenador lo llevaron otros 3 compañeros del ámbito técnico. Como autor sénior planteé la pregunta de investigación y supervisé el desarrollo. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "methodology",
+    "supervision",
+    "review"
+   ],
+   "pos": "penúltimo",
+   "authors_n": 4,
+   "only_tech": false,
+   "check": true
+  },
+  "2019|Control asíncrono de sistemas BCI basados en ERP mediante la": {
+   "summary_en": "",
+   "mine": "Autor sénior de un trabajo con 4 firmantes, firmando en penúltimo lugar. El desarrollo de la interfaz cerebro-ordenador lo llevaron otros 3 compañeros del ámbito técnico. Como autor sénior planteé la pregunta de investigación y supervisé el desarrollo. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "methodology",
+    "supervision",
+    "review"
+   ],
+   "pos": "penúltimo",
+   "authors_n": 4,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.pnpbp.2019.109672": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 7 firmantes. El análisis de los datos es un trabajo compartido con Rodrigo de Luis-García; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 7,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.pnpbp.2019.02.006": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 9 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 2 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.neuroimage.2019.02.070": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 6 firmantes. Soy el único firmante del ámbito técnico, de modo que el análisis de imagen, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "data",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 6,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1016/j.eswa.2018.11.026": {
+   "summary_en": "",
+   "mine": "Autor sénior de un trabajo con 4 firmantes, firmando en penúltimo lugar. El procesado de señal de EEG lo llevaron otros 3 compañeros del ámbito técnico. Como autor sénior planteé la pregunta de investigación y supervisé el desarrollo. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "methodology",
+    "supervision",
+    "review"
+   ],
+   "pos": "penúltimo",
+   "authors_n": 4,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1038/s41598-019-40743-y": {
+   "summary_en": "As technology in Artificial Intelligence has developed, the question of how to program driverless cars to respond to an emergency has arisen. It was recently shown that approval of the consequential behavior of driverless cars varied with the number of lives saved and showed interindividual differences, with approval increasing alongside the number of lives saved. In the present study, interindividual differences in individualized moral decision-making at both the behavioral and neural level were investigated using EEG. It was found that alpha event-related spectral perturbation (ERSP) and delta/theta phase-locking – intertrial coherence (ITC) and phase-locking value (PLV) – play a central role in mediating interindividual differences in Moral decision-making. In addition, very late alpha activity differences between individualized and shared stimuli, and delta/theta ITC, where shown to be closely related to reaction time and subjectively perceived emotional distress. This demonstrates that interindividual differences in Moral decision-making are mediated neuronally by various markers – late alpha ERSP, and delta/theta ITC - as well as psychologically by reaction time and perceived emotional distress. Our data show, for the first time, how and according to which neuronal and behavioral measures interindividual differences in Moral dilemmas can be measured.",
+   "mine": "Segundo autor de un trabajo con 4 firmantes. Soy el único firmante del ámbito técnico, de modo que el análisis de los datos, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 4,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1016/j.nicl.2018.101634": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 5 firmantes. Soy el único firmante del ámbito técnico, de modo que el procesado de señal de EEG, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "data",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 5,
+   "only_tech": true,
+   "check": true
+  },
+  "10.1002/hbm.24412": {
+   "summary_en": "The self is the core of our mental life. Previous investigations have demonstrated a strong neural overlap between self‐related activity and resting state activity. This suggests that information about self‐relatedness is encoded in our brain's spontaneous activity. The exact neuronal mechanisms of such “rest‐self containment,” however, remain unclear. The present EEG study investigated temporal measures of resting state EEG to relate them to self‐consciousness. This was obtained with the self‐consciousness scale (SCS) which measures Private, Public, and Social dimensions of self. We demonstrate positive correlations between Private self‐consciousness and three temporal measures of resting state activity: scale‐free activity as indexed by the power‐law exponent (PLE), the auto‐correlation window (ACW), and modulation index (MI). Specifically, higher PLE, longer ACW, and stronger MI were related to higher degrees of Private self‐consciousness. Finally, conducting eLORETA for spatial tomography, we found significant correlation of Private self‐consciousness with activity in cortical midline structures such as the perigenual anterior cingulate cortex and posterior cingulate cortex. These results were reinforced with a data‐driven analysis; a machine learning algorithm accurately predicted an individual as having a “high” or “low” Private self‐consciousness score based on these measures of the brain's spatiotemporal structure. In conclusion, our results demonstrate that Private self‐consciousness is related to the temporal structure of resting state activity as featured by temporal nestedness (PLE), temporal continuity (ACW), and temporal integration (MI). Our results support the hypothesis that self‐related information is temporally contained in the brain's resting state. “Rest‐self containment” can thus be featured by a temporal signature.",
+   "mine": "Coautor de un trabajo con 6 firmantes. Soy el único firmante del ámbito técnico, de modo que el procesado de señal de EEG, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "data",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 6,
+   "only_tech": true,
+   "check": true
+  },
+  "2019|A brain–computer interface web browser for multiple sclerosi": {
+   "summary_en": "",
+   "mine": "Autor sénior de un trabajo con 4 firmantes, firmando en penúltimo lugar. El desarrollo de la interfaz cerebro-ordenador lo llevaron otros 3 compañeros del ámbito técnico. Como autor sénior planteé la pregunta de investigación y supervisé el desarrollo. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "methodology",
+    "supervision",
+    "review"
+   ],
+   "pos": "penúltimo",
+   "authors_n": 4,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.schres.2018.04.043": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 8 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 3 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "2018|Modificaciones en el registro electroencefalográfico basal t": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 8 firmantes. El análisis de los datos es un trabajo compartido con otros 2 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "10.3233/jad-170475": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 9 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 6 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "2018|Changes in spectral analyses of spontaneous electroencephalo": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 6 firmantes. Dirigí el procesado de señal de EEG y el análisis, con Roberto Hornero en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 6,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1002/hbm.24066": {
+   "summary_en": "Our aim was to assess structural and functional networks in schizophrenia patients; and the possible prediction of the latter based on the former. The possible dependence of functional network properties on structural alterations has not been analyzed in schizophrenia. We applied averaged path‐length (PL), clustering coefficient, and density (D) measurements to data from diffusion magnetic resonance and electroencephalography in 39 schizophrenia patients and 79 controls. Functional data were collected for the global and theta frequency bands during an odd‐ball task, prior to stimulus delivery and at the corresponding processing window. Connectivity matrices were constructed from tractography and registered cortical segmentations (structural) and phase‐locking values (functional). Both groups showed a significant electroencephalographic task‐related modulation (change between prestimulus and response windows) in the global and theta bands. Patients showed larger structural PL and prestimulus density in the global and theta bands, and lower PL task‐related modulation in the theta band. Structural network values predicted prestimulus global band values in controls and global band task‐related modulation in patients. Abnormal functional values found in patients (prestimulus density in the global and theta bands and task‐related modulation in the theta band) were not predicted by structural data in this group. Structural and functional network abnormalities respectively predicted cognitive performance and positive symptoms in patients. Taken together, the alterations in the structural and functional theta networks in the patients and the lack of significant relations between these alterations, suggest that these types of network abnormalities exist in different groups of schizophrenia patients.",
+   "mine": "Primer autor de un trabajo con 8 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 4 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.schres.2017.08.057": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 9 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 3 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "2018|KCNH2 Polymorphism associated to altered EEG functional netw": {
+   "summary_en": "",
+   "mine": "Autor sénior de un trabajo con 5 firmantes, firmando en penúltimo lugar. Soy el único firmante del ámbito técnico, de modo que el procesado de señal de EEG, el análisis estadístico y las figuras son míos, y también la primera redacción del manuscrito. Como autor sénior planteé la pregunta de investigación y supervisé el desarrollo. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "supervision",
+    "validation",
+    "draft",
+    "review"
+   ],
+   "pos": "penúltimo",
+   "authors_n": 5,
+   "only_tech": true,
+   "check": true
+  },
+  "10.3233/rnn-170754": {
+   "summary_en": "Background: Dementia is a disease that is constantly evolving in older people. Its diverse symptoms appear with varying degrees of severity affecting the daily life of those who suffer from it. The rate in which dementia progresses depends on different aspects of the treatment, chosen to try to control and slow down the development of the illness. Objective: The aim of this study is to assess the effectiveness of cognitive training through a Brain Computer Interface (BCI) and the NeuronUp platform in two age groups whose MMSE is between 18–23 MCI (mild dementia). Method: 32 subjects took part in the study. There were 22 subjects in Group 1 (61–69 years of age) and 10 subjects in Group 2 (70–81 years of age). The criterium for the selection of the groups was to identify the age range with greater improvements due to the training. In order to estimate neuropsychological performance, the subjects were evaluated with the Luria-DNA neuropsychological battery before and after training. This design enables us to evaluate five cognitive areas: visuospatial, spoken language, memory, intellectual processes and attention. Results: After training, Group 1 showed significant improvements in almost all the variables measured when compared with Group 2. This reveals a significant increase in cognitive ability, the degree of which depends on the age. Conclusion: People with mild dementia may delay cognitive impairment with a suitable cognitive training program.",
+   "mine": "Autor sénior de un trabajo con 5 firmantes, firmando en penúltimo lugar. El análisis de los datos lo llevó Roberto Hornero. Como autor sénior planteé la pregunta de investigación y supervisé el desarrollo. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "methodology",
+    "supervision",
+    "review"
+   ],
+   "pos": "penúltimo",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.nicl.2018.02.005": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 9 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 4 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1142/s0129065717500320": {
+   "summary_en": "The aim of this study was to introduce a novel global measure of graph complexity: Shannon graph complexity (SGC). This measure was specifically developed for weighted graphs, but it can also be applied to binary graphs. The proposed complexity measure was designed to capture the interplay between two properties of a system: the ‘information’ (calculated by means of Shannon entropy) and the ‘order’ of the system (estimated by means of a disequilibrium measure). SGC is based on the concept that complex graphs should maintain an equilibrium between the aforementioned two properties, which can be measured by means of the edge weight distribution. In this study, SGC was assessed using four synthetic graph datasets and a real dataset, formed by electroencephalographic (EEG) recordings from controls and schizophrenia patients. SGC was compared with graph density (GD), a classical measure used to evaluate graph complexity. Our results showed that SGC is invariant with respect to GD and independent of node degree distribution. Furthermore, its variation with graph size [Formula: see text] is close to zero for [Formula: see text]. Results from the real dataset showed an increment in the weight distribution balance during the cognitive processing for both controls and schizophrenia patients, although these changes are more relevant for controls. Our findings revealed that SGC does not need a comparison with null-hypothesis networks constructed by a surrogate process. In addition, SGC results on the real dataset suggest that schizophrenia is associated with a deficit in the brain dynamic reorganization related to secondary pathways of the brain network.",
+   "mine": "Primer autor de un trabajo con 8 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 5 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "2017|Análisis espectral de actividad electroencefalográfica basal": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 8 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "2017|Caracterización de la actividad neuronal en pacientes con en": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 9 firmantes. El análisis de los datos es un trabajo compartido con otros 5 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1109/tnsre.2016.2623381": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 4 firmantes. Dirigí el desarrollo de la interfaz cerebro-ordenador y el análisis, con otros 3 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 4,
+   "only_tech": false,
+   "check": true
+  },
+  "2017|Sistema Brain-Computer Interface de Navegación Web Orientado": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 5 firmantes. Dirigí el desarrollo de la interfaz cerebro-ordenador y el análisis, con otros 4 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1088/1741-2552/aa6e05": {
+   "summary_en": "Objective . The aim of this paper was to characterize brain non-stationarity during an auditory oddball task in schizophrenia (SCH). The level of non-stationarity was measured in the baseline and response windows of relevant tones in SCH patients and healthy controls. Approach . Event-related potentials were recorded from 28 SCH patients and 51 controls. Non-stationarity was estimated in the conventional electroencephalography frequency bands by means of Kullback–Leibler divergence (KLD). Relative power (RP) was also computed to assess a possible complementarity with KLD. Main results . Results showed a widespread statistically significant increase in the level of non-stationarity from baseline to response in all frequency bands for both groups. Statistically significant differences in non-stationarity were found between SCH patients and controls in beta-2 and in the alpha band. SCH patients showed more non-stationarity in the left parieto-occipital region during the baseline window in the beta-2 band. A leave-one-out cross validation classification study with feature selection based on binary stepwise logistic regression to discriminate between SCH patients and controls provided a positive predictive value of 72.73% and negative predictive value of 78.95%. Significance . KLD can characterize transient neural reorganization during an attentional task in response to novelty and relevance. Our findings suggest anomalous reorganization of neural dynamics in SCH during an oddball task. The abnormal frequency-dependent modulation found in SCH patients during relevant tones is in agreement with the hypothesis of aberrant salience detection in SCH. The increase in non-stationarity in the alpha band during the active task supports the notion that this band is involved in top-down processing. The baseline differences in the beta-2 band suggest that hyperactivation of the default mode network during attention tasks may be related to SCH symptoms. Furthermore, the classification improved when features from both KLD and RP were used, supporting the idea that these measures can be complementary.",
+   "mine": "Coautor de un trabajo con 7 firmantes. El análisis de los datos es un trabajo compartido con otros 4 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 7,
+   "only_tech": false,
+   "check": true
+  },
+  "2017|Neurocognitive Training by means of a Motor Imagery-Based Br": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 3 firmantes. Dirigí el desarrollo de la interfaz cerebro-ordenador y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 3,
+   "only_tech": false,
+   "check": true
+  },
+  "2017|Phase-Amplitude Coupling Analysis of Spontaneous EEG Activit": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 9 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 6 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "2017|Spectral analyses of spontaneous electroencephalografic acti": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 7 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 7,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.pnpbp.2017.03.004": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 9 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1007/s00406-015-0659-0": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 9 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "2016|Caracterización de la actividad neuronal en pacientes con la": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 9 firmantes. El análisis de los datos es un trabajo compartido con otros 5 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "2016|Direccionalidad del flujo de información de la actividad ele": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 9 firmantes. El análisis de los datos es un trabajo compartido con otros 6 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "2016|Analysis of functional connectivity during an auditory oddba": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 8 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 5 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "2016|Event-related phase-amplitude coupling: A comparative study": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 8 firmantes. Dirigí el análisis de los datos y el análisis, con otros 5 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1007/s11517-016-1454-4": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 4 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "2016|Analysis of Spontaneous EEG Activity in Alzheimer's Disease ": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 9 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 4 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 9,
+   "only_tech": false,
+   "check": true
+  },
+  "2016|Analysis of the Non-stationarity of Neural Activity during a": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 8 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 5 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "2016|Novel Measure of the Weigh Distribution Balance on the Brain": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 8 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 5 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1111/pcn.12390": {
+   "summary_en": "Aim An association between deficit of electroencephalographic ( EEG ) modulation during an oddball task and psychotic symptoms has been described in clinical samples, in agreement with the proposed role of altered salience in psychosis. To discard the possible influence of medication, the relation between psychotic‐like experiences (PLE) and EEG modulation in the general population was explored. Methods EEG and PLE were assessed in 194 healthy subjects during a P300 paradigm. EEG modulation was assessed as changes from pre‐stimulus to response windows in spectral entropy (SE; a measurement of signal irregularity), median frequency (MF; a quantifier of the frequency distribution of oscillatory activity) and theta, alpha, beta‐1, beta‐2 and gamma relative power (RP; a summary of the distribution of spectral components). Results A significant widespread decrease in SE and MF from baseline to response was found, with a significant increase in RP for theta and a decrease for higher frequency bands, supporting an increase in EEG regularity and a slowing of brain oscillations during the response. Furthermore, a significant association was found between SE modulation and distress of negative PLE, as well as between verbal memory and RP modulation for beta‐1. Performance in verbal fluency was associated with the increase in theta RP during the response. Conclusion EEG irregularity of healthy subjects decreased at the expense of a larger contribution of theta RP and a decreased contribution of fast frequency bands. Subjects with smaller modulation showed poorer cognitive scores and greater distress of negative PLE.",
+   "mine": "Primer autor de un trabajo con 8 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 8,
+   "only_tech": false,
+   "check": true
+  },
+  "2016|Navegador Web BCI asíncrono controlado mediante potenciales ": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 4 firmantes. Dirigí el desarrollo de la interfaz cerebro-ordenador y el análisis, con otros 3 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 4,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.pnpbp.2015.11.010": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 10 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 2 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 10,
+   "only_tech": false,
+   "check": true
+  },
+  "2015|Caracterización de la Dinámica en la Eficiencia de la Red Ne": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 6 firmantes. Dirigí el análisis de los datos y el análisis, con otros 4 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 6,
+   "only_tech": false,
+   "check": true
+  },
+  "2015|Caracterización de la actividad neuronal en enfermos de Alzh": {
+   "summary_en": "",
+   "mine": "Autor sénior de un trabajo con 6 firmantes, firmando en penúltimo lugar. El análisis de los datos lo llevaron otros 3 compañeros del ámbito técnico. Como autor sénior planteé la pregunta de investigación y supervisé el desarrollo. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "methodology",
+    "supervision",
+    "review"
+   ],
+   "pos": "penúltimo",
+   "authors_n": 6,
+   "only_tech": false,
+   "check": true
+  },
+  "2015|Diseño, Desarrollo y Evaluación de un Navegador Web basado e": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 5 firmantes. El desarrollo de la interfaz cerebro-ordenador es un trabajo compartido con otros 4 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1109/tnsre.2015.2398573": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 5 firmantes. El desarrollo de la interfaz cerebro-ordenador es un trabajo compartido con otros 4 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "10.1016/j.neucom.2015.02.005": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 5 firmantes. El desarrollo de la interfaz cerebro-ordenador es un trabajo compartido con otros 4 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "10.3390/e17085241": {
+   "summary_en": "The aim of the present study was to characterize the neural network reorganization during a cognitive task in schizophrenia (SCH) by means of wavelet entropy (WE). Previous studies suggest that the cognitive impairment in patients with SCH could be related to the disrupted integrative functions of neural circuits. Nevertheless, further characterization of this effect is needed, especially in the time-frequency domain. This characterization is sensitive to fast neuronal dynamics and their synchronization that may be an important component of distributed neuronal interactions; especially in light of the disconnection hypothesis for SCH and its electrophysiological correlates. In this work, the irregularity dynamics elicited by an auditory oddball paradigm were analyzed through synchronized-averaging (SA) and single-trial (ST) analyses. They provide complementary information on the spatial patterns involved in the neural network reorganization. Our results from 20 healthy controls and 20 SCH patients showed a WE decrease from baseline to response both in controls and SCH subjects. These changes were significantly more pronounced for healthy controls after ST analysis, mainly in central and frontopolar areas. On the other hand, SA analysis showed more widespread spatial differences than ST results. These findings suggest that the activation response is weakly phase-locked to stimulus onset in SCH and related to the default mode and salience networks. Furthermore, the less pronounced changes in WE from baseline to response for SCH patients suggest an impaired ability to reorganize neural dynamics during an oddball task.",
+   "mine": "Primer autor de un trabajo con 6 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 4 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 6,
+   "only_tech": false,
+   "check": true
+  },
+  "2015|Neural dynamic characterization using Small-World measuremen": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 4 firmantes. Dirigí el análisis de los datos y el análisis, con Roberto Hornero en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 4,
+   "only_tech": false,
+   "check": true
+  },
+  "2015|Análisis de los cambios espectrales del EEG producidos por e": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 4 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "2015|Evaluación del Entrenamiento Neurocognitivo Mediante una Int": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 4 firmantes. Dirigí el análisis de los datos y el análisis, con otros 3 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 4,
+   "only_tech": false,
+   "check": true
+  },
+  "10.3390/e17010123": {
+   "summary_en": "Heart rate variability (HRV) provides useful information about heart dynamics both under healthy and pathological conditions. Entropy measures have shown their utility to characterize these dynamics. In this paper, we assess the ability of spectral entropy (SE) and multiscale entropy (MsE) to characterize the sleep apnoea-hypopnea syndrome (SAHS) in HRV recordings from 188 subjects. Additionally, we evaluate eventual differences in these analyses depending on the gender. We found that the SE computed from the very low frequency band and the low frequency band showed ability to characterize SAHS regardless the gender; and that MsE features may be able to distinguish gender specificities. SE and MsE showed complementarity to detect SAHS, since several features from both analyses were automatically selected by the forward-selection backward-elimination algorithm. Finally, SAHS was modelled through logistic regression (LR) by using optimum sets of selected features. Modelling SAHS by genders reached significant higher performance than doing it in a jointly way. The highest diagnostic ability was reached by modelling SAHS in women. The LR classifier achieved 85.2% accuracy (Acc) and 0.951 area under the ROC curve (AROC). LR for men reached 77.6% Acc and 0.895 AROC, whereas LR for the whole set reached 72.3% Acc and 0.885 AROC. Our results show the usefulness of the SE and MsE analyses of HRV to detect SAHS, as well as suggest that, when using HRV, SAHS may be more accurately modelled if data are separated by gender.",
+   "mine": "Coautor de un trabajo con 5 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 3 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "2015|Neurofeedback training with a motor imagery-based BCI improv": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 4 firmantes. Dirigí el desarrollo de la interfaz cerebro-ordenador y el análisis, con otros 3 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 4,
+   "only_tech": false,
+   "check": true
+  },
+  "2014|Análisis del acoplamiento cruzado entre frecuencias en la es": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 6 firmantes. El análisis de los datos es un trabajo compartido con otros 4 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 6,
+   "only_tech": false,
+   "check": true
+  },
+  "2014|Caracterización de Potenciales Evocados del EEG en Esquizofr": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 6 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 4 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 6,
+   "only_tech": false,
+   "check": true
+  },
+  "2014|Ensemble learning for classification of motor imagery tasks ": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 5 firmantes. El desarrollo de la interfaz cerebro-ordenador es un trabajo compartido con otros 4 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "2014|Assessment of Neurofeedback Training by Means of Motor Image": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el desarrollo de la interfaz cerebro-ordenador y el análisis, con otros 4 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "2014|Diseño y desarrollo de una plataforma de entrenamiento cogni": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el desarrollo de la interfaz cerebro-ordenador y el análisis, con otros 4 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "2013|AdaBoost Classification to Detect Sleep Apnea from Airflow R": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 5 firmantes. El análisis de señal del sueño es un trabajo compartido con otros 3 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "2013|Applying variable ranking to oximetric recordings in sleep a": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 6 firmantes. El análisis de señal del sueño es un trabajo compartido con otros 3 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 6,
+   "only_tech": false,
+   "check": true
+  },
+  "2013|Classification Methods from Heart Rate Variability to Assist": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el modelado con aprendizaje automático y el análisis, con otros 3 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "2013|Nonlinear analysis of heart rate variability in patients wit": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 6 firmantes. El análisis de señal del sueño es un trabajo compartido con otros 2 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 6,
+   "only_tech": false,
+   "check": true
+  },
+  "2013|Assessment of Spectral Bands of Interest in Airflow Signal t": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 5 firmantes. El procesado de señal de EEG es un trabajo compartido con otros 3 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "validation",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "2013|Entropy Analysis of MEG Background Activity in Attention-Def": {
+   "summary_en": "",
+   "mine": "Autor sénior de un trabajo con 6 firmantes, firmando en penúltimo lugar. El procesado de señal de EEG lo llevaron otros 4 compañeros del ámbito técnico. Como autor sénior planteé la pregunta de investigación y supervisé el desarrollo. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "methodology",
+    "supervision",
+    "review"
+   ],
+   "pos": "penúltimo",
+   "authors_n": 6,
+   "only_tech": false,
+   "check": true
+  },
+  "2013|Utilidad diagnóstica de la variabilidad de la frecuencia car": {
+   "summary_en": "",
+   "mine": "Coautor de un trabajo con 5 firmantes. El análisis de los datos es un trabajo compartido con otros 3 compañeros del ámbito técnico; mi parte está en el diseño metodológico y en la interpretación de los resultados. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "review"
+   ],
+   "pos": "intermedio",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "2012|Evaluación de bandas espectrales de interés en la señal de f": {
+   "summary_en": "",
+   "mine": "Segundo autor de un trabajo con 5 firmantes. Dirigí el procesado de señal de EEG y el análisis, con otros 3 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "review"
+   ],
+   "pos": "segundo",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  },
+  "2012|Extracción y selección de características de la señal de var": {
+   "summary_en": "",
+   "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el análisis de señal del sueño y el análisis, con otros 3 compañeros del ámbito técnico en el equipo, y escribí el borrador del manuscrito. Revisé y edité el manuscrito antes del envío, como en todos mis trabajos.",
+   "credit": [
+    "conceptualization",
+    "formal",
+    "methodology",
+    "software",
+    "validation",
+    "visualization",
+    "draft",
+    "review"
+   ],
+   "pos": "primero",
+   "authors_n": 5,
+   "only_tech": false,
+   "check": true
+  }
+ }
+}

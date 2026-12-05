@@ -2768,5 +2768,66 @@
    "why": "On 12 April 2023, when the Act came into force, he already held a permanent contract as Profesor Contratado Doctor at the University of Valladolid, in force since 10 February 2023.",
    "todo": "The application must claim the statutory exemption and attach the contract or a certificate from the university."
   }
+ },
+ "appointments": {
+  "_readme": "Los contratos, del CVN. No se enseñan en la web: sirven para que evidencias.html calcule los años de dedicacion del apartado 2.1.1, que para PTU exige un minimo de 4 a tiempo completo. Segun el documento de criterios, \"el disfrute de un contrato postdoctoral se considerara dedicacion a tiempo completo\", y los predoctorales con capacidad docente tutelada, dedicacion a tiempo parcial. \"end\" vacio significa en vigor.",
+  "items": [
+   {
+    "start": "2023-02-10",
+    "end": "",
+    "figure": "Profesor Contratado Doctor",
+    "full_time": true,
+    "note": "Contrato indefinido a tiempo completo"
+   },
+   {
+    "start": "2022-07-26",
+    "end": "2023-02-09",
+    "figure": "Investigador postdoctoral (PDI)",
+    "full_time": true
+   },
+   {
+    "start": "2021-07-26",
+    "end": "2022-07-25",
+    "figure": "Investigador postdoctoral (PDI)",
+    "full_time": true
+   },
+   {
+    "start": "2021-02-01",
+    "end": "2021-07-25",
+    "figure": "Investigador postdoctoral (PDI)",
+    "full_time": true
+   },
+   {
+    "start": "2019-02-01",
+    "end": "2021-01-31",
+    "figure": "Investigador postdoctoral (PDI)",
+    "full_time": true
+   },
+   {
+    "start": "2019-01-01",
+    "end": "2019-01-31",
+    "figure": "Investigador postdoctoral (PAS)",
+    "full_time": true,
+    "note": "Fundación Parque Científico UVa"
+   },
+   {
+    "start": "2015-07-01",
+    "end": "2018-12-31",
+    "figure": "Investigador predoctoral",
+    "full_time": false,
+    "note": "Capacidad docente tutelada"
+   }
+  ]
+ },
+ "self_report": {
+  "_readme": "El apartado 2.2.1 del baremo, calidad de la actividad docente, es un minimo obligatorio de 5 puntos y se evalua \"de acuerdo con un autoinforme conforme al modelo proporcionado en el Anexo III\", que recorre cuatro dimensiones: encargo docente, planificacion de la docencia, desarrollo de la ensenanza y resultados de la ensenanza. Sin DOCENTIA en el centro, ese documento es la unica via para ese minimo. No se publica: solo consta aqui que esta hecho.",
+  "anexo3": true,
+  "docentia": false,
+  "dimensions": [
+   "Encargo docente",
+   "Planificación de la docencia",
+   "Desarrollo de la enseñanza",
+   "Resultados de la enseñanza"
+  ]
  }
 }

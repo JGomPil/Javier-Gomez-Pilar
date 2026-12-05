@@ -241,7 +241,15 @@
       ], "#publications"),
 
       apartado("1.2.1", "Actividad investigadora",
-               "30–40 puntos · mínimo 5 contribuciones", [
+               sx.count >= 2 ? "40 de 40 puntos, reconocidos automáticamente"
+                 : sx.count === 1 ? "mínimo reconocido automáticamente · hasta 40"
+                 : "30–40 puntos · mínimo 5 contribuciones", [
+        sx.count
+          ? fila("Sexenios de investigación", n(sx.count), sx.count >= 2
+              ? "el baremo reconoce automáticamente el máximo del apartado "
+                + "con dos sexenios: no hace falta aportar artículos"
+              : "un sexenio reconoce el mínimo exigido; dos, el máximo")
+          : null,
         fila("Artículos en revistas JCR", n(m.jcr_articles)),
         fila("En primer cuartil", n(q.Q1 || 0),
              m.jcr_articles ? `${Math.round((q.Q1 || 0) / m.jcr_articles * 100)} % de la producción indexada` : ""),
@@ -250,16 +258,19 @@
         fila("En acceso abierto", n(abiertas), `de ${n(conDato.length)} con DOI comprobable`),
         fila("Citas", n(wos.citations ?? 0), "Web of Science"),
         fila("Índice h", n(wos.h_index ?? 0), "Web of Science"),
-        sx.count ? fila("Sexenios de investigación", n(sx.count), sx.span) : null,
+        sx.span ? fila("Periodo reconocido", sx.span) : null,
         fila("Congresos", n((congresos.conf_int || 0) + (congresos.conf_nat || 0)),
              `${n(congresos.conf_int || 0)} internacionales y ${n(congresos.conf_nat || 0)} nacionales`),
         fila("Libros y capítulos", n(congresos.book || 0)),
       ], "#publications",
-        propuesta(8, "decil, percentil de citas, citas y firma en primer lugar",
+        propuesta(8, sx.count >= 2
+                    ? "no hacen falta, pero esta sería la selección: decil, "
+                      + "percentil de citas, citas y firma en primer lugar"
+                    : "decil, percentil de citas, citas y firma en primer lugar",
                   mejores.slice(0, 8).map(articulo))),
 
       apartado("1.2.2", "Transferencia e intercambio del conocimiento",
-               "0–20 puntos", [
+               "0–20 puntos · hasta 3 de las 8 contribuciones del 1.2", [
         fila("Patentes", n((content.patents || []).length),
              (content.patents || []).map((p) => p.number).join(" · ")),
         fila("Registros de propiedad intelectual", n((content.ip || []).length)),
@@ -314,16 +325,40 @@
     const at = ((content.atenea || {}).stats || [])
       .reduce((a, x) => (a[x.key] = x.value, a), {});
 
+    /* Los años de dedicación del apartado 2.1.1. Importa la letra del
+       criterio: "el disfrute de un contrato postdoctoral se
+       considerará dedicación a tiempo completo", y el predoctoral con
+       capacidad docente tutelada, tiempo parcial. Contar solo desde el
+       contrato actual sale mal. */
+    const nombramientos = ((content.appointments || {}).items || []);
+    const anos = (c) => mesesEntre(c.start, c.end || new Date().toISOString()
+      .slice(0, 10)) / 12;
+    const completa = nombramientos.filter((c) => c.full_time);
+    const parcial = nombramientos.filter((c) => !c.full_time);
+    const anosTC = completa.reduce((t, c) => t + anos(c), 0);
+    const anosTP = parcial.reduce((t, c) => t + anos(c), 0);
+    // Con coma, que la pagina esta en castellano.
+    const uno = (x) => (Math.round(x * 10) / 10)
+      .toLocaleString(document.documentElement.lang === "en" ? "en" : "es-ES");
+    const inf = (content.self_report || {});
+
     const bloque2 = [
-      apartado("2.1.1", "Dedicación docente", "25–35 puntos", [
+      apartado("2.1.1", "Dedicación docente",
+               "25–35 puntos · mínimo 4 años a tiempo completo", [
+        fila("Años a tiempo completo", `${uno(anosTC)} años`,
+             completa.length
+               ? `${completa.length} contratos, desde ${(completa[completa.length - 1]
+                   .start || "").slice(0, 4)}: el criterio cuenta como tiempo `
+                 + "completo el contrato postdoctoral, no solo el de profesor"
+               : ""),
+        anosTP ? fila("Años a tiempo parcial", `${uno(anosTP)} años`,
+                      "contrato predoctoral con capacidad docente tutelada") : null,
         fila("Horas impartidas", `${n(figuras["tm.horas"] || 0)} h`,
-             "el mínimo para PTU son 240 h o 24 ECTS"),
+             "el mínimo son 240 h o 24 ECTS para profesorado, 120 h o 12 ECTS "
+             + "en figuras pre y postdoctorales, proporcional si se combinan"),
         fila("Asignaturas", n(figuras["tm.asig"] || 0)),
         fila("Titulaciones", n(figuras["tm.titul"] || 0)),
         fila("Centros", n(figuras["tm.centros"] || 0)),
-        fila("Años de dedicación a tiempo completo", "desde 2023",
-             "Profesor Contratado Doctor; el mínimo para PTU son 4 años, "
-             + "alcanzables también con un quinquenio docente positivo"),
       ], "#teaching"),
 
       apartado("2.1.2", "Pluralidad, interdisciplinariedad y complejidad",
@@ -352,10 +387,19 @@
                               n(eventos.length)) : null,
       ], "#teaching"),
 
-      apartado("2.2.1", "Calidad de la actividad docente", "mínimo 5 · hasta 15", [
-        fila("Evaluación de la calidad docente", "sin dato en la web",
-             "encuestas de la UVa o programa DOCENTIA: es un mínimo "
-             + "obligatorio del bloque 2"),
+      apartado("2.2.1", "Calidad de la actividad docente",
+               "mínimo obligatorio de 5 · hasta 15", [
+        fila("Autoinforme del Anexo III", inf.anexo3 ? "preparado" : "pendiente",
+             "sin DOCENTIA en el centro, el baremo evalúa este apartado "
+             + "«de acuerdo con un autoinforme conforme al modelo "
+             + "proporcionado en el Anexo III»"),
+        fila("Programa DOCENTIA", inf.docentia ? "sí" : "no implantado en el centro",
+             "con DOCENTIA certificado podría pedirse la evaluación global "
+             + "del 2.2: suficiente valdría 15 puntos y excelente, 40"),
+        (inf.dimensions || []).length
+          ? fila("Dimensiones que recorre", n((inf.dimensions || []).length),
+                 (inf.dimensions || []).join(" · "))
+          : null,
       ], "#teaching"),
 
       apartado("2.2.2", "Proyectos de innovación docente",

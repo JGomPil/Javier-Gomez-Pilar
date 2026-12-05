@@ -108,50 +108,109 @@ def mayus(t):
     return t[:1].upper() + t[1:]
 
 
-def aportacion(a, w):
-    pos, n = a["pos"], a["n"]
-    trabajo = a["temas"][0] if a["temas"] else "el análisis de los datos"
-    firmas = "firmante único" if n == 1 else f"{n} firmantes"
+# Cada rol CRediT, dicho en primera persona. La aportacion se redacta a
+# partir de esta tabla y de la lista de roles, no por separado: asi el
+# texto y las etiquetas no pueden contradecirse, que era lo que pasaba
+# cuando se escribian a mano cada uno por su lado.
+ACCION = {
+    "conceptualization": ("planteé la pregunta de investigación",
+                          "framed the research question"),
+    "data": ("preparé y depuré los registros",
+             "prepared and curated the recordings"),
+    "formal": ("hice el análisis y la estadística",
+               "ran the analysis and the statistics"),
+    "investigation": ("participé en la obtención de los datos",
+                      "took part in acquiring the data"),
+    "methodology": ("diseñé la metodología", "designed the methodology"),
+    "software": ("programé el procesado", "wrote the processing code"),
+    "supervision": ("supervisé el desarrollo del trabajo",
+                    "supervised the work"),
+    "validation": ("validé los resultados", "validated the results"),
+    "visualization": ("preparé las figuras", "prepared the figures"),
+    "draft": ("escribí el borrador del manuscrito",
+              "wrote the first draft of the manuscript"),
+    "review": ("revisé y edité el texto antes del envío",
+               "reviewed and edited the text before submission"),
+}
 
+SITIO = {
+    "primero": ("Primer autor", "First author"),
+    "segundo": ("Segundo autor", "Second author"),
+    "último": ("Autor sénior", "Senior author"),
+    "penúltimo": ("Autor sénior", "Senior author"),
+    "intermedio": ("Coautor", "Co-author"),
+}
+
+TEMA_EN = {
+    "el procesado de señal de EEG": "the EEG signal processing",
+    "el procesado de señal de MEG": "the MEG signal processing",
+    "el análisis de señal del sueño": "the sleep signal analysis",
+    "el desarrollo de la interfaz cerebro-ordenador":
+        "the brain-computer interface development",
+    "el análisis de imagen": "the image analysis",
+    "el modelado con aprendizaje automático": "the machine-learning modelling",
+    "el análisis de los datos": "the data analysis",
+}
+
+
+def lista(xs, i):
+    """a, b y c. Con punto y coma si algun elemento ya lleva una "y"
+    dentro, porque "validé los resultados y revisé y edité el texto" se
+    lee dos veces antes de entenderse."""
+    if len(xs) == 1:
+        return xs[0]
+    sep = " y " if i == 0 else " and "
+    if any((" y " if i == 0 else " and ") in x for x in xs):
+        return "; ".join(xs)
+    return ", ".join(xs[:-1]) + sep + xs[-1]
+
+
+# En la frase, los roles se cuentan en el orden en que se trabaja, no en
+# el alfabetico que usa CRediT: primero se piensa, luego se programa, al
+# final se escribe.
+ORDEN_RELATO = ["conceptualization", "methodology", "data", "software",
+                "formal", "validation", "visualization", "investigation",
+                "supervision", "draft", "review"]
+
+
+def aportacion(a, roles, i):
+    """i = 0 castellano, 1 ingles. Se redacta desde `roles`, uno a uno."""
+    n = a["n"]
+    tema = a["temas"][0] if a["temas"] else "el análisis de los datos"
     if n == 1:
         return ("Trabajo de autoría única: es mío de principio a fin, del "
-                "planteamiento a la redacción.")
+                "planteamiento a la redacción." if i == 0 else
+                "Single-authored work: mine from start to finish, from the "
+                "initial idea to the write-up.")
 
-    sitio = {"primero": f"Primer autor de un trabajo con {firmas}",
-             "segundo": f"Segundo autor de un trabajo con {firmas}",
-             "último": f"Autor sénior de un trabajo con {firmas}, firmando en "
-                       f"último lugar",
-             "penúltimo": f"Autor sénior de un trabajo con {firmas}, firmando "
-                          f"en penúltimo lugar",
-             "intermedio": f"Coautor de un trabajo con {firmas}"}[pos]
-    f = [sitio + "."]
+    lugar = ""
+    if a["pos"] in ("último", "penúltimo"):
+        lugar = ((", firmando en último lugar" if a["pos"] == "último"
+                  else ", firmando en penúltimo lugar") if i == 0
+                 else (", signing last" if a["pos"] == "último"
+                       else ", signing second to last"))
+    f = [(f"{SITIO[a['pos']][i]} de un trabajo con {n} firmantes{lugar}." if i == 0
+          else f"{SITIO[a['pos']][i]} of a paper with {n} authors{lugar}.")]
 
     if a["solo"]:
-        f.append(f"Soy el único firmante del ámbito técnico, de modo que "
-                 f"{trabajo}, el análisis estadístico y las figuras son míos, "
-                 f"y también la primera redacción del manuscrito.")
+        f.append("Soy el único firmante del ámbito técnico." if i == 0
+                 else "I am the only author from the technical side.")
     else:
         uno = len(a["tec"]) == 1
-        quien = (a["tec"][0] if uno
-                 else f"otros {len(a['tec'])} compañeros del ámbito técnico")
-        if pos in ("primero", "segundo"):
-            # Firmar delante teniendo mas tecnicos al lado no es repartirse el
-            # trabajo a partes iguales: es haberlo conducido.
-            f.append(f"Dirigí {trabajo} y el análisis, con {quien} en el "
-                     f"equipo, y escribí el borrador del manuscrito.")
-        elif pos in ("último", "penúltimo"):
-            f.append(f"{mayus(trabajo)} {'lo llevó' if uno else 'lo llevaron'} "
-                     f"{quien}.")
-        else:
-            f.append(f"{mayus(trabajo)} es un trabajo compartido con "
-                     f"{quien}; mi parte está en el diseño metodológico y en la "
-                     f"interpretación de los resultados.")
+        quien = (a["tec"][0] if uno else
+                 (f"otros {len(a['tec'])} compañeros del ámbito técnico" if i == 0
+                  else f"{len(a['tec'])} other colleagues on the technical side"))
+        t = tema if i == 0 else TEMA_EN.get(tema, "the analysis")
+        f.append((f"{mayus(t)} se comparte con {quien}." if i == 0
+                  else f"{mayus(t)} is shared with {quien}."))
 
-    if pos in ("último", "penúltimo"):
-        f.append("Como autor sénior planteé la pregunta de investigación y "
-                 "supervisé el desarrollo.")
-    f.append("Revisé y edité el manuscrito antes del envío, como en todos mis "
-             "trabajos.")
+    # Y aqui la unica frase que importa: exactamente los roles declarados.
+    rs = sorted([r for r in roles if r in ACCION],
+                key=lambda r: ORDEN_RELATO.index(r))
+    acciones = [ACCION[r][i] for r in rs]
+    if acciones:
+        f.append((f"En concreto: {lista(acciones, i)}."  if i == 0
+                  else f"Specifically: {lista(acciones, i)}."))
     return " ".join(f)
 
 
@@ -180,10 +239,12 @@ def main():
         ab = limpia((cross.get(doi) or {}).get("abstract", ""))
         if ab:
             conres += 1
+        r = roles(a)
         out[clave] = {
             "summary_en": ab,
-            "mine": aportacion(a, w),
-            "credit": roles(a),
+            "mine": aportacion(a, r, 0),
+            "mine_en": aportacion(a, r, 1),
+            "credit": r,
             "pos": a["pos"], "authors_n": a["n"], "only_tech": a["solo"],
             "check": True,
         }

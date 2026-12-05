@@ -1847,7 +1847,7 @@
   "patron": "https://jgompil.github.io/simulab/{sitio}/",
   "repo": "https://github.com/JGomPil/simulab",
   "licence": "MIT",
-  "doi": "",
+  "doi": "10.5281/zenodo.24861308",
   "labs": [
    {
     "slug": "radionav",
@@ -1987,7 +1987,8 @@
      }
     ]
    }
-  ]
+  ],
+  "doi_note": "DOI de concepto: apunta siempre a la ultima version publicada, de modo que los simuladores pueden seguir creciendo sin que el identificador deje de valer. El de la version 1.0.0 es 10.5281/zenodo.24861309. Zenodo archiva cada release nueva de JGomPil/simulab."
  },
  "degree_logos": {
   "_readme": "El logo del centro o la titulacion, en la cabecera de su grupo de asignaturas. Van como mascara, igual que los del hero: el PNG pone la silueta y el color lo pone el CSS, que es lo unico que funciona en los dos temas. La clave es el codigo de plan. La proporcion es ancho/alto, que la mascara no sabe deducir, y la escala corrige el tamano aparente: a la misma altura, un sello cuadrado pesa mucho menos que un rotulo apaisado.",
@@ -2918,8 +2919,8 @@
    {
     "what": "Evidencia de depósito en repositorio de acceso abierto",
     "for": "1.2",
-    "status": "no_aplica",
-    "note": "El criterio general 5 afecta a «los resultados de la investigación que se sometan a evaluación». Sin publicaciones aportadas, no hay nada que depositar. Sí haría falta un identificador persistente si se aportan los simuladores o Thesis Manager como contribución: un DOI de Zenodo o de UVaDOC lo resuelve"
+    "status": "ok",
+    "note": "El criterio general 5 afecta a «los resultados de la investigación que se sometan a evaluación»: sin publicaciones aportadas no hay nada que depositar, porque los dos sexenios ya dan el máximo del 1.2.1. Donde sí hacía falta un identificador persistente era en los simuladores, y ya lo tienen: SimuLab está depositado en Zenodo con DOI de concepto 10.5281/zenodo.24861308, bajo licencia MIT y con el ORCID del autor. Thesis Manager tiene licencia MIT pero todavía no tiene DOI; haría falta si se aporta como contribución del 1.2.2."
    },
    {
     "what": "Certificado R3 de investigador establecido",

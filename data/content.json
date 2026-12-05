@@ -1414,6 +1414,10 @@
    "en": "Scientific and organising committee, CASEIB 2020 and CASEIB 2022 (Spanish Society of Biomedical Engineering)"
   },
   {
+   "es": "Comité organizador de la IV Reunión Internacional de Actualización en Esquizofrenia (2016)",
+   "en": "Organising committee of the IV International Meeting on Advances in Schizophrenia (2016)"
+  },
+  {
    "es": "Editor principal del número especial «Signal Processing Techniques Applied to Complex Biological Systems», Complexity (2019-2020)",
    "en": "Lead editor of the special issue “Signal Processing Techniques Applied to Complex Biological Systems”, Complexity (2019-2020)"
   },
@@ -2357,6 +2361,20 @@
     }
    },
    {
+    "kind": "talk",
+    "date": "2016-05-01",
+    "org": "Universidad de Valladolid",
+    "scope": "internacional",
+    "es": {
+     "title": "Caracterización de la actividad neuronal mediante teoría de redes complejas: aplicación a la identificación de sustratos neuronales alterados en la esquizofrenia",
+     "venue": "IV Reunión Internacional de Actualización en Esquizofrenia"
+    },
+    "en": {
+     "title": "Characterisation of neural activity using complex network theory: identifying altered neural substrates in schizophrenia",
+     "venue": "IV International Meeting on Advances in Schizophrenia"
+    }
+   },
+   {
     "kind": "fair",
     "date": "2016-01-01",
     "org": "Museo de la Ciencia de Valladolid",
@@ -2588,6 +2606,18 @@
     }
    },
    {
+    "since": 2024,
+    "org": "Real Academia de Medicina y Cirugía de Valladolid",
+    "es": {
+     "role": "Académico Corresponsal",
+     "note": "Título concedido con el Premio Mutual Médica Bioingeniería"
+    },
+    "en": {
+     "role": "Corresponding Fellow",
+     "note": "Awarded with the Mutual Médica Bioengineering Prize"
+    }
+   },
+   {
     "since": 2020,
     "org": "CIBER de Bioingeniería, Biomateriales y Nanomedicina (CIBER-BBN), Instituto de Salud Carlos III",
     "es": {
@@ -2624,45 +2654,7 @@
     }
    },
    {
-    "since": 0,
-    "org": "Instituto de Investigación Biomédica de Valladolid (IBioVall)",
-    "url": "https://www.ibiovall.es/nuestros-profesionales/bioingenieria-inteligencia-artificial/",
-    "es": {
-     "role": "Investigador",
-     "note": "Por el Grupo de Ingeniería Biomédica, grupo BIIA03 del área de Bioingeniería e Inteligencia Artificial"
-    },
-    "en": {
-     "role": "Researcher",
-     "note": "Through the Biomedical Engineering Group, group BIIA03 of the Bioengineering and Artificial Intelligence area"
-    }
-   },
-   {
-    "since": 2013,
-    "org": "Grupo de Ingeniería Biomédica (GIB), Universidad de Valladolid",
-    "url": "https://gib.tel.uva.es/",
-    "es": {
-     "role": "Miembro ordinario",
-     "note": ""
-    },
-    "en": {
-     "role": "Full member",
-     "note": ""
-    }
-   },
-   {
-    "since": 2024,
-    "org": "Real Academia de Medicina y Cirugía de Valladolid",
-    "es": {
-     "role": "Académico Corresponsal",
-     "note": "Título concedido con el Premio Mutual Médica Bioingeniería"
-    },
-    "en": {
-     "role": "Corresponding Fellow",
-     "note": "Awarded with the Mutual Médica Bioengineering Prize"
-    }
-   },
-   {
-    "since": 0,
+    "since": 2015,
     "org": "IEEE",
     "es": {
      "role": "Member",
@@ -2674,7 +2666,7 @@
     }
    },
    {
-    "since": 0,
+    "since": 2015,
     "org": "IEEE Engineering in Medicine and Biology Society (EMBS)",
     "es": {
      "role": "Miembro",
@@ -2686,7 +2678,7 @@
     }
    },
    {
-    "since": 0,
+    "since": 2014,
     "org": "Sociedad Española de Ingeniería Biomédica (SEIB)",
     "es": {
      "role": "Miembro",
@@ -2695,6 +2687,32 @@
     "en": {
      "role": "Member",
      "note": "Organiser of CASEIB, on whose committees he has served"
+    }
+   },
+   {
+    "since": 2013,
+    "org": "Grupo de Ingeniería Biomédica (GIB), Universidad de Valladolid",
+    "url": "https://gib.tel.uva.es/",
+    "es": {
+     "role": "Miembro ordinario",
+     "note": "Grupo de Excelencia GR150 de la Junta de Castilla y León"
+    },
+    "en": {
+     "role": "Full member",
+     "note": "Group of Excellence GR150 of the Castile and León regional government"
+    }
+   },
+   {
+    "since": 0,
+    "org": "Instituto de Investigación Biomédica de Valladolid (IBioVall)",
+    "url": "https://www.ibiovall.es/nuestros-profesionales/bioingenieria-inteligencia-artificial/",
+    "es": {
+     "role": "Investigador",
+     "note": "Por el Grupo de Ingeniería Biomédica, grupo BIIA03 del área de Bioingeniería e Inteligencia Artificial"
+    },
+    "en": {
+     "role": "Researcher",
+     "note": "Through the Biomedical Engineering Group, group BIIA03 of the Bioengineering and Artificial Intelligence area"
     }
    }
   ]

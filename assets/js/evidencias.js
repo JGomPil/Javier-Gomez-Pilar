@@ -429,6 +429,23 @@
         tipos.media ? fila("Entrevistas en medios", n(tipos.media)) : null,
         tipos.fair ? fila("Ferias y jornadas de puertas abiertas", n(tipos.fair)) : null,
         tipos.video ? fila("Piezas audiovisuales", n(tipos.video)) : null,
+        /* Lo que cuenta no es el acto suelto sino la serie: el
+           proyecto europeo que las encadena y la sociedad cientifica
+           que vuelve a invitarte. */
+        (() => {
+          const mig = out.filter((o) => o.project === "MIGRAINEE");
+          if (!mig.length) return null;
+          const ys = mig.map((o) => (o.date || "").slice(0, 4)).sort();
+          return fila("Divulgación del proyecto europeo MIGRAINEE", n(mig.length),
+                      `${ys[0]}–${ys[ys.length - 1]}, todas con el aforo completo`);
+        })(),
+        (() => {
+          const sen = out.filter((o) => ((o.es || {}).venue || "").includes("SEN"));
+          if (sen.length < 2) return null;
+          const ys = sen.map((o) => (o.date || "").slice(0, 4)).sort();
+          return fila("Ponencias invitadas en las reuniones nacionales de la SEN",
+                      n(sen.length), `${ys.join(" y ")}, único ponente no clínico`);
+        })(),
       ], "#recognition",
         /* Una entrevista no acredita alcance; un triptico con horas,
            plazas y destinatarios, si. Por eso el orden pone delante
@@ -444,7 +461,9 @@
                                           o.year_unknown ? "año por confirmar"
                                             : (o.date || "").slice(0, 4),
                                           o.hours ? `${String(o.hours).replace(".", ",")} h` : "",
-                                          o.seats ? `${n(o.seats)} plazas` : ""]
+                                          o.seats
+                                            ? `${n(o.seats)} plazas${o.full ? ", completo" : ""}`
+                                            : ""]
                                            .filter(Boolean).join(" · "))),
                     (x) => x).slice(0, 2))),
 

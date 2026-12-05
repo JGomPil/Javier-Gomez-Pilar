@@ -2280,8 +2280,7 @@
    },
    {
     "kind": "talk",
-    "date": "0000-09-21",
-    "year_unknown": true,
+    "date": "2021-09-21",
     "org": "Universidad de Valladolid · Interreg POCTEP",
     "scope": "europea",
     "hours": 1,
@@ -2298,7 +2297,9 @@
      "title": "The migraine brain from the perspective of functional connectivity",
      "venue": "European Cooperation Day · MIGRAINEE project"
     },
-    "evidence": "Tríptico del acto, 21 de septiembre a las 11:00, ETSI de Telecomunicación. Programa compartido con Víctor Gutiérrez de Pablo. El tríptico no lleva año: hay que confirmarlo antes de alegarlo."
+    "evidence": "Tríptico del acto, 21 de septiembre a las 11:00, ETSI de Telecomunicación. Programa compartido con Víctor Gutiérrez de Pablo. El tríptico no lleva el año impreso; el autor confirma que fue 2021.",
+    "full": true,
+    "project": "MIGRAINEE"
    },
    {
     "kind": "talk",
@@ -2338,7 +2339,8 @@
     "en": {
      "title": "What is researched in European projects? The MIGRAINEE project",
      "venue": "European Researchers’ Night 2020"
-    }
+    },
+    "project": "MIGRAINEE"
    },
    {
     "kind": "media",
@@ -2462,7 +2464,9 @@
      "en": "Neurologists, neurology residents, primary-care physicians and emergency physicians"
     },
     "evidence": "Tríptico del curso, 18 y 19 de septiembre de 2018, salón de actos de la Consejería de Sanidad de la Junta de Castilla y León. Inscripción por Gestión@FC, el sistema de formación continuada del SACYL. Organiza el Hospital Clínico Universitario de Valladolid con el IECSCYL.",
-    "note": "Único ponente no médico de un programa de catorce, con neurólogos de los hospitales de La Santa Creu i Sant Pau, Valdecilla, Clínico San Carlos, Clínico de Santiago, Clínico de Valencia, Rey Juan Carlos y Fundación Alcorcón."
+    "note": "Único ponente no médico de un programa de catorce, con neurólogos de los hospitales de La Santa Creu i Sant Pau, Valdecilla, Clínico San Carlos, Clínico de Santiago, Clínico de Valencia, Rey Juan Carlos y Fundación Alcorcón.",
+    "full": true,
+    "project": "MIGRAINEE"
    },
    {
     "kind": "talk",
@@ -3057,9 +3061,9 @@
    "skip": [],
    "pick": [
     "Conectividad, conectómica o cronectómica",
-    "10.º aniversario de la Unidad de Cefaleas"
+    "MIGRAINEE"
    ],
-   "why": "El criterio valora «la duración, la financiación, los medios de difusión y el tipo de público». La primera contribución no es una charla suelta: es la condición de ponente invitado en las reuniones nacionales anuales del Grupo de Estudio de Cefaleas de la Sociedad Española de Neurología, en 2024 en Valladolid y en 2026 en Segovia, siendo el único ponente no clínico de unos programas formados por responsables de unidades de cefaleas de los grandes hospitales del país. Que te vuelvan a llamar dos años después es lo que acredita el impacto, y no el acto en sí. La segunda es el curso del 10.º aniversario de la Unidad de Cefaleas, formación continuada del sistema público de salud, seis horas y cincuenta plazas. Queda en reserva la charla del Día de la Cooperación Europea del proyecto MIGRAINEE, cuyo tríptico no lleva el año impreso."
+   "why": "Dos contribuciones, cada una con un hilo detrás en lugar de un acto suelto. La primera es ser ponente invitado en las Reuniones Nacionales Anuales del Grupo de Estudio de Cefaleas de la Sociedad Española de Neurología, en 2024 en Valladolid y en 2026 en Segovia, único ponente no clínico de unos programas hechos de responsables de unidades de cefaleas de los grandes hospitales del país: que la sociedad científica vuelva a llamarte dos años después es lo que acredita el impacto. La segunda es la divulgación del proyecto europeo MIGRAINEE, tres acciones entre 2018 y 2021 —el curso del 10.º aniversario de la Unidad de Cefaleas con el IECSCYL, socio del consorcio, seis horas y cincuenta plazas; el vídeo de la Noche Europea de los Investigadores de 2020; y la charla del Día de la Cooperación Europea de 2021—, todas con el aforo completo. Ahí está lo que el criterio pide leer junto: duración, financiación europea, medios de difusión y tipo de público."
   },
   "1.4": {
    "skip": [],

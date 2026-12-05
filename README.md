@@ -914,16 +914,22 @@ dice que el trabajo existe, quién lo dirigió y cuándo, sin depender de un cer
 ## La divulgación, que era el apartado flojo
 
 Tenía trece actividades y ninguna con alcance acreditado: entrevistas sin enlace y
-charlas sin datos. Tres trípticos lo resolvieron. Lo que se aporta ahora no son charlas
-sueltas sino **ponente invitado en las Reuniones Nacionales del Grupo de Estudio de
-Cefaleas de la SEN**, en 2024 y en 2026, único ponente no clínico de unos programas
-hechos de responsables de unidades de cefaleas de los grandes hospitales del país; y el
-**curso del 10.º aniversario de la Unidad de Cefaleas**, formación continuada del
-sistema público de salud, seis horas y cincuenta plazas.
+charlas sin datos. Tres trípticos lo resolvieron, y lo que cambió no fue el número de
+actividades sino cómo se leen. Caben dos contribuciones y cada una tiene ahora un hilo
+detrás en lugar de un acto suelto:
 
-Que la sociedad científica vuelva a llamarte dos años después vale más que el acto en
-sí, y eso es lo que la narrativa dice. En reserva queda la charla del Día de la
-Cooperación Europea del proyecto MIGRAINEE: su tríptico no lleva el año impreso.
+**Ponente invitado en las Reuniones Nacionales del Grupo de Estudio de Cefaleas de la
+SEN**, 2024 en Valladolid y 2026 en Segovia, único ponente no clínico de unos programas
+hechos de responsables de unidades de cefaleas de los grandes hospitales del país. Que
+la sociedad científica vuelva a llamarte dos años después vale más que el acto en sí.
+
+**Divulgación del proyecto europeo MIGRAINEE**, tres acciones entre 2018 y 2021, todas
+con el aforo completo y cada una para un público distinto: profesionales sanitarios en
+el curso del 10.º aniversario de la Unidad de Cefaleas, organizado con el IECSCYL —que
+es socio del propio consorcio—, público general en el vídeo de la Noche Europea de los
+Investigadores, y futuros investigadores en el Día de la Cooperación Europea. Duración,
+financiación, medios de difusión y tipo de público, que es lo que el criterio pide leer
+junto.
 
 ## Elegir a mano
 

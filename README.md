@@ -857,12 +857,14 @@ queda ahí por si se pidiera, no como deber. Y como el apartado 1.2 tiene tope
 falten para los 90 de trayectoria excelente han de venir de proyectos (1.1),
 estancias (1.3) y otros méritos (1.4).
 
-El apartado 2.1.1 exige 4 años de dedicación a tiempo completo, y el criterio
-dice que **"el disfrute de un contrato postdoctoral se considerará dedicación
-a tiempo completo"**. Contar solo desde el contrato de Profesor Contratado
-Doctor sale mal: por eso `content.json` guarda en `appointments` los contratos
-desde 2015 y `evidencias.html` suma los años que computan. El predoctoral con
-capacidad docente tutelada cuenta como tiempo parcial.
+El apartado 2.1.1 exige 4 años de dedicación a tiempo completo. El criterio
+considera el periodo postdoctoral dedicación a tiempo completo, pero aquellos
+contratos no eran de la Ley de la Ciencia y no llevaban docencia reglada: no
+computan. Cuenta el de Profesor Contratado Doctor, desde el 10 de febrero de
+2023, y lo que se alega son los **cursos académicos** —cinco, cuatro de ellos
+completos—, que es como se están consiguiendo acreditaciones. Los contratos
+están en `appointments`, con `counts` diciendo cuál computa; la página suma los
+cursos y avisa del día en que el contrato cumple los cuatro años a la letra.
 
 Sin DOCENTIA en el centro, el apartado 2.2.1 —un mínimo obligatorio de 5
 puntos— se evalúa con el autoinforme del Anexo III. Es la única vía, y por eso

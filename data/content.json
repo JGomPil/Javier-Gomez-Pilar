@@ -2770,52 +2770,63 @@
   }
  },
  "appointments": {
-  "_readme": "Los contratos, del CVN. No se enseñan en la web: sirven para que evidencias.html calcule los años de dedicacion del apartado 2.1.1, que para PTU exige un minimo de 4 a tiempo completo. Segun el documento de criterios, \"el disfrute de un contrato postdoctoral se considerara dedicacion a tiempo completo\", y los predoctorales con capacidad docente tutelada, dedicacion a tiempo parcial. \"end\" vacio significa en vigor.",
+  "_readme": "Los contratos, del CVN. No se ensenan en la web: sirven para que evidencias.html calcule la dedicacion del apartado 2.1.1, que para PTU exige un minimo de 4 anos a tiempo completo. \"counts\" dice si el contrato computa: los contratos postdoctorales que no eran de la Ley de la Ciencia no llevaban docencia reglada, asi que no cuentan aunque el criterio considere el periodo postdoctoral dedicacion a tiempo completo. Solo computa el de Profesor Contratado Doctor, desde el 10 de febrero de 2023. De ahi que lo que se alega sean los cursos academicos, no los anos: con cuatro cursos se estan consiguiendo acreditaciones. \"end\" vacio significa en vigor.",
   "items": [
    {
     "start": "2023-02-10",
     "end": "",
     "figure": "Profesor Contratado Doctor",
     "full_time": true,
-    "note": "Contrato indefinido a tiempo completo"
+    "note": "Contrato indefinido a tiempo completo",
+    "counts": true
    },
    {
     "start": "2022-07-26",
     "end": "2023-02-09",
     "figure": "Investigador postdoctoral (PDI)",
-    "full_time": true
+    "full_time": true,
+    "counts": false,
+    "note": "Sin docencia reglada: no era contrato postdoctoral de la Ley de la Ciencia"
    },
    {
     "start": "2021-07-26",
     "end": "2022-07-25",
     "figure": "Investigador postdoctoral (PDI)",
-    "full_time": true
+    "full_time": true,
+    "counts": false,
+    "note": "Sin docencia reglada: no era contrato postdoctoral de la Ley de la Ciencia"
    },
    {
     "start": "2021-02-01",
     "end": "2021-07-25",
     "figure": "Investigador postdoctoral (PDI)",
-    "full_time": true
+    "full_time": true,
+    "counts": false,
+    "note": "Sin docencia reglada: no era contrato postdoctoral de la Ley de la Ciencia"
    },
    {
     "start": "2019-02-01",
     "end": "2021-01-31",
     "figure": "Investigador postdoctoral (PDI)",
-    "full_time": true
+    "full_time": true,
+    "counts": false,
+    "note": "Sin docencia reglada: no era contrato postdoctoral de la Ley de la Ciencia"
    },
    {
     "start": "2019-01-01",
     "end": "2019-01-31",
     "figure": "Investigador postdoctoral (PAS)",
     "full_time": true,
-    "note": "Fundación Parque Científico UVa"
+    "note": "Sin docencia reglada: no era contrato postdoctoral de la Ley de la Ciencia",
+    "counts": false
    },
    {
     "start": "2015-07-01",
     "end": "2018-12-31",
     "figure": "Investigador predoctoral",
     "full_time": false,
-    "note": "Capacidad docente tutelada"
+    "note": "Capacidad docente tutelada",
+    "counts": false
    }
   ]
  },

@@ -325,18 +325,38 @@
     const at = ((content.atenea || {}).stats || [])
       .reduce((a, x) => (a[x.key] = x.value, a), {});
 
-    /* Los años de dedicación del apartado 2.1.1. Importa la letra del
-       criterio: "el disfrute de un contrato postdoctoral se
-       considerará dedicación a tiempo completo", y el predoctoral con
-       capacidad docente tutelada, tiempo parcial. Contar solo desde el
-       contrato actual sale mal. */
+    /* El apartado 2.1.1 exige 4 años de dedicación a tiempo completo.
+       El criterio considera el periodo postdoctoral dedicación a
+       tiempo completo, pero aquellos contratos no eran de la Ley de
+       la Ciencia y no llevaban docencia reglada: no computan. Cuenta,
+       entonces, el contrato de Profesor Contratado Doctor, y lo que
+       se alega son los cursos académicos, que es como se están
+       consiguiendo acreditaciones con cuatro. */
     const nombramientos = ((content.appointments || {}).items || []);
-    const anos = (c) => mesesEntre(c.start, c.end || new Date().toISOString()
-      .slice(0, 10)) / 12;
-    const completa = nombramientos.filter((c) => c.full_time);
-    const parcial = nombramientos.filter((c) => !c.full_time);
-    const anosTC = completa.reduce((t, c) => t + anos(c), 0);
-    const anosTP = parcial.reduce((t, c) => t + anos(c), 0);
+    const hoyISO = new Date().toISOString().slice(0, 10);
+    const anos = (c) => mesesEntre(c.start, c.end || hoyISO) / 12;
+    const computan = nombramientos.filter((c) => c.counts);
+    const anosTC = computan.reduce((t, c) => t + anos(c), 0);
+
+    /* Cursos academicos tocados: el que empieza en septiembre de un
+       año se nombra por ese año y el siguiente. */
+    const curso = (iso) => {
+      const d = new Date(iso);
+      const y = d.getFullYear() - (d.getMonth() < 8 ? 1 : 0);
+      return y;
+    };
+    const cursoNom = (y) => `${String(y).slice(2)}/${String(y + 1).slice(2)}`;
+    const primero = computan.length
+      ? curso(computan[computan.length - 1].start) : null;
+    const actual = curso(hoyISO);
+    const nCursos = primero === null ? 0 : actual - primero + 1;
+    // El dia en que el contrato que computa cumple los cuatro años.
+    const cuatro = (() => {
+      if (!computan.length) return "";
+      const d = new Date(computan[computan.length - 1].start);
+      d.setFullYear(d.getFullYear() + 4);
+      return d.toISOString().slice(0, 10);
+    })();
     // Con coma, que la pagina esta en castellano.
     const uno = (x) => (Math.round(x * 10) / 10)
       .toLocaleString(document.documentElement.lang === "en" ? "en" : "es-ES");
@@ -345,14 +365,21 @@
     const bloque2 = [
       apartado("2.1.1", "Dedicación docente",
                "25–35 puntos · mínimo 4 años a tiempo completo", [
-        fila("Años a tiempo completo", `${uno(anosTC)} años`,
-             completa.length
-               ? `${completa.length} contratos, desde ${(completa[completa.length - 1]
-                   .start || "").slice(0, 4)}: el criterio cuenta como tiempo `
-                 + "completo el contrato postdoctoral, no solo el de profesor"
-               : ""),
-        anosTP ? fila("Años a tiempo parcial", `${uno(anosTP)} años`,
-                      "contrato predoctoral con capacidad docente tutelada") : null,
+        nCursos ? fila("Cursos académicos con docencia reglada", n(nCursos),
+                      `de ${cursoNom(primero)} a ${cursoNom(actual)}, `
+                      + `${nCursos - 1} de ellos completos: es lo que se alega, `
+                      + "porque con cuatro cursos se están consiguiendo "
+                      + "acreditaciones") : null,
+        fila("Años de contrato que computan", `${uno(anosTC)} años`,
+             "solo el de Profesor Contratado Doctor: los contratos "
+             + "postdoctorales anteriores no eran de la Ley de la Ciencia y no "
+             + "llevaban docencia reglada, de modo que no cuentan para los "
+             + "4 años del criterio"),
+        computan.length && anosTC < 4
+          ? fila("Cumple los 4 años de contrato", fecha(cuatro),
+                 "a partir de esa fecha el requisito se cumple a la letra, sin "
+                 + "depender de que la comisión cuente cursos")
+          : null,
         fila("Horas impartidas", `${n(figuras["tm.horas"] || 0)} h`,
              "el mínimo son 240 h o 24 ECTS para profesorado, 120 h o 12 ECTS "
              + "en figuras pre y postdoctorales, proporcional si se combinan"),

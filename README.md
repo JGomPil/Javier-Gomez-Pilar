@@ -828,6 +828,25 @@ La página enseña igualmente los meses de estancia que hay en `stays`, porque
 siguen puntuando en el apartado 1.3, y si algún día `mobility.exempt` pasara a
 `false` volvería sola a contar cuántos faltan para los nueve.
 
+## Las contribuciones que caben
+
+La acreditación no admite todos los méritos: cada apartado tiene un cupo. Para
+PTU son **8 contribuciones** en el 1.2 —al menos 5 en el 1.2.1—, **3** en
+proyectos y contratos, **3** en estancias, **2** en divulgación, **3** en
+innovación docente, **3** en tutorización reglada, **2** en recursos
+educativos. De poco sirve saber que hay 68 artículos si solo entran ocho.
+
+Por eso `evidencias.html` sigue el árbol completo del documento de criterios
+—1.1 a 1.4 y 2.1.1 a 2.4, con sus mínimos y máximos— y, en los apartados con
+cupo, propone cuáles aportar con el criterio escrito al lado. Los artículos se
+ordenan por decil, percentil de citas, citas y firma en primer lugar, que son
+los cuatro rasgos que el baremo nombra; los proyectos, por rol, ámbito y
+dotación; los proyectos de innovación docente, por calificación. Las citas de
+cada artículo las trae `update_data.py` de OpenAlex, igual que el resto.
+
+La propuesta es un punto de partida discutible, no una decisión: el criterio
+está a la vista para poder llevarle la contraria.
+
 ## Que la encuentren
 
 Buscar «Javier Gómez Pilar» en Google devolvía los portales

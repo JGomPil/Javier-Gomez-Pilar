@@ -32,7 +32,7 @@
 
   /* Un apartado del baremo: su número, su nombre, el tramo de puntos
      que permite y las evidencias que hay para él. */
-  function apartado(num, nombre, puntos, filas, enlace) {
+  function apartado(num, nombre, puntos, filas, enlace, extra) {
     const utiles = filas.filter(Boolean);
     return `
       <section class="ap">
@@ -41,9 +41,29 @@
         ${utiles.length
           ? `<dl class="ap-list">${utiles.join("")}</dl>`
           : `<p class="ap-nada">Sin evidencias registradas en la web.</p>`}
+        ${extra || ""}
         ${enlace ? `<p class="ap-link"><a href="index.html${enlace}">ver en la web</a></p>` : ""}
       </section>`;
   }
+
+  /* La acreditacion no admite todos los meritos: cada apartado tiene
+     un cupo de contribuciones y hay que elegir. Ocho en el 1.2, con
+     cinco como minimo en el 1.2.1; tres en proyectos; tres en
+     innovacion docente. De poco sirve saber que hay 68 articulos si
+     luego solo entran ocho, asi que aqui se propone cuales, con el
+     criterio escrito al lado para que se pueda discutir. */
+  function propuesta(cupo, criterio, items) {
+    if (!items.length) return "";
+    return `
+      <div class="ap-cupo">
+        <p class="ap-cupo-h">Aportables: <b>${esc(String(cupo))}</b>
+          <span>${esc(criterio)}</span></p>
+        <ol class="ap-cupo-l">${items.map((x) => `<li>${x}</li>`).join("")}</ol>
+      </div>`;
+  }
+
+  const trozo = (txt, nota) =>
+    `${esc(txt)}${nota ? ` <span class="ap-cupo-n">${esc(nota)}</span>` : ""}`;
 
   const fila = (que, cuanto, nota) => `
     <div class="ap-row">
@@ -152,8 +172,54 @@
     const figuras = ((content.teaching_figures || {}).items || [])
       .reduce((a, f) => (a[f.key] = f.value, a), {});
 
+    /* ── las contribuciones que conviene aportar ──────────── */
+
+    const esPrimero = (p) => /^\s*(J(avier)?\.?\s+)?G[oó]mez[-\s]?Pilar/i
+      .test(String(p.authors || "").split(",")[0] || "");
+
+    // Orden de merito para un articulo: decil, percentil de citas,
+    // citas en bruto y firma en primer lugar. Son los cuatro rasgos
+    // que el baremo nombra en 1.2.1.
+    const nota = (p) => (p.top_decile ? 1000 : 0) + (p.top10 ? 400 : 0)
+      + (p.pct || 0) * 4 + Math.min(p.citations || 0, 300)
+      + (esPrimero(p) ? 150 : 0);
+    const mejores = pubs
+      .filter((p) => (p.kind || "journal") === "journal")
+      .slice().sort((a, b) => nota(b) - nota(a));
+
+    const articulo = (p) => trozo(
+      `${p.title}`,
+      [p.journal, p.year, p.quartile, p.top_decile ? "D1" : null,
+       p.citations ? `${p.citations} citas` : null,
+       esPrimero(p) ? "primer autor" : null].filter(Boolean).join(" · "));
+
+    // Los proyectos se ordenan por el papel que tuvo en ellos, que es
+    // lo primero que mira el baremo, y luego por ambito y dotacion.
+    const peso = { "ip": 3, "co-ip": 3, "director": 2, "researcher": 1 };
+    const ambitoPeso = { "europeo": 2, "nacional": 1.5, "autonomico": 1 };
+    const proyOrden = proy.slice().sort((a, b) =>
+      (peso[b.role] || 0) - (peso[a.role] || 0)
+      || (ambitoPeso[b.scope] || 0) - (ambitoPeso[a.scope] || 0)
+      || (b.amount || 0) - (a.amount || 0));
+    const proyecto = (p) => trozo(
+      p.acronym || p.label || (p.es || {}).title || "",
+      [p.role === "co-ip" ? "co-IP" : p.role === "director" ? "director" : null,
+       p.scope, p.from && p.to ? `${p.from}–${p.to}` : null,
+       p.amount ? `${nf.format(p.amount)} €` : null].filter(Boolean).join(" · "));
+
+    // Los proyectos de innovacion docente, por calificacion.
+    const notaPid = { "Excelente": 3, "Destacado": 2 };
+    const pids = ((content.teaching_projects || {}).items || []).slice()
+      .sort((a, b) => (notaPid[b.rating] || 0) - (notaPid[a.rating] || 0)
+        || (b.score || 0) - (a.score || 0));
+    const pid = (p) => trozo(
+      String(p.es || "").split(":")[0],
+      [p.rating, p.score ? `${p.score}/100` : null, p.coord ? "coordinador" : null]
+        .filter(Boolean).join(" · "));
+
     const bloque1 = [
-      apartado("1.1", "Proyectos y contratos de investigación", "0–30 puntos", [
+      apartado("1.1", "Proyectos y contratos de investigación y de transferencia",
+               "0–30 puntos · máximo 3 contribuciones", [
         fila("Proyectos competitivos", n(proy.length)),
         fila("Internacionales", n(porAmbito("europeo"))),
         fila("Nacionales", n(porAmbito("nacional"))),
@@ -162,9 +228,20 @@
           ? fila("Como IP, co-IP o director", n(dirige.length),
                  dirige.map((p) => p.acronym || p.label).join(" · "))
           : null,
-      ], "#projects"),
+        fila("Contratos con empresa", n(contratos.length),
+             "apartado 1.1.2, hasta 10 puntos"),
+      ], "#projects",
+        propuesta(3, "por rol, ámbito y dotación",
+                  proyOrden.slice(0, 3).map(proyecto))),
 
-      apartado("1.2.1", "Actividad investigadora", "mínimo 30 puntos", [
+      apartado("1.2", "Resultados y difusión",
+               "mínimo 30 · máximo 8 contribuciones, 5 de ellas en 1.2.1", [
+        fila("Producción indexada y difundida", n(pubs.length),
+             "entre artículos, libros, capítulos y congresos"),
+      ], "#publications"),
+
+      apartado("1.2.1", "Actividad investigadora",
+               "30–40 puntos · mínimo 5 contribuciones", [
         fila("Artículos en revistas JCR", n(m.jcr_articles)),
         fila("En primer cuartil", n(q.Q1 || 0),
              m.jcr_articles ? `${Math.round((q.Q1 || 0) / m.jcr_articles * 100)} % de la producción indexada` : ""),
@@ -177,27 +254,37 @@
         fila("Congresos", n((congresos.conf_int || 0) + (congresos.conf_nat || 0)),
              `${n(congresos.conf_int || 0)} internacionales y ${n(congresos.conf_nat || 0)} nacionales`),
         fila("Libros y capítulos", n(congresos.book || 0)),
-      ], "#publications"),
+      ], "#publications",
+        propuesta(8, "decil, percentil de citas, citas y firma en primer lugar",
+                  mejores.slice(0, 8).map(articulo))),
 
-      apartado("1.2.2", "Transferencia del conocimiento", null, [
+      apartado("1.2.2", "Transferencia e intercambio del conocimiento",
+               "0–20 puntos", [
         fila("Patentes", n((content.patents || []).length),
              (content.patents || []).map((p) => p.number).join(" · ")),
         fila("Registros de propiedad intelectual", n((content.ip || []).length)),
         contratos.length
-          ? fila("Contratos del artículo 83 de la LOU", n(contratos.length),
+          ? fila("Contratos con empresa", n(contratos.length),
                  contratos.map((x) => `${x.company}, ${nf.format(x.amount)} €`).join(" · "))
           : null,
       ], "#recognition"),
 
-      apartado("1.2.3", "Divulgación científica", "hasta 10 puntos", [
+      apartado("1.2.3", "Divulgación científica",
+               "0–10 puntos · máximo 2 contribuciones", [
         fila("Actividades de divulgación", n(out.length)),
         tipos.talk ? fila("Conferencias invitadas", n(tipos.talk)) : null,
         tipos.media ? fila("Entrevistas en medios", n(tipos.media)) : null,
         tipos.fair ? fila("Ferias y jornadas de puertas abiertas", n(tipos.fair)) : null,
         tipos.video ? fila("Piezas audiovisuales", n(tipos.video)) : null,
-      ], "#recognition"),
+      ], "#recognition",
+        propuesta(2, "las que tienen pieza publicada y alcance comprobable",
+                  out.filter((o) => o.url).slice(0, 2)
+                     .map((o) => trozo((o.es || {}).title || "",
+                                       [(o.es || {}).venue, (o.date || "").slice(0, 4)]
+                                         .filter(Boolean).join(" · "))))),
 
-      apartado("1.3", "Estancias en otros centros", "0–30 puntos", stay ? [
+      apartado("1.3", "Estancias en universidades y centros de investigación",
+               "0–30 puntos · máximo 3 contribuciones", stay ? [
         fila("Estancias realizadas", "1", `${stay.centre}, ${stay.city}`),
         fila("Duración", "4 meses", `${fecha(stay.start)} a ${fecha(stay.end)}`),
         juntas.length
@@ -206,72 +293,126 @@
           : null,
       ] : [], "#projects"),
 
-      apartado("1.4", "Otros méritos de investigación", "hasta 10 puntos", [
-        fila("Premios y distinciones", n((profile.awards || []).length)),
-        fila("Servicio, comités y evaluación", n((content.service || []).length)),
-        ((content.memberships || {}).items || []).length
-          ? fila("Pertenencia a centros y academias",
-                 n(content.memberships.items.length),
-                 content.memberships.items.slice(0, 3)
-                   .map((x) => x.org.split(",")[0]).join(" · "))
-          : null,
-        rev.count
-          ? fila("Revisiones para revistas", n(rev.count),
-                 `${n(rev.journals)} revistas distintas, ${rev.from}–${rev.to}; `
-                 + `las más frecuentes, `
-                 + (rev.named || []).slice(0, 3)
-                     .map((x) => `${x.title} (${n(x.n)})`).join(", "))
-          : null,
+      apartado("1.4", "Otros méritos de investigación",
+               "0–10 puntos · máximo 3 contribuciones", [
+        rev.count ? fila("Revisiones para revistas", n(rev.count),
+                         `${n(rev.journals)} revistas, ${rev.from}–${rev.to}`) : null,
+        fila("Edición de números especiales", "2", "Complexity y Entropy, ambas JCR"),
+        fila("Premios y distinciones", n((profile.awards || []).length
+                                         + (content.awards_extra || []).length)),
+        fila("Pertenencia a centros, academias y sociedades",
+             n(((content.memberships || {}).items || []).length)),
       ], "#recognition"),
     ];
 
-    const pids = ((content.teaching_projects || {}).items || []);
-    const dirigidos = pids.filter((p) => p.ips);
-    const valorados = pids.filter((p) => p.rating);
-    const notas = valorados.reduce((a, p) => (a[p.rating] = (a[p.rating] || 0) + 1, a), {});
-    const jorn = ((content.teaching_events || {}).items || []);
-    const horasJorn = jorn.reduce((a, x) => a + (x.hours || 0), 0);
     const form = content.training || {};
+    const guias = (content.teaching_guides || {});
+    const cursos = (content.teaching || []);
+    const eventos = ((content.teaching_events || {}).items || []);
     const fuera = ((content.teaching_abroad || {}).items || []);
-    const horasFuera = fuera.reduce((a, x) => a + (x.hours || 0), 0);
+    const horasFuera = fuera.reduce((t, x) => t + (x.hours || 0), 0);
+    const at = ((content.atenea || {}).stats || [])
+      .reduce((a, x) => (a[x.key] = x.value, a), {});
 
     const bloque2 = [
-      apartado("2.1", "Experiencia docente", "25–45 puntos", [
-        figuras["tm.horas"] ? fila("Horas de docencia reglada", n(figuras["tm.horas"]), "cursos 22/23 a 25/26") : null,
-        figuras["tm.asig"] ? fila("Asignaturas distintas", n(figuras["tm.asig"])) : null,
-        figuras["tm.titul"] ? fila("Titulaciones oficiales", n(figuras["tm.titul"])) : null,
-        figuras["tm.centros"] ? fila("Centros de la UVa", n(figuras["tm.centros"])) : null,
-        horasFuera
-          ? fila("Horas impartidas en el extranjero", n(horasFuera),
-                 `${n(fuera.length)} actividades en la Universidad de Ottawa`)
-          : null,
+      apartado("2.1.1", "Dedicación docente", "25–35 puntos", [
+        fila("Horas impartidas", `${n(figuras["tm.horas"] || 0)} h`,
+             "el mínimo para PTU son 240 h o 24 ECTS"),
+        fila("Asignaturas", n(figuras["tm.asig"] || 0)),
+        fila("Titulaciones", n(figuras["tm.titul"] || 0)),
+        fila("Centros", n(figuras["tm.centros"] || 0)),
+        fila("Años de dedicación a tiempo completo", "desde 2023",
+             "Profesor Contratado Doctor; el mínimo para PTU son 4 años, "
+             + "alcanzables también con un quinquenio docente positivo"),
       ], "#teaching"),
 
-      apartado("2.2", "Calidad e innovación docente", "5–40 puntos", [
+      apartado("2.1.2", "Pluralidad, interdisciplinariedad y complejidad",
+               "0–6 puntos", [
+        fila("Asignaturas distintas", n(figuras["tm.asig"] || 0),
+             cursos.map((x) => (x.es || {}).title || x.title || "")
+                   .filter(Boolean).slice(0, 4).join(" · ")),
+        fila("Grados distintos", n(figuras["tm.titul"] || 0),
+             "ingeniería y medicina, que es lo que el baremo llama "
+             + "interdisciplinariedad"),
+      ], "#teaching"),
+
+      apartado("2.1.3", "Recursos educativos",
+               "0–5 puntos · máximo 2 contribuciones", [
+        guias.curso ? fila("Guías docentes propias", "sí", `curso ${guias.curso}`) : null,
+        sims ? fila("Aplicaciones del laboratorio de simulación", n(sims)) : null,
+      ], "#teaching",
+        propuesta(2, "material propio y publicado",
+                  [sims ? trozo("SimuLab", `${sims} aplicaciones de simulación docente`) : null,
+                   guias.curso ? trozo("Guías docentes", `curso ${guias.curso}`) : null]
+                    .filter(Boolean))),
+
+      apartado("2.1.4", "Actividades de formación a lo largo de la vida",
+               "0–5 puntos · máximo 2 contribuciones", [
+        eventos.length ? fila("Jornadas y talleres organizados o impartidos",
+                              n(eventos.length)) : null,
+      ], "#teaching"),
+
+      apartado("2.2.1", "Calidad de la actividad docente", "mínimo 5 · hasta 15", [
+        fila("Evaluación de la calidad docente", "sin dato en la web",
+             "encuestas de la UVa o programa DOCENTIA: es un mínimo "
+             + "obligatorio del bloque 2"),
+      ], "#teaching"),
+
+      apartado("2.2.2", "Proyectos de innovación docente",
+               "0–20 puntos · máximo 3 contribuciones", [
         fila("Proyectos de innovación docente", n(pids.length)),
-        dirigidos.length
-          ? fila("Dirigidos como IP", n(dirigidos.length), "las convocatorias de ATENEA")
-          : null,
-        valorados.length
-          ? fila("Con valoración oficial de la UVa", n(valorados.length),
-                 Object.entries(notas).map(([k, v]) => `${v} ${k.toLowerCase()}`).join(" · "))
-          : null,
-        jorn.length
-          ? fila("Jornadas y talleres para estudiantes", n(jorn.length),
-                 `${n(horasJorn)} h, coordinadas o impartidas`)
-          : null,
-        fila("Simuladores propios publicados", n(sims),
-             `en ${n(((content.simulab || {}).labs || []).length)} laboratorios`),
-        form.hours
+        fila("Con calificación", n(pids.filter((p) => p.rating).length),
+             pids.filter((p) => p.rating === "Excelente").length
+               ? `${pids.filter((p) => p.rating === "Excelente").length} excelentes`
+               : ""),
+        fila("Como coordinador", n(pids.filter((p) => p.coord).length)),
+      ], "#teaching",
+        propuesta(3, "por calificación obtenida",
+                  pids.slice(0, 3).map(pid))),
+
+      apartado("2.2.3", "Formación recibida para la mejora docente",
+               "0–15 puntos · máximo 3 contribuciones", [
+        form.teaching_hours
           ? fila("Formación docente recibida", `${n(form.teaching_hours)} h`,
-                 `de unas ${n(form.hours)} h de formación certificada entre `
-                 + `${form.from} y ${form.to}`)
+                 `de unas ${n(form.hours)} h certificadas entre ${form.from} y ${form.to}`)
           : null,
       ], "#teaching"),
 
-      apartado("2.3", "Tutorización y dirección", "0–15 puntos", [
-        fila("Tesis doctorales", n((content.theses || []).length)),
-        fila("TFG y TFM dirigidos", n((content.tfgs || []).length)),
+      apartado("2.2.4", "Formación impartida para la mejora docente",
+               "0–5 puntos · máximo 3 contribuciones", [
+        horasFuera ? fila("Docencia impartida en la Universidad de Ottawa",
+                          `${n(horasFuera)} h`,
+                          `${fuera.length} actividades, certificadas por el centro`) : null,
+        eventos.filter((e) => e.role === "trainer").length
+          ? fila("Talleres impartidos",
+                 n(eventos.filter((e) => e.role === "trainer").length)) : null,
+      ], "#teaching"),
+
+      apartado("2.3.1", "Tutorización reglada",
+               "0–15 puntos · máximo 3 contribuciones", [
+        fila("Tesis doctorales en dirección", n((content.theses || []).length)),
+        fila("TFG, TFM y prácticas tuteladas", n((content.tfgs || []).length)),
+      ], "#teaching",
+        propuesta(3, "cada contribución puede agrupar tutelas de la misma clase",
+                  [trozo("Dirección de tesis doctorales",
+                         `${(content.theses || []).length} en curso`),
+                   trozo("Dirección de TFG y TFM",
+                         `${(content.tfgs || []).length} trabajos`),
+                   trozo("Prácticas tuteladas", "incluidas en la misma lista")])),
+
+      apartado("2.3.2", "Otros tipos de tutorización",
+               "0–15 puntos · máximo 3 contribuciones", [
+        at["atenea.mentees"]
+          ? fila("Programa ATENEA de mentoría", `${n(at["atenea.mentees"])} mentorizados`,
+                 `${n(at["atenea.mentors"] || 0)} mentores y ${n(at["atenea.tutors"] || 0)} tutores`)
+          : null,
+        fila("Tutoría académica en la AAIM", "desde 2024",
+             "Academia de Alumnos Internos de Medicina"),
+      ], "#teaching"),
+
+      apartado("2.4", "Otros méritos de docencia",
+               "0–10 puntos · máximo 3 contribuciones", [
+        eventos.length ? fila("Organización de jornadas docentes", n(eventos.length)) : null,
       ], "#teaching"),
     ];
 

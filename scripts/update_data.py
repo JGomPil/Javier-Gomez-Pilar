@@ -1005,6 +1005,11 @@ def openalex_calidad(author_ids: list[str]) -> dict[str, dict]:
             oa = w.get("open_access") or {}
             pct = (w.get("citation_normalized_percentile") or {})
             fuera[doi] = {
+                # Las citas de cada articulo, no solo el total: sin
+                # ellas no se puede decir cuales son las contribuciones
+                # que conviene aportar, y la acreditacion solo admite
+                # ocho en el apartado 1.2.
+                "citations": w.get("cited_by_count") or 0,
                 "oa": bool(oa.get("is_oa")),
                 # green, gold, hybrid, bronze o closed: no es lo mismo
                 # pagar el APC que depositar en el repositorio.
@@ -1591,6 +1596,8 @@ def main() -> int:
             continue
         anotadas += 1
         pub["oa"] = dato["oa"]
+        if dato["citations"]:
+            pub["citations"] = dato["citations"]
         if dato["oa_status"]:
             pub["oa_status"] = dato["oa_status"]
         if dato["pct"] is not None:

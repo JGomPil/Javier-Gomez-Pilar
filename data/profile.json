@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T22:01:57Z",
+ "generated": "2026-12-05T10:07:29Z",
  "metrics": {
   "jcr_articles": 68,
   "by_kind": {
@@ -359,6 +359,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
+   "citations": 4,
    "oa_status": "hybrid",
    "pct": 87.9
   },
@@ -390,6 +391,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": false,
+   "citations": 1,
    "oa_status": "closed",
    "pct": 80.1
   },
@@ -421,6 +423,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
+   "citations": 4,
    "oa_status": "hybrid",
    "pct": 76.9
   },
@@ -469,6 +472,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
+   "citations": 5,
    "oa_status": "green",
    "pct": 78.9
   },
@@ -620,6 +624,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 9,
    "oa_status": "bronze",
    "pct": 66.1
   },
@@ -637,6 +642,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": false,
+   "citations": 6,
    "oa_status": "closed"
   },
   {
@@ -653,6 +659,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 3,
    "oa_status": "hybrid"
   },
   {
@@ -669,6 +676,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
+   "citations": 5,
    "oa_status": "green",
    "pct": 63.1
   },
@@ -715,6 +723,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 15,
    "oa_status": "hybrid",
    "pct": 79.2
   },
@@ -732,6 +741,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 44,
    "oa_status": "gold",
    "pct": 95.9,
    "top10": true
@@ -750,6 +760,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": false,
+   "citations": 4,
    "oa_status": "closed",
    "pct": 47.8
   },
@@ -767,6 +778,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
+   "citations": 29,
    "oa_status": "gold",
    "pct": 85.1
   },
@@ -854,6 +866,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
+   "citations": 38,
    "oa_status": "gold",
    "pct": 68.1
   },
@@ -871,6 +884,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
+   "citations": 46,
    "oa_status": "gold",
    "pct": 94.3,
    "top10": true
@@ -889,6 +903,7 @@
    "quartile": "",
    "top_decile": false,
    "oa": false,
+   "citations": 5,
    "oa_status": "closed",
    "pct": 96.8,
    "top10": true
@@ -921,6 +936,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 29,
    "oa_status": "hybrid",
    "pct": 90.6,
    "top10": true
@@ -939,6 +955,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 46,
    "oa_status": "green",
    "pct": 94.2,
    "top10": true
@@ -957,6 +974,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": false,
+   "citations": 273,
    "oa_status": "closed",
    "pct": 98.4,
    "top10": true
@@ -975,6 +993,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 21,
    "oa_status": "green",
    "pct": 82.9
   },
@@ -992,6 +1011,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 27,
    "oa_status": "green",
    "pct": 88.6
   },
@@ -1009,6 +1029,7 @@
    "quartile": "",
    "top_decile": false,
    "oa": false,
+   "citations": 5,
    "oa_status": "closed",
    "pct": 94.8,
    "top10": true
@@ -1027,6 +1048,7 @@
    "quartile": "",
    "top_decile": false,
    "oa": false,
+   "citations": 1,
    "oa_status": "closed",
    "pct": 65.9
   },
@@ -1058,6 +1080,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 49,
    "oa_status": "green",
    "pct": 91.3,
    "top10": true
@@ -1076,6 +1099,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 11,
    "oa_status": "gold",
    "pct": 41.9
   },
@@ -1121,6 +1145,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 31,
    "oa_status": "gold",
    "pct": 84.9
   },
@@ -1138,6 +1163,7 @@
    "quartile": "Q4",
    "top_decile": false,
    "oa": true,
+   "citations": 1,
    "oa_status": "hybrid",
    "pct": 0.0
   },
@@ -1155,6 +1181,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 4,
    "oa_status": "gold"
   },
   {
@@ -1171,6 +1198,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 54,
    "oa_status": "gold",
    "pct": 93.5,
    "top10": true
@@ -1189,6 +1217,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 248,
    "oa_status": "gold",
    "pct": 95.7,
    "top10": true
@@ -1207,6 +1236,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 69,
    "oa_status": "green",
    "pct": 95.2,
    "top10": true
@@ -1225,6 +1255,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 10,
    "oa_status": "gold",
    "pct": 55.5
   },
@@ -1242,6 +1273,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 29,
    "oa_status": "bronze",
    "pct": 84.8
   },
@@ -1259,6 +1291,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 9,
    "oa_status": "green",
    "pct": 59.6
   },
@@ -1276,6 +1309,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 159,
    "oa_status": "gold",
    "pct": 99.1,
    "top10": true,
@@ -1295,6 +1329,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 122,
    "oa_status": "gold",
    "pct": 97.3,
    "top10": true
@@ -1313,6 +1348,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 11,
    "oa_status": "gold",
    "pct": 49.9
   },
@@ -1330,6 +1366,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": false,
+   "citations": 35,
    "oa_status": "closed",
    "pct": 84.7
   },
@@ -1375,6 +1412,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": false,
+   "citations": 4,
    "oa_status": "closed",
    "pct": 45.9
   },
@@ -1392,6 +1430,7 @@
    "quartile": "",
    "top_decile": false,
    "oa": false,
+   "citations": 22,
    "oa_status": "closed",
    "pct": 98.7,
    "top10": true
@@ -1410,6 +1449,7 @@
    "quartile": "",
    "top_decile": false,
    "oa": false,
+   "citations": 3,
    "oa_status": "closed",
    "pct": 55.8
   },
@@ -1483,6 +1523,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": false,
+   "citations": 14,
    "oa_status": "closed",
    "pct": 74.8
   },
@@ -1500,6 +1541,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 56,
    "oa_status": "bronze",
    "pct": 92.3,
    "top10": true
@@ -1518,6 +1560,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 38,
    "oa_status": "diamond",
    "pct": 89.9
   },
@@ -1535,6 +1578,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 30,
    "oa_status": "green",
    "pct": 89.1
   },
@@ -1552,6 +1596,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
+   "citations": 52,
    "oa_status": "green",
    "pct": 91.2,
    "top10": true
@@ -1584,6 +1629,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
+   "citations": 45,
    "oa_status": "bronze",
    "pct": 83.9
   },
@@ -1657,6 +1703,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
+   "citations": 31,
    "oa_status": "green",
    "pct": 86.0
   },
@@ -1688,6 +1735,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": false,
+   "citations": 7,
    "oa_status": "closed",
    "pct": 66.7
   },
@@ -1705,6 +1753,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 21,
    "oa_status": "green",
    "pct": 84.0
   },
@@ -1722,6 +1771,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": false,
+   "citations": 71,
    "oa_status": "closed",
    "pct": 86.0
   },
@@ -1739,6 +1789,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
+   "citations": 44,
    "oa_status": "green",
    "pct": 90.8,
    "top10": true
@@ -1757,6 +1808,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 49,
    "oa_status": "gold",
    "pct": 80.0
   },
@@ -1774,6 +1826,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 34,
    "oa_status": "gold",
    "pct": 81.8
   },
@@ -1791,6 +1844,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 148,
    "oa_status": "bronze",
    "pct": 97.4,
    "top10": true
@@ -1823,6 +1877,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 36,
    "oa_status": "green",
    "pct": 86.4
   },
@@ -1854,6 +1909,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": false,
+   "citations": 19,
    "oa_status": "closed",
    "pct": 76.3
   },
@@ -1885,6 +1941,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 38,
    "oa_status": "bronze",
    "pct": 90.2,
    "top10": true
@@ -1903,6 +1960,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": false,
+   "citations": 37,
    "oa_status": "closed",
    "pct": 87.1
   },
@@ -1934,6 +1992,7 @@
    "quartile": "Q4",
    "top_decile": false,
    "oa": true,
+   "citations": 53,
    "oa_status": "green",
    "pct": 89.0
   },
@@ -1951,6 +2010,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 46,
    "oa_status": "gold",
    "pct": 88.9
   },
@@ -1968,6 +2028,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
+   "citations": 53,
    "oa_status": "green",
    "pct": 92.9,
    "top10": true
@@ -2014,6 +2075,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
+   "citations": 82,
    "oa_status": "green",
    "pct": 90.7,
    "top10": true
@@ -2046,6 +2108,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 41,
    "oa_status": "bronze",
    "pct": 90.6,
    "top10": true
@@ -2106,6 +2169,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
+   "citations": 55,
    "oa_status": "green",
    "pct": 93.0,
    "top10": true
@@ -2124,6 +2188,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": false,
+   "citations": 6,
    "oa_status": "closed",
    "pct": 54.0
   },
@@ -2197,6 +2262,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 96,
    "oa_status": "green",
    "pct": 84.6
   },
@@ -2256,6 +2322,7 @@
    "quartile": "Q3",
    "top_decile": false,
    "oa": true,
+   "citations": 8,
    "oa_status": "bronze",
    "pct": 66.4
   },
@@ -2287,6 +2354,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": false,
+   "citations": 10,
    "oa_status": "closed",
    "pct": 64.9
   },
@@ -2346,6 +2414,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": false,
+   "citations": 78,
    "oa_status": "closed",
    "pct": 87.9
   },
@@ -2363,6 +2432,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": false,
+   "citations": 90,
    "oa_status": "closed",
    "pct": 94.8,
    "top10": true
@@ -2381,6 +2451,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 43,
    "oa_status": "gold",
    "pct": 87.0
   },
@@ -2440,6 +2511,7 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
+   "citations": 49,
    "oa_status": "gold",
    "pct": 91.5,
    "top10": true
@@ -2655,7 +2727,7 @@
    "top_decile": false
   }
  ],
- "portal_checked": "2026-12-04",
+ "portal_checked": "2026-12-05",
  "collaboration": {
   "threshold": 5,
   "total_coauthors": 226,
@@ -4769,7 +4841,6 @@
      "Carlos Gómez Peña",
      "Gonzalo C. Gutiérrez Tobal",
      "Rebeca Martínez Velasco",
-     "Beatriz Pascual Roa",
      "Jesús Poza Crespo"
     ],
     "team_work": [
@@ -4781,6 +4852,7 @@
      "León Morales Quezada",
      "Selene Moreno Calderón",
      "Gernot R. Müller Putz",
+     "Beatriz Pascual Roa",
      "Sergio Pérez Velasco",
      "Diego Pinal Fernández",
      "Víctor Rodríguez González"

@@ -634,9 +634,39 @@
                ? `${pids.filter((p) => p.rating === "Excelente").length} excelentes`
                : ""),
         fila("Como coordinador", n(pids.filter((p) => p.coord).length)),
+        /* Lo mismo que en divulgacion: doce proyectos sueltos para
+           tres plazas se leen mal; cuatro lineas con recorrido, no. */
+        ...((((content.teaching_projects || {}).lines || {}).items) || []).map((L) => {
+          const suyos = pids.filter((x) => x.line === L.key);
+          if (!suyos.length) return null;
+          const cs = suyos.map((x) => x.course).sort();
+          const notas = suyos.filter((x) => x.rating && x.rating !== "Apto").length;
+          return fila((L.es || {}).name || L.key, n(suyos.length),
+                      [cs[0] === cs[cs.length - 1] ? cs[0] : `${cs[0]}–${cs[cs.length - 1]}`,
+                       notas ? `${n(notas)} con calificación destacada` : "",
+                      ].filter(Boolean).join(" · "));
+        }),
+        ((content.degree_design || {}).items || []).length
+          ? fila("Diseño de titulaciones",
+                 n(((content.degree_design || {}).items || []).length),
+                 "memoria de verificación del Grado en Ingeniería Biomédica")
+          : null,
       ], "#teaching",
-        propuesta(3, "por calificación obtenida",
-                  pids.slice(0, 3).map(pid))),
+        propuesta(3, porQue(content, "2.2.2") || "por calificación obtenida",
+          elegidos(content, "2.2.2", [
+            ...((((content.teaching_projects || {}).lines || {}).items) || []).map((L) => {
+              const suyos = pids.filter((x) => x.line === L.key);
+              const cs = suyos.map((x) => x.course).sort();
+              return trozo((L.es || {}).name || L.key,
+                           `${n(suyos.length)} proyectos, `
+                           + (cs[0] === cs[cs.length - 1] ? cs[0]
+                              : `${cs[0]}–${cs[cs.length - 1]}`));
+            }),
+            ((content.degree_design || {}).items || []).length
+              ? trozo("Diseño de la memoria de verificación del Grado en Ingeniería Biomédica",
+                      "el criterio nombra el diseño de nuevas titulaciones")
+              : null,
+          ].filter(Boolean), (x) => x).slice(0, 3))),
 
       apartado("2.2.3", "Formación recibida para la mejora docente",
                "0–15 puntos · máximo 3 contribuciones", [

@@ -931,6 +931,21 @@ Investigadores, y futuros investigadores en el Día de la Cooperación Europea. 
 financiación, medios de difusión y tipo de público, que es lo que el criterio pide leer
 junto.
 
+## Agrupar por líneas
+
+El cupo obliga a elegir y elegir de uno en uno se hace mal: doce proyectos de innovación
+para tres plazas, dieciséis actividades de divulgación para dos. La salida no es
+descartar once, es **agrupar por línea de trabajo**, porque es lo que el criterio
+pregunta de verdad —«la relevancia de los resultados obtenidos y su difusión», «la
+duración, la financiación, los medios de difusión y el tipo de público»— y eso solo se
+ve en el recorrido.
+
+En `content.json` cada item lleva su `line`, y cada bloque tiene una lista `lines` con
+el nombre de la línea y lo que la justifica. La página las cuenta y las pinta solas, con
+su rango de años y sus calificaciones. Hoy hay cuatro líneas de innovación docente
+—ATENEA, tutorización de TFG y TFM, el ámbito clínico y el aprendizaje inverso— y tres
+de divulgación —migraña, medios y museos—.
+
 ## Elegir a mano
 
 La propuesta automática ordena por un criterio objetivo, y a veces el criterio

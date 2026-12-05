@@ -2072,7 +2072,8 @@
      "Clara García Vicente",
      "Fernando Vaquerizo Villar"
     ],
-    "rating": "Excelente"
+    "rating": "Excelente",
+    "line": "atenea"
    },
    {
     "course": "2025/26",
@@ -2082,14 +2083,16 @@
     "ips": [
      "Javier Gómez Pilar",
      "Clara García Vicente"
-    ]
+    ],
+    "line": "atenea"
    },
    {
     "course": "2025/26",
     "call": "PID",
     "rating": "Destacado",
     "es": "Jugando con el dolor 2.0: validación e implantación definitiva en el aula",
-    "en": "Playing with pain 2.0: validation and full classroom rollout"
+    "en": "Playing with pain 2.0: validation and full classroom rollout",
+    "line": "clinica"
    },
    {
     "course": "2025/26",
@@ -2097,7 +2100,8 @@
     "ref": "PID 103",
     "coord": "Esther Gómez Sánchez",
     "es": "Conociendo la máquina de anestesia",
-    "en": "Getting to know the anaesthesia machine"
+    "en": "Getting to know the anaesthesia machine",
+    "line": "clinica"
    },
    {
     "course": "2024/25",
@@ -2111,7 +2115,8 @@
     "score": 90,
     "uvadoc": [
      "10324/76345"
-    ]
+    ],
+    "line": "atenea"
    },
    {
     "course": "2024/25",
@@ -2119,7 +2124,8 @@
     "ref": "PID 217",
     "coord": "Laura Romero Castillo",
     "es": "Jugando con el dolor: innovación docente en farmacología anestésica",
-    "en": "Playing with pain: teaching innovation in anaesthetic pharmacology"
+    "en": "Playing with pain: teaching innovation in anaesthetic pharmacology",
+    "line": "clinica"
    },
    {
     "course": "2023/24",
@@ -2130,7 +2136,8 @@
      "Javier Gómez Pilar",
      "Clara García Vicente"
     ],
-    "rating": "Destacado"
+    "rating": "Destacado",
+    "line": "atenea"
    },
    {
     "course": "2020/21",
@@ -2139,7 +2146,8 @@
     "en": "The Orienta programme in the Biomedical Engineering degree in COVID-19 times",
     "rating": "Destacado",
     "team": 14,
-    "budget": 400
+    "budget": 400,
+    "line": "atenea"
    },
    {
     "course": "2019/20",
@@ -2148,7 +2156,8 @@
     "en": "The Orienta programme in the Biomedical Engineering degree",
     "rating": "Excelente",
     "team": 15,
-    "budget": 500
+    "budget": 500,
+    "line": "atenea"
    },
    {
     "course": "2019/20",
@@ -2157,14 +2166,16 @@
     "en": "Cooperative virtual environments and specific training activities to improve the supervision of final-year and master’s projects",
     "rating": "Apto",
     "team": 9,
-    "budget": 170
+    "budget": 170,
+    "line": "tfg"
    },
    {
     "course": "2018/19",
     "call": "PID",
     "es": "Nuevas propuestas en la tutorización de Trabajos Fin de Grado y Trabajos Fin de Máster con el apoyo de entornos virtuales de aprendizaje colaborativo",
     "en": "New approaches to supervising final-year and master’s projects with collaborative virtual learning environments",
-    "rating": "Excelente"
+    "rating": "Excelente",
+    "line": "tfg"
    },
    {
     "course": "2018/19",
@@ -2175,9 +2186,59 @@
     "uvadoc": [
      "10324/37167",
      "10324/37168"
-    ]
+    ],
+    "line": "aula"
    }
-  ]
+  ],
+  "lines": {
+   "_readme": "El 2.2.2 admite tres contribuciones y hay doce proyectos mas el diseño de una titulacion. Agrupados por linea, cada contribucion tiene recorrido, resultados y evidencia, que es lo que el criterio pide: \"la relevancia de los resultados obtenidos y su difusion\".",
+   "items": [
+    {
+     "key": "atenea",
+     "es": {
+      "name": "ATENEA: orientación, mentoría y profesionalización en el Grado en Ingeniería Biomédica",
+      "what": "Seis proyectos encadenados desde el curso 2019/20 hasta el 2026/27, que llevan un programa de tutoría de pares desde un piloto llamado Orienta hasta un modelo institucional con tres ramas, codirección y 29 estudiantes mentorizados, 27 mentores y 18 tutores. Dos están valorados como Excelente y dos como Destacado por la propia Universidad, la memoria de 2024/25 está depositada en acceso abierto en UVaDOC con mi nombre el primero, y el programa recibió en 2025 el Premio a la Innovación en Mentoría de la Universidad de Valladolid. Es una línea con continuidad, resultados medibles y reconocimiento externo, no seis proyectos sueltos sobre el mismo asunto."
+     },
+     "en": {
+      "name": "ATENEA: guidance, mentoring and professional development in the Biomedical Engineering degree",
+      "what": "Six linked projects from 2019/20 to 2026/27."
+     }
+    },
+    {
+     "key": "tfg",
+     "es": {
+      "name": "Tutorización de Trabajos Fin de Grado y Fin de Máster con entornos virtuales colaborativos",
+      "what": "Dos proyectos consecutivos, 2018/19 y 2019/20, el primero valorado como Excelente. Su interés no está en los proyectos sino en lo que dejaron: dos jornadas formativas para estudiantes que coordiné, con libro de actas e ISBN —978-84-09-10918-0 la primera, depositada en UVaDOC, y 978-84-09-26160-4 la segunda—, y una plataforma web, Thesis Manager, que hoy gestiona la supervisión de todos los trabajos del grupo y está publicada con licencia MIT y DOI. Un proyecto de innovación que acaba en publicación con ISBN y en software en uso es exactamente lo que el criterio llama resultados y difusión."
+     },
+     "en": {
+      "name": "Supervision of final-year and master’s projects through collaborative virtual environments",
+      "what": "Two consecutive projects that produced two ISBN proceedings and a web platform."
+     }
+    },
+    {
+     "key": "clinica",
+     "es": {
+      "name": "Innovación docente en el ámbito clínico: farmacología anestésica y gamificación",
+      "what": "Tres proyectos entre 2024/25 y 2025/26 con los servicios de Anestesiología del Hospital Clínico Universitario, uno de ellos valorado como Destacado. Son docencia compartida entre ingeniería y medicina, en titulaciones y departamentos distintos de los propios, que es la clase de contribución que acredita capacidad de trabajo interdisciplinar."
+     },
+     "en": {
+      "name": "Teaching innovation in the clinical setting: anaesthetic pharmacology and gamification",
+      "what": "Three projects with the Anaesthesiology service of the university hospital."
+     }
+    },
+    {
+     "key": "aula",
+     "es": {
+      "name": "Aprendizaje inverso en Tratamiento de Señales Biomédicas",
+      "what": "Un proyecto, valorado como Destacado, con sus dos anexos de materiales depositados en UVaDOC. Es el único de aula en sentido estricto."
+     },
+     "en": {
+      "name": "Flipped classroom in Biomedical Signal Processing",
+      "what": "One project rated Destacado, with its materials deposited in UVaDOC."
+     }
+    }
+   ]
+  }
  },
  "contact_card": {
   "_readme": "La tarjeta de contacto. De aqui salen tarjeta.vcf (scripts/vcf.py) y el correo que se ve en Contacto. El QR (scripts/qr.py) lleva solo la direccion de tarjeta.vcf, asi que no hay que rehacerlo al cambiar estos datos; el .vcf si: relanza scripts/vcf.py si cambia el cargo, el departamento o el correo.",
@@ -3102,8 +3163,8 @@
   "1.2.3": {
    "skip": [],
    "pick": [
-    "migrana",
-    "medios"
+    "migraña",
+    "medios de comunicación"
    ],
    "why": "Caben dos y hay dos líneas con recorrido propio, que es lo que el criterio valora cuando habla de «la duración, la financiación, los medios de difusión y el tipo de público»: una actividad suelta no acredita impacto, una línea de ocho años sí. Queda fuera una tercera línea, la de museos y ferias de ciencia —Museo de la Ciencia de Valladolid en 2016 y 2019, Semana de la Ciencia en 2021—, que es buena divulgación pero no tiene ni cifras ni piezas publicadas con las que acreditarla."
   },
@@ -3113,6 +3174,15 @@
     "revisión"
    ],
    "why": "Cuatro candidatos para tres plazas: revisión y edición, premios, sociedades y las dos ayudas concedidas sin disfrutar. La revisión va primero porque es la de volumen acreditable."
+  },
+  "2.2.2": {
+   "skip": [],
+   "pick": [
+    "ATENEA",
+    "Tutorización de Trabajos",
+    "memoria de verificación"
+   ],
+   "why": "Caben tres y hay cinco candidatas, de modo que la decisión es qué dejar fuera. Entran ATENEA, que son seis proyectos encadenados en ocho años con dos Excelente, dos Destacado, memoria depositada y un premio de la Universidad; la línea de tutorización de TFG y TFM, que acabó en dos libros de actas con ISBN y en una plataforma con DOI que sigue en uso; y el diseño de la memoria de verificación del Grado en Ingeniería Biomédica, porque el criterio nombra expresamente el «diseño de nuevas titulaciones» y porque diseñar un grado entero no se compara con un proyecto de aula. Quedan fuera la línea clínica con Anestesiología, que es la primera suplente si la memoria de verificación no se puede documentar bien, y el aprendizaje inverso, que es un solo proyecto."
   }
  },
  "degree_design": {

@@ -51,6 +51,62 @@
       <dd><b>${esc(cuanto)}</b>${nota ? ` <span>${esc(nota)}</span>` : ""}</dd>
     </div>`;
 
+  /* El requisito de movilidad: nueve meses acumulados fuera de la
+     universidad donde se defendio la tesis, en universidades o centros
+     de investigacion, haciendo docencia, investigacion o
+     transferencia. No puntua —se cumple o no se cumple—, y si no se
+     cumple la solicitud se inadmite sin mirar un solo merito, asi que
+     va el primero y dice en voz alta lo que falta.
+
+     Queda expresamente fuera la mera participacion en proyectos
+     conjuntos; los congresos tampoco suelen admitirse. */
+  const MESES_EXIGIDOS = 9;
+
+  function mesesEntre(a, b) {
+    const d1 = new Date(a), d2 = new Date(b);
+    if (isNaN(d1) || isNaN(d2)) return 0;
+    return (d2 - d1) / (1000 * 60 * 60 * 24 * 30.44);
+  }
+
+  function movilidad(content) {
+    const estancias = ((content.stays || {}).items || []);
+    const meses = estancias.reduce(
+      (t, e) => t + mesesEntre(e.start, e.end), 0);
+    const redondo = Math.round(meses * 10) / 10;
+    const falta = Math.max(0, MESES_EXIGIDOS - meses);
+    const cumple = falta <= 0;
+
+    const filas = estancias.map((e) => fila(
+      e.centre,
+      `${Math.round(mesesEntre(e.start, e.end) * 10) / 10} meses`,
+      `${fecha(e.start)} a ${fecha(e.end)} · ${e.city}`));
+
+    filas.push(fila("Acumulado acreditable", `${redondo} meses`,
+                    `de los ${MESES_EXIGIDOS} exigidos`));
+
+    const aviso = cumple
+      ? `<p class="ev-ok">Cumple el requisito: ${redondo} meses acumulados.</p>`
+      : `<p class="ev-falta"><b>Faltan ${Math.round(falta * 10) / 10} meses.</b>
+         Sin los nueve, la solicitud se inadmite y la comisión no llega a
+         evaluar los méritos. Computa toda actividad de docencia,
+         investigación o transferencia que implique salir de la Universidad
+         de Valladolid y se desarrolle en una universidad o centro de
+         investigación, antes o después de la tesis, y puede sumarse en
+         periodos sueltos. Queda fuera la mera participación en proyectos
+         conjuntos. Hay además supuestos de exención y de dispensa por
+         discapacidad, enfermedad, conciliación o cuidados, según la
+         resolución de ANECA de 28 de febrero de 2024.</p>`;
+
+    return `
+      <section class="ap${cumple ? "" : " ap-aviso"}">
+        <h3><span class="ap-num">—</span> Nueve meses fuera de la universidad
+          de la tesis <span class="ap-pts">requisito, no puntúa</span></h3>
+        <dl class="ap-list">${filas.join("")}</dl>
+        ${aviso}
+        <p class="ap-link"><a href="index.html#projects">ver en la web</a></p>
+      </section>`;
+  }
+
   function pinta(content, profile) {
     const m = profile.metrics || {};
     const q = m.quartiles || {};
@@ -205,6 +261,7 @@
       ], "#teaching"),
     ];
 
+    $("#b0").innerHTML = movilidad(content);
     $("#b1").innerHTML = bloque1.join("");
     $("#b2").innerHTML = bloque2.join("");
     const sello = $("#sello");

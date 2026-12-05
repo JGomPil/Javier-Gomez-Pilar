@@ -807,6 +807,21 @@ celo excesivo.
 Si alguna vez ves un PDF o un Word en `git status`, para y revísalo.
 
 
+## El requisito de movilidad
+
+`evidencias.html` abre con él y no con el bloque 1, porque no es un apartado
+que puntúe: el manual de instrucciones de las comisiones (V2026.1.2, de 10 de
+julio de 2026) exige **nueve meses acumulados** de docencia, investigación o
+transferencia fuera de la universidad donde se defendió la tesis, y sin ellos
+la solicitud se inadmite sin que nadie mire los méritos. La página suma las
+estancias de `stays`, compara con los nueve y dice cuántos faltan. Hoy faltan
+cinco: solo está documentada la de Ottawa, de agosto a diciembre de 2017.
+
+Computa cualquier actividad en una universidad o centro de investigación, antes
+o después de la tesis, y puede sumarse en periodos sueltos. Queda fuera la mera
+participación en proyectos conjuntos. Si aparecen más estancias, basta con
+añadirlas a `stays` y la cuenta se rehace sola.
+
 ## Que la encuentren
 
 Buscar «Javier Gómez Pilar» en Google devolvía los portales

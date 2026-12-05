@@ -2508,3 +2508,16 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
   color: var(--accent);
   font-weight: 600;
 }
+
+/* El aviso de movilidad: no es un apartado mas, es el que puede dejar
+   la solicitud fuera sin que nadie mire los meritos. */
+.ap-aviso { border-left: 3px solid var(--warn, #c2410c); padding-left: 1rem; }
+.ev-falta {
+  margin: .8rem 0 0;
+  padding: .75rem .9rem;
+  background: color-mix(in srgb, var(--warn, #c2410c) 8%, transparent);
+  border-radius: 6px;
+  font-size: .92rem;
+  line-height: 1.5;
+}
+.ev-ok { margin: .8rem 0 0; font-size: .92rem; color: var(--ok, #15803d); }

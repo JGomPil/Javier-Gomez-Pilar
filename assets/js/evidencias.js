@@ -159,12 +159,13 @@
     ok: ["listo", "ap-si"],
     parcial: ["a medias", "ap-med"],
     falta: ["falta", "ap-no"],
+    no_aplica: ["no hace falta", "ap-na"],
   };
 
   function papeles(content) {
     const items = ((content.paperwork || {}).items || []);
     if (!items.length) return "";
-    const orden = { falta: 0, parcial: 1, ok: 2 };
+    const orden = { falta: 0, parcial: 1, ok: 2, no_aplica: 3 };
     const lista = items.slice()
       .sort((a, b) => (orden[a.status] ?? 9) - (orden[b.status] ?? 9));
     const filas = lista.map((x) => {
@@ -177,11 +178,13 @@
             ${x.note ? ` <span>${esc(x.note)}</span>` : ""}</dd>
         </div>`;
     }).join("");
-    const faltan = items.filter((x) => x.status !== "ok").length;
+    const faltan = items.filter((x) => x.status === "falta"
+      || x.status === "parcial").length;
+    const cuentan = items.filter((x) => x.status !== "no_aplica").length;
     return `
       <section class="ap">
         <h3><span class="ap-num">—</span> Documentos de la solicitud
-          <span class="ap-pts">${faltan} de ${items.length} por preparar</span></h3>
+          <span class="ap-pts">${faltan} de ${cuentan} por preparar</span></h3>
         <dl class="ap-list">${filas}</dl>
       </section>`;
   }
@@ -406,10 +409,12 @@
               `${x.es ? String(x.es.title || x.es || "").split(":")[0] : ""}` || x.company,
               [x.company, x.amount ? `${nf.format(x.amount)} €` : null,
                x.role === "ip" ? "IP" : null].filter(Boolean).join(" · "))),
+            ...((content.tools || {}).items || []).map((x) => trozo(
+              (x.es || {}).name || "",
+              `software propio en uso${x.since ? ` desde ${x.since}` : ""}`)),
             ...(content.ip || []).map((x) => trozo(
               String(x.es || "").split("—")[0].trim(),
-              String(x.es || "").includes("(") ? "registro de propiedad intelectual"
-                : "software propio en uso")),
+              "registro de propiedad intelectual")),
           ], (x) => x).slice(0, 3))),
 
       apartado("1.2.3", "Divulgación científica",

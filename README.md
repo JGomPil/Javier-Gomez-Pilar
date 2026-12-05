@@ -893,6 +893,30 @@ una lista aparte: no hay dos sitios que mantener de acuerdo.
 
 ## Los papeles
 
+Lo que hay que presentar no se deduce del baremo: sale del recibo de presentación de
+un compañero del mismo departamento que se acreditó a PTU en julio de 2026 **con dos
+sexenios de investigación y ningún quinquenio docente**, en la misma situación. Lo que
+él no presentó, no hace falta.
+
+Presentó nueve cosas: la solicitud telemática, el CVA, la declaración de veracidad
+firmada, el autoinforme del Anexo III, el certificado de docencia en titulaciones
+oficiales, tres hojas de servicios, la documentación de sus estancias, el anexo de su
+contrato postdoctoral con la vida laboral y el certificado R3 de investigador
+establecido. **Ni un certificado de proyecto, ni una evidencia de depósito, ni una
+declaración CRediT aparte.**
+
+Porque la narrativa no es un documento que se adjunte: es el texto que se pega en los
+campos del formulario, que traen su límite de caracteres —5.000 el resumen libre,
+1.500 los otros méritos de investigación—. Y CRediT y el depósito en repositorio solo
+obligan cuando se aportan publicaciones: con dos sexenios el apartado 1.2.1 está al
+máximo y no se aporta ninguna.
+
+`content.json` guarda la lista en `paperwork`, con el apartado al que sirve cada
+documento y si está listo, a medias, falta o no hace falta; `evidencias.html` la ordena
+poniendo delante lo que falta.
+
+## Los bloques que no van
+
 Para PTU no hay bloque 3 —el liderazgo solo se evalúa para cátedra— ni bloque 4,
 que es de las áreas clínicas. Quedan investigación, docencia y el requisito de
 movilidad. Lo que sí hay, y no es un certificado que pedir a nadie, son dos

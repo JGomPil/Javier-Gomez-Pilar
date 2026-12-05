@@ -2577,3 +2577,17 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
   .ix-l a { flex-wrap: wrap; }
   .ix-l em { margin-left: 0; }
 }
+
+/* Herramientas propias: infraestructura, no simuladores de aula. */
+.tool { margin-top: 1.6rem; padding-top: 1.3rem; border-top: 1px solid var(--line); }
+.tool h3 { margin: 0 0 .4rem; font-size: 1.02rem; }
+.tool p { margin: 0 0 .4rem; }
+.tool-tech { color: var(--muted); font-size: .9rem; }
+
+/* Diseño de titulaciones. */
+.dd-list { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: .9rem; }
+.dd-list li { display: grid; gap: .15rem; }
+.dd-list b { font-size: .98rem; }
+.dd-list span { color: var(--accent); font-size: .88rem; }
+.dd-list em { font-style: normal; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.ap-na { background: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--muted); }

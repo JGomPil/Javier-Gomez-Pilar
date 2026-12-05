@@ -1641,6 +1641,8 @@
         [1, `${t("rec.patent").toLowerCase()} (${x.number})`]));
       if (soft.length) resumen.push([soft.length,
         t("rec.ip.soft").toLowerCase()]);
+      const tools = hay(sel, "ip") ? ((ctx.content.tools || {}).items || []) : [];
+      tools.forEach((x) => resumen.push([1, (x.es || x.en || {}).name || ""]));
       bloques.push(cvLinea(resumen));
     }
 

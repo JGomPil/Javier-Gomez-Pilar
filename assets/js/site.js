@@ -1881,6 +1881,46 @@
     }).join("");
   }
 
+  /* Las herramientas no son simuladores de aula: son la
+     infraestructura con la que el grupo lleva los trabajos de sus
+     estudiantes. Van debajo, con su pie tecnico, porque lo que
+     sostiene a treinta personas se cuenta de otra manera. */
+  function renderTools() {
+    const host = $("#tools-list");
+    if (!host) return;
+    const items = (state.content.tools || {}).items || [];
+    if (!items.length) { host.innerHTML = ""; return; }
+    host.innerHTML = items.map((h) => {
+      const L = h[state.lang] || {};
+      return `
+        <section class="tool">
+          <h3><a href="${esc(h.url)}" rel="noopener">${esc(L.name)}</a></h3>
+          <p>${esc(L.what)}</p>
+          <p class="tool-tech">${esc(L.tech)}
+            ${h.repo ? ` · <a href="${esc(h.repo)}" rel="noopener">${esc(t("tool.code"))}</a>` : ""}
+          </p>
+        </section>`;
+    }).join("");
+  }
+
+  /* La memoria de verificacion de un titulo no es un proyecto de
+     innovacion, pero el baremo la mete en el mismo apartado: diseñar
+     una titulacion es innovacion docente. */
+  function renderDegreeDesign() {
+    const host = $("#degree-design");
+    if (!host) return;
+    const items = (state.content.degree_design || {}).items || [];
+    if (!items.length) { host.innerHTML = ""; return; }
+    host.innerHTML = `<ul class="dd-list">` + items.map((d) => {
+      const L = d[state.lang] || {};
+      return `<li>
+        <b>${esc(L.title)}</b>
+        <span>${esc(L.role)}${d.centre ? ` · ${esc(d.centre)}` : ""}${d.year ? ` · ${esc(d.year)}` : ""}</span>
+        <em>${esc(L.what)}</em>
+      </li>`;
+    }).join("") + `</ul>`;
+  }
+
   /* ── divulgacion ─────────────────────────────────────────── */
   function renderOutreach() {
     const host = $("#outreach-list");
@@ -1921,6 +1961,8 @@
     renderRecognition();
     renderStays();
     renderSimulab();
+    renderTools();
+    renderDegreeDesign();
     renderOutreach();
   }
 

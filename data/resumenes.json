@@ -141,6 +141,104 @@
   "10.1016/j.neucom.2015.02.005": {
    "es": "Algoritmo de clasificación semisupervisado para interfaces cerebro-ordenador que mejora el modelo con los datos sin etiquetar que se recogen en línea, y etapa de procesado previa que reduce de forma adaptativa las pequeñas diferencias entre las características de la sesión de entrenamiento y las de la sesión de uso. El clasificador es una versión optimizada del análisis discriminante de núcleo, el análisis discriminante de núcleo por regresión espectral, elegida por su bajo coste computacional. Se comparan cuatro variantes, con y sin etapa adaptativa, sobre las cuatro tareas de imaginación motora del conjunto 2a de la BCI Competition IV: el aprendizaje semisupervisado mejora la adaptación a la no estacionariedad y reducirla antes de clasificar la mejora todavía más.",
    "en": "Semi-supervised classification algorithm for brain-computer interfaces that improves the model with unlabelled data collected online, together with a preceding processing stage that adaptively reduces the small differences between features from the training session and from the evaluation session. The classifier is an optimised version of kernel discriminant analysis, spectral regression kernel discriminant analysis, chosen for its low computational cost. Four variants, with and without the adaptive stage, are compared on the four motor imagery tasks of BCI Competition IV dataset 2a: semi-supervised learning improves adaptation to non-stationarity, and reducing it before classification improves performance further."
+  },
+  "10.1186/s40635-026-00962-w": {
+   "src": "titulo",
+   "es": "Comunicación sobre el uso de algoritmos de aprendizaje automático para predecir de forma automática el nivel de sedación y de analgesia en pacientes ingresados en cuidados intensivos, donde esa valoración se hace hoy con escalas clínicas que dependen del observador y de la capacidad de respuesta del paciente.",
+   "en": "Conference communication on the use of machine learning algorithms to automatically predict the level of sedation and analgesia in intensive care patients, an assessment currently made with clinical scales that depend on the observer and on the patient's ability to respond."
+  },
+  "10.1007/978-3-032-37739-5": {
+   "src": "titulo",
+   "es": "Fenotipado multimodal de la apnea del sueño que integra la saturación de oxígeno y la variabilidad de la frecuencia cardiaca en una misma red de correlación entre sujetos, de modo que los grupos de pacientes se definen a partir de dos señales complementarias en lugar de una sola.",
+   "en": "Multimodal phenotyping of sleep apnoea integrating oxygen saturation and heart rate variability into a single subject-based correlation network, so that patient groups are defined from two complementary signals rather than from one alone."
+  },
+  "Identifying Clinically Relevant OSA Phen": {
+   "src": "titulo",
+   "es": "Identificación de fenotipos de apnea obstructiva del sueño clínicamente relevantes a partir de la variabilidad de la frecuencia cardiaca, aplicando un análisis de redes de correlación ponderadas entre sujetos para agrupar pacientes con una fisiopatología parecida.",
+   "en": "Identification of clinically relevant obstructive sleep apnoea phenotypes from heart rate variability, applying a subject-based weighted correlation network analysis to group patients with similar pathophysiology."
+  },
+  "10.1016/j.opresp.2026.100543": {
+   "src": "titulo",
+   "es": "Presentación de la trayectoria y las capacidades del Grupo de Ingeniería Biomédica de la Universidad de Valladolid en investigación sobre enfermedad respiratoria, en las jornadas de personal investigador joven del CIBERES y el CIBER-BBN.",
+   "en": "Presentation of the track record and capabilities of the Biomedical Engineering Group at the University of Valladolid in respiratory disease research, at the CIBERES and CIBER-BBN young researchers' meeting."
+  },
+  "Phenotypic Characterization of Sleep Apn": {
+   "src": "titulo",
+   "es": "Caracterización fenotípica de la apnea del sueño mediante grupos obtenidos de redes de correlación ponderadas entre sujetos construidas sobre la señal de saturación de oxígeno, como alternativa a clasificar a los pacientes solo por el índice de apnea-hipopnea.",
+   "en": "Phenotypic characterisation of sleep apnoea through clusters derived from subject-based weighted correlation networks built on the oxygen saturation signal, as an alternative to classifying patients by the apnoea-hypopnoea index alone."
+  },
+  "El modelo de Georg Northoff. La Teoría T": {
+   "src": "titulo",
+   "es": "Capítulo de libro dedicado a la teoría temporoespacial de la conciencia de Georg Northoff, que explica la experiencia consciente a partir de cómo la actividad espontánea del cerebro organiza el tiempo y el espacio, y no a partir de un contenido o una región concretos. El capítulo expone el modelo y lo sitúa frente a las demás propuestas del campo.",
+   "en": "Book chapter on Georg Northoff's spatiotemporal theory of consciousness, which explains conscious experience from the way the brain's spontaneous activity organises time and space rather than from any particular content or region. The chapter sets out the model and places it against the other proposals in the field."
+  },
+  "10.1016/s2667-0496(24)00043-7": {
+   "src": "titulo",
+   "es": "Comunicación a la reunión anual de la Sociedad Española de Neurología sobre un modelo de aprendizaje automático que predice la respuesta al tratamiento con onabotulinumtoxina en migraña crónica a partir de medidas de algometría, es decir, de umbrales de dolor a la presión.",
+   "en": "Communication to the annual meeting of the Spanish Society of Neurology on a machine learning model that predicts the response to onabotulinumtoxinA treatment in chronic migraine from algometry measurements, that is, from pressure pain thresholds."
+  },
+  "Programa de orientación, mentorización y": {
+   "src": "titulo",
+   "es": "Comunicación sobre el programa de orientación, mentorización y profesionalización del Grado en Ingeniería Biomédica de la Universidad de Valladolid, que acompaña al estudiante desde el primer curso hasta la salida profesional articulando la mentorización entre iguales, la tutoría académica y el contacto con el entorno laboral.",
+   "en": "Communication on the guidance, mentoring and professional development programme of the Biomedical Engineering degree at the University of Valladolid, which accompanies students from their first year to their professional exit by combining peer mentoring, academic tutoring and contact with the working environment."
+  },
+  "10.1183/13993003.congress-2024.pa1359": {
+   "src": "titulo",
+   "es": "Comunicación al congreso de la European Respiratory Society sobre un método automático para definir fenotipos clínicamente relevantes de apnea del sueño infantil a partir de la información disponible antes del tratamiento.",
+   "en": "Communication to the European Respiratory Society congress on an automated method to define clinically relevant paediatric sleep apnoea phenotypes from the information available before treatment."
+  },
+  "An explainable XGBoost model to predict ": {
+   "src": "titulo",
+   "es": "Modelo XGBoost explicable que predice la resolución de la apnea del sueño infantil tras el tratamiento usando como entrada la nueva información fenotípica, con el objetivo de que la predicción pueda justificarse variable a variable ante el clínico.",
+   "en": "Explainable XGBoost model predicting the resolution of paediatric sleep apnoea after treatment using the new phenotypic information as input, with the aim that the prediction can be justified variable by variable to the clinician."
+  },
+  "Automatic Prediction of Pediatric Postop": {
+   "src": "titulo",
+   "es": "Predicción automática de la alteración conductual postoperatoria en niños a partir de la actividad neuronal registrada durante la anestesia, de modo que el riesgo pueda estimarse en quirófano y no solo observando al paciente después.",
+   "en": "Automatic prediction of postoperative behavioural disturbance in children from the neuronal activity recorded during anaesthesia, so that the risk can be estimated in the operating theatre rather than only by observing the patient afterwards."
+  },
+  "10.1186/s10194-024-01793-4": {
+   "src": "titulo",
+   "es": "Comunicación al congreso europeo de cefaleas sobre la relación entre el número de crisis de migraña al mes y las propiedades de la red funcional cerebral en reposo, buscando un correlato graduado de la frecuencia de las crisis y no solo una diferencia entre enfermos y sanos.",
+   "en": "Communication to the European Headache Congress on the relationship between the number of migraine attacks per month and the properties of the resting-state brain functional network, in search of a graded correlate of attack frequency rather than only a difference between patients and healthy participants."
+  },
+  "Predicción de complicaciones postoperato": {
+   "src": "titulo",
+   "es": "Predicción de complicaciones postoperatorias en pacientes pediátricos sometidos a anestesia mediante modelos de aprendizaje automático aplicados a la actividad neuronal registrada durante la intervención.",
+   "en": "Prediction of postoperative complications in paediatric patients undergoing anaesthesia using machine learning models applied to the neuronal activity recorded during the procedure."
+  },
+  "Characterization of the spectral content": {
+   "src": "titulo",
+   "es": "Caracterización del contenido espectral de la actividad electroencefalográfica en reposo en mujeres con migraña crónica, analizada banda por banda para describir el perfil neurofisiológico interictal de este subgrupo de pacientes.",
+   "en": "Characterisation of the spectral content of resting-state electroencephalographic activity in women with chronic migraine, analysed band by band in order to describe the interictal neurophysiological profile of this subgroup of patients."
+  },
+  "10.1109/embc58623.2025.11254523": {
+   "es": "Diagnóstico simplificado de la apnea obstructiva del sueño infantil a partir de la señal de saturación de oxígeno de la oximetría nocturna, como alternativa a la polisomnografía, cuya complejidad y coste dejan sin diagnosticar a muchos niños. Se analizaron mil seiscientos nueve registros del ensayo Childhood Adenotonsillectomy Trial con una red híbrida que combina capas convolucionales y un transformador, y la decisión del modelo se hizo interpretable con el método de mapas de activación ponderados por gradiente. En cuatro clases de gravedad alcanza un kappa de Cohen de 0,529 y una exactitud del 68,56 % en el conjunto de prueba.",
+   "en": "Simplified diagnosis of paediatric obstructive sleep apnoea from the oxygen saturation signal of nocturnal oximetry, as an alternative to polysomnography, whose complexity and cost leave many children undiagnosed. One thousand six hundred and nine recordings from the Childhood Adenotonsillectomy Trial were analysed with a hybrid network combining convolutional layers and a transformer, and the model's decision was made interpretable with gradient-weighted class activation mapping. Across four severity classes it reaches a Cohen's kappa of 0.529 and an accuracy of 68.56% on the test set."
+  },
+  "10.1109/embc48229.2022.9871469": {
+   "es": "Estudio de si las oscilaciones lentas del sueño se modifican de forma significativa en la apnea obstructiva infantil y de si esos cambios reflejan déficits cognitivos. Se registró el electroencefalograma de sueño completo de doscientos noventa y cuatro niños de 5 a 9 años con ocho canales, repartidos en tres grados de gravedad, y se caracterizó la oscilación lenta por el máximo espectral en la banda de 0,1 a 2 Hz, la frecuencia en que ese máximo se sitúa y la entropía espectral de la misma banda. Las correlaciones con seis variables clínicas y seis puntuaciones cognitivas apuntan al máximo espectral como posible biomarcador de la apnea moderada o grave.",
+   "en": "Study of whether the slow oscillations of sleep are significantly modified in paediatric obstructive sleep apnoea and of whether those changes reflect cognitive deficits. The overnight electroencephalogram of two hundred and ninety-four children aged 5 to 9 was recorded with eight channels and split into three severity groups, and the slow oscillation was characterised by the spectral maximum in the 0.1 to 2 Hz band, the frequency at which that maximum sits and the spectral entropy of the same band. Correlations with six clinical variables and six cognitive scores point to the spectral maximum as a candidate biomarker of moderate to severe apnoea."
+  },
+  "10.1007/978-3-031-06413-5_8": {
+   "es": "Capítulo de libro que revisa los métodos clásicos de aprendizaje automático aplicados al diagnóstico automático de la apnea obstructiva del sueño, una línea que nace de los inconvenientes de la polisomnografía nocturna. Recoge los enfoques publicados, las señales con las que se construyen los modelos, las bases de datos grandes y de acceso libre que sirven para entrenarlos y las formas adecuadas de medir su rendimiento, con resultados de estudios seleccionados como ejemplo. La conclusión es que estos métodos siguen siendo útiles para simplificar el diagnóstico y, además, como referencia frente a la que comparar técnicas más recientes como el aprendizaje profundo.",
+   "en": "Book chapter reviewing conventional machine learning methods applied to the automatic diagnosis of obstructive sleep apnoea, a line of work that stems from the drawbacks of overnight polysomnography. It gathers the published approaches, the signals used to build the models, the large and freely available databases that serve to train them and the appropriate ways of measuring their performance, with results from selected studies as examples. The conclusion is that these methods remain useful both to simplify diagnosis and as a benchmark against which to compare more recent techniques such as deep learning."
+  },
+  "10.1007/978-3-031-06413-5_2": {
+   "es": "Capítulo de libro sobre la relación entre el sueño y la cognición, en particular la consolidación de la memoria. Tradicionalmente esa relación se atribuía a la macroarquitectura del sueño —los ciclos o la duración de fases como el REM—, y más recientemente a ondas concretas como los husos y las oscilaciones lentas. El capítulo expone los procesos fisiológicos que el sueño induce, con el foco en la electrofisiología cerebral, revisa la literatura clásica y reciente con ejemplos clínicos, y propone que los próximos trabajos atiendan no solo a cada onda por separado, sino a la relación entre sus características como posibles biomarcadores.",
+   "en": "Book chapter on the relationship between sleep and cognition, memory consolidation in particular. That relationship was traditionally attributed to sleep macroarchitecture -cycles or the duration of stages such as REM- and more recently to specific waves such as spindles and slow oscillations. The chapter sets out the physiological processes induced by sleep, with the focus on brain electrophysiology, reviews the classical and recent literature with clinical examples, and proposes that future work attend not only to individual waves but to the relationship between their characteristics as candidate biomarkers."
+  },
+  "10.1038/s41598-021-81704-8": {
+   "es": "Estudio de la protección frente al cáncer de mama que confiere un primer embarazo a término a edad temprana, atendiendo no a la expresión de cada gen por separado sino a la interacción entre genes. La hipótesis es que genes con igual nivel de expresión pueden comportarse de forma distinta según con quién interactúen, de modo que los cambios a nivel de grupo de genes añadirían una dimensión más a la remodelación de la cromatina inducida por el embarazo. Para comprobarlo se combinan teoría de la información y de grafos, análisis diferencial de redes de coexpresión y regresión múltiple.",
+   "en": "Study of the protection against breast cancer conferred by an early full-term pregnancy, looking not at the expression of each gene separately but at gene-to-gene interaction. The hypothesis is that genes with the same expression level may behave differently depending on which genes they interact with, so that changes at the gene cluster level would add a further dimension to the chromatin remodelling induced by pregnancy. To test it, information and graph theory, differential co-expression network analysis and multiple regression are combined."
+  },
+  "10.1093/pm/pnaa117": {
+   "es": "Caracterización de los patrones espectrales del electroencefalograma en reposo para distinguir la migraña episódica de la crónica durante el periodo entre crisis. Participaron ochenta y siete pacientes —cuarenta y cinco episódicos y cuarenta y dos crónicos— y treinta y nueve controles emparejados por edad y sexo. Además de las bandas convencionales, se aplicó una metodología que determina qué frecuencias concretas separan mejor los grupos: la migraña en su conjunto queda caracterizada por el rango de 11,6 a 12,8 Hz, con diferencias claras en las regiones centrales.",
+   "en": "Characterisation of resting-state electroencephalographic spectral patterns to distinguish episodic from chronic migraine during the interictal period. Eighty-seven patients -forty-five episodic and forty-two chronic- and thirty-nine age- and sex-matched controls took part. Besides the conventional bands, a methodology was applied to determine which specific frequencies best separate the groups: migraine as a whole is characterised by the 11.6 to 12.8 Hz range, with clear differences over central regions."
+  },
+  "10.1109/embc44109.2020.9176342": {
+   "es": "Estimación automática de la gravedad de la apnea del sueño infantil a partir de la señal de saturación de oxígeno nocturna mediante redes neuronales convolucionales, que aprenden las características directamente de la señal en bruto en lugar de depender de descriptores calculados a mano, como hacían los trabajos previos. Se emplearon setecientos cuarenta y seis registros: la red se entrenó con segmentos de veinte minutos de cuatrocientos sujetos, los hiperparámetros se ajustaron con cien y el modelo resultante se aplicó al conjunto de prueba para estimar el índice de apnea-hipopnea.",
+   "en": "Automatic estimation of paediatric sleep apnoea severity from the overnight oxygen saturation signal using convolutional neural networks, which learn features directly from the raw signal instead of relying on hand-crafted descriptors as earlier work did. Seven hundred and forty-six recordings were used: the network was trained on twenty-minute segments from four hundred subjects, hyperparameters were tuned on one hundred, and the resulting model was applied to the test set to estimate the apnoea-hypopnoea index."
   }
  }
 }

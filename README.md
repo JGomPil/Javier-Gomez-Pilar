@@ -870,6 +870,27 @@ Sin DOCENTIA en el centro, el apartado 2.2.1 —un mínimo obligatorio de 5
 puntos— se evalúa con el autoinforme del Anexo III. Es la única vía, y por eso
 `self_report` deja constancia de que está preparado.
 
+## Elegir a mano
+
+La propuesta automática ordena por un criterio objetivo, y a veces el criterio
+se equivoca. El contrato predoctoral de la Junta sale primero entre los
+proyectos porque es reciente y lleva dirección, pero financia un contrato, no
+una investigación con equipo y presupuesto de ejecución: en una solicitud de
+tres contribuciones, estorba.
+
+Para eso está `aneca_picks` en `content.json`: por apartado, un `skip` con lo
+que no debe aparecer, un `pick` con lo que debe ir delante y un `why` que
+explica la decisión y se muestra en la página en lugar del criterio automático.
+Se compara por texto —label, acrónimo o título—, que es lo único que se escribe
+a mano sin equivocarse.
+
+## El índice
+
+Diecinueve apartados numerados no dicen nada por sí solos, así que la página
+empieza por un índice que explica en una línea qué pide cada uno, con su tramo
+de puntos y su cupo. Se construye con los apartados que se van pintando, no con
+una lista aparte: no hay dos sitios que mantener de acuerdo.
+
 ## Los papeles
 
 Para PTU no hay bloque 3 —el liderazgo solo se evalúa para cátedra— ni bloque 4,

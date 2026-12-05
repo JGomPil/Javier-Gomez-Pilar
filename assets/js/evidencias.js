@@ -32,10 +32,75 @@
 
   /* Un apartado del baremo: su número, su nombre, el tramo de puntos
      que permite y las evidencias que hay para él. */
+  /* El indice de la pagina se construye con lo que se va pintando:
+     cada apartado se apunta aqui al crearse, con su numero, su nombre
+     y su tramo de puntos, y luego se lista arriba. Asi no hay dos
+     listas que mantener de acuerdo. */
+  const INDICE = [];
+
+  // Sin puntos en el id: un "#ap-1.1" es ancla valida pero no es
+  // selector CSS valido, y eso estorba al comprobar la pagina.
+  const ancla = (num) => `ap-${String(num).replace(/\./g, "-").replace(/[^\w-]/g, "") || "req"}`;
+
+  /* Que es cada apartado, en una linea. Los numeros del baremo no
+     dicen nada por si solos y hay diecinueve. */
+  const QUE_ES = {
+    "—": "Nueve meses fuera de la universidad de la tesis. No puntúa: se cumple o la solicitud se inadmite.",
+    "1.1": "Qué financiación has conseguido y con qué papel en el equipo.",
+    "1.2": "El techo de los resultados: 40 puntos entre artículos, transferencia y divulgación.",
+    "1.2.1": "La investigación publicada. Dos sexenios dan aquí el máximo sin aportar nada.",
+    "1.2.2": "Lo que sale del laboratorio: patentes, software, contratos con empresa.",
+    "1.2.3": "Llevar la ciencia a quien no es del oficio: medios, ferias, conferencias abiertas.",
+    "1.3": "Haber trabajado fuera, en otro grupo, y haber traído algo de allí.",
+    "1.4": "El cajón de investigación: revisiones, ediciones, premios, sociedades.",
+    "2.1.1": "Cuánto has dado clase: años de contrato, horas, asignaturas. Tiene mínimo obligatorio.",
+    "2.1.2": "Si esa docencia es variada: materias distintas, titulaciones distintas, grupos grandes.",
+    "2.1.3": "Material docente propio y publicado: manuales, guías, simuladores.",
+    "2.1.4": "Formación fuera del título reglado: cursos de extensión, aulas de mayores, empresa.",
+    "2.2.1": "La calidad de tu docencia, por autoinforme. Mínimo obligatorio de 5 puntos.",
+    "2.2.2": "Proyectos de innovación docente y diseño de titulaciones.",
+    "2.2.3": "Formación docente que has recibido.",
+    "2.2.4": "Formación docente que has impartido a otros profesores.",
+    "2.3.1": "Dirigir TFG, TFM, tesis y prácticas: lo que está en tu encargo docente.",
+    "2.3.2": "Tutorizar fuera del encargo: mentoría, becas de colaboración, Erasmus, discapacidad.",
+    "2.4": "El cajón de docencia, para lo que no quepa en los anteriores.",
+  };
+
+  function indice() {
+    if (!INDICE.length) return "";
+    const bloque = (n) => (String(n).startsWith("2") ? "2"
+      : String(n).startsWith("1") ? "1" : "0");
+    const titulos = {
+      "0": ["Requisito", "Movilidad: sin ella no se mira ni un mérito"],
+      "1": ["Bloque 1", "Investigación, transferencia e intercambio · mínimo 50, "
+            + "máximo 100 · con 90 la trayectoria se considera excelente"],
+      "2": ["Bloque 2", "Actividad docente · mínimo 50, máximo 100 · con 90 la "
+            + "trayectoria se considera excelente"],
+    };
+    const grupos = ["0", "1", "2"].map((g) => {
+      const aps = INDICE.filter((a) => bloque(a.num) === g);
+      if (!aps.length) return "";
+      const [rotulo, pie] = titulos[g];
+      return `
+        <div class="ix-g">
+          <p class="ix-h"><b>${esc(rotulo)}</b> ${esc(pie)}</p>
+          <ol class="ix-l">${aps.map((a) => `
+            <li><a href="#${ancla(a.num)}">
+              <span class="ix-n">${esc(a.num)}</span>
+              <span class="ix-t">${esc(a.nombre)}</span>
+              ${a.puntos ? `<span class="ix-p">${esc(a.puntos)}</span>` : ""}
+            </a>${QUE_ES[a.num] ? `<em>${esc(QUE_ES[a.num])}</em>` : ""}</li>`).join("")}
+          </ol>
+        </div>`;
+    }).join("");
+    return `<div class="ix">${grupos}</div>`;
+  }
+
   function apartado(num, nombre, puntos, filas, enlace, extra) {
     const utiles = filas.filter(Boolean);
+    INDICE.push({ num, nombre, puntos });
     return `
-      <section class="ap">
+      <section class="ap" id="${ancla(num)}">
         <h3><span class="ap-num">${esc(num)}</span> ${esc(nombre)}
           ${puntos ? `<span class="ap-pts">${esc(puntos)}</span>` : ""}</h3>
         ${utiles.length
@@ -61,6 +126,22 @@
         <ol class="ap-cupo-l">${items.map((x) => `<li>${x}</li>`).join("")}</ol>
       </div>`;
   }
+
+  /* Lo elegido a mano para un apartado: saca lo descartado y pone
+     delante lo que se quiera aportar. Compara por texto, que es lo
+     unico que un humano escribe sin equivocarse. */
+  function elegidos(content, clave, items, nombre) {
+    const cfg = ((content.aneca_picks || {})[clave] || {});
+    const toca = (x, lista) => (lista || []).some((t) =>
+      String(nombre(x) || "").toLowerCase().includes(String(t).toLowerCase()));
+    const vivos = items.filter((x) => !toca(x, cfg.skip));
+    const antes = vivos.filter((x) => toca(x, cfg.pick));
+    const resto = vivos.filter((x) => !toca(x, cfg.pick));
+    return [...antes, ...resto];
+  }
+
+  const porQue = (content, clave) =>
+    (((content.aneca_picks || {})[clave] || {}).why || "");
 
   const trozo = (txt, nota) =>
     `${esc(txt)}${nota ? ` <span class="ap-cupo-n">${esc(nota)}</span>` : ""}`;
@@ -231,10 +312,12 @@
     // lo primero que mira el baremo, y luego por ambito y dotacion.
     const peso = { "ip": 3, "co-ip": 3, "director": 2, "researcher": 1 };
     const ambitoPeso = { "europeo": 2, "nacional": 1.5, "autonomico": 1 };
-    const proyOrden = proy.slice().sort((a, b) =>
+    const nombreProy = (p) => [p.acronym, p.label, (p.es || {}).title]
+      .filter(Boolean).join(" · ");
+    const proyOrden = elegidos(content, "1.1", proy.slice().sort((a, b) =>
       (peso[b.role] || 0) - (peso[a.role] || 0)
       || (ambitoPeso[b.scope] || 0) - (ambitoPeso[a.scope] || 0)
-      || (b.amount || 0) - (a.amount || 0));
+      || (Number(b.amount) || 0) - (Number(a.amount) || 0)), nombreProy);
     const proyecto = (p) => trozo(
       p.acronym || p.label || (p.es || {}).title || "",
       [p.role === "co-ip" ? "co-IP" : p.role === "director" ? "director" : null,
@@ -265,7 +348,7 @@
         fila("Contratos con empresa", n(contratos.length),
              "apartado 1.1.2, hasta 10 puntos"),
       ], "#projects",
-        propuesta(3, "por rol, ámbito y dotación",
+        propuesta(3, porQue(content, "1.1") || "por rol, ámbito y dotación",
                   proyOrden.slice(0, 3).map(proyecto))),
 
       apartado("1.2", "Resultados y difusión",
@@ -312,7 +395,22 @@
           ? fila("Contratos con empresa", n(contratos.length),
                  contratos.map((x) => `${x.company}, ${nf.format(x.amount)} €`).join(" · "))
           : null,
-      ], "#recognition"),
+      ], "#recognition",
+        propuesta(3, porQue(content, "1.2.2")
+                    || "patente, software en uso y contratos con empresa",
+          elegidos(content, "1.2.2", [
+            ...(content.patents || []).map((p) => trozo(
+              String(p.es || "").split(":")[0] || p.number,
+              [p.number, p.holder].filter(Boolean).join(" · "))),
+            ...contratos.map((x) => trozo(
+              `${x.es ? String(x.es.title || x.es || "").split(":")[0] : ""}` || x.company,
+              [x.company, x.amount ? `${nf.format(x.amount)} €` : null,
+               x.role === "ip" ? "IP" : null].filter(Boolean).join(" · "))),
+            ...(content.ip || []).map((x) => trozo(
+              String(x.es || "").split("—")[0].trim(),
+              String(x.es || "").includes("(") ? "registro de propiedad intelectual"
+                : "software propio en uso")),
+          ], (x) => x).slice(0, 3))),
 
       apartado("1.2.3", "Divulgación científica",
                "0–10 puntos · máximo 2 contribuciones", [
@@ -523,6 +621,9 @@
 
     $("#b0").innerHTML = movilidad(content);
     $("#b9").innerHTML = papeles(content);
+    // El indice va al final: necesita que los apartados ya se hayan
+    // creado, porque se construye con ellos.
+    $("#ix").innerHTML = indice();
     $("#b1").innerHTML = bloque1.join("");
     $("#b2").innerHTML = bloque2.join("");
     const sello = $("#sello");

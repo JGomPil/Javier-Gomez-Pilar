@@ -1437,6 +1437,13 @@
  ],
  "ip": [
   {
+   "es": "Thesis Manager — plataforma web de gestión y supervisión de TFG, TFM, tesis doctorales y Academia de Alumnos Internos del Grupo de Ingeniería Biomédica (UVa). React, TypeScript y PostgreSQL con seguridad a nivel de fila; 189 pruebas de seguridad y 248 unitarias. En uso desde noviembre de 2026",
+   "en": "Thesis Manager — a web platform to manage and supervise final-year projects, master’s theses, doctoral theses and the Internal Students Academy of the Biomedical Engineering Group (UVa). React, TypeScript and PostgreSQL with row-level security; 189 security tests and 248 unit tests. In use since November 2026",
+   "url": "https://jgompil.github.io/ThesisManager/",
+   "repo": "https://github.com/jgompil/ThesisManager",
+   "year": 2026
+  },
+  {
    "es": "GABA — Graph Analysis of Brain Activation: herramienta de análisis de grafos para registros de actividad cerebral (VA-107-2018)",
    "en": "GABA — Graph Analysis of Brain Activation: graph-analysis tool for brain activity recordings (VA-107-2018)"
   },
@@ -2929,5 +2936,27 @@
     "note": "El criterio general 1 admite expresamente «los programas de ordenador o los modelos de aprendizaje automático» como aportación, y valora el software libre con licencia aprobada por la Open Source Initiative"
    }
   ]
+ },
+ "aneca_picks": {
+  "_readme": "Que se aporta en cada apartado y que no. El baremo pone cupo a casi todos, asi que la pagina de evidencias propone candidatos por un criterio objetivo; aqui se corrige a mano esa propuesta. \"skip\" saca de la propuesta lo que no convenga —se compara con el label, el acronimo o el titulo—, y \"pick\" fuerza al principio lo que se quiera aportar. Lo que no se nombra aqui se ordena solo.",
+  "1.1": {
+   "skip": [
+    "Demencia JCyL"
+   ],
+   "pick": [],
+   "why": "El contrato predoctoral de la Junta no es un proyecto al uso: financia un contrato, no una investigacion con equipo y presupuesto de ejecucion. Fuera de la propuesta."
+  },
+  "1.2.2": {
+   "skip": [],
+   "pick": [
+    "EQA"
+   ],
+   "why": "El STR de EQA es transferencia: va aqui, y no solo contado entre los contratos."
+  },
+  "1.2.3": {
+   "skip": [],
+   "pick": [],
+   "why": "Pendiente: hay que buscar mas actividades aportables. Solo entran dos y conviene que sean las de alcance comprobable."
+  }
  }
 }

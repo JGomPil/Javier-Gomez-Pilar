@@ -2557,3 +2557,23 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
 .ap-no { background: color-mix(in srgb, #b3261e 14%, transparent); color: #b3261e; }
 [data-theme="dark"] .ap-med { color: #e3b341; }
 [data-theme="dark"] .ap-no { color: #f2938c; }
+
+/* El índice: diecinueve apartados numerados no dicen nada por sí solos. */
+.ix { display: grid; gap: 1.6rem; }
+.ix-g { }
+.ix-h { margin: 0 0 .7rem; font-size: .9rem; color: var(--muted); }
+.ix-h b { color: var(--fg); text-transform: uppercase; letter-spacing: .05em;
+  font-size: .78rem; margin-right: .4rem; }
+.ix-l { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.ix-l li { display: grid; gap: .1rem; }
+.ix-l a { display: flex; gap: .55rem; align-items: baseline; text-decoration: none;
+  color: var(--fg); font-weight: 600; font-size: .95rem; }
+.ix-l a:hover .ix-t { text-decoration: underline; }
+.ix-n { min-width: 2.6rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.ix-p { color: var(--muted); font-weight: 400; font-size: .82rem; }
+.ix-l em { margin-left: 3.15rem; font-style: normal; color: var(--muted);
+  font-size: .88rem; line-height: 1.45; }
+@media (max-width: 640px) {
+  .ix-l a { flex-wrap: wrap; }
+  .ix-l em { margin-left: 0; }
+}
